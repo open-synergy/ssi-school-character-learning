@@ -446,6 +446,14 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_school_character_evidence
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__note
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__notes
 msgid "Free-text notes and follow-up agreements from this session."
 msgstr ""
@@ -709,6 +717,17 @@ msgstr ""
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__participant_ids
 msgid "Participants"
+msgstr ""
+
+#. module: ssi_school_character_evidence
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__company_partner_id
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
 msgstr ""
 
 #. module: ssi_school_character_evidence
@@ -1117,4 +1136,15 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__website_message_ids
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_school_character_evidence
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__state
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
 msgstr ""
