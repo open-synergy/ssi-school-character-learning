@@ -740,7 +740,7 @@ msgstr "Refleksi Terbimbing"
 #. module: ssi_school_character
 #: model:ir.model.fields.selection,name:ssi_school_character.selection__school_character_arena__arena_type__homeroom
 msgid "Homeroom"
-msgstr "Wali Kelas"
+msgstr "Rombel"
 
 #. module: ssi_school_character
 #: model:school_character_subconstruct,name:ssi_school_character.subconstruct_honesty
@@ -902,7 +902,7 @@ msgid ""
 "Extracurricular = activities outside the curriculum, School Culture = the "
 "day-to-day habits and norms of the school, Homeroom = the homeroom/guidance "
 "setting."
-msgstr "Jenis lingkungan belajar yang diwakili arena ini: Intrakurikuler = di dalam pelajaran mata pelajaran, Kokurikuler = kegiatan yang terkait dengan kurikulum, Ekstrakurikuler = kegiatan di luar kurikulum, Budaya Sekolah = kebiasaan dan norma sehari-hari sekolah, Wali Kelas = lingkungan wali kelas/bimbingan."
+msgstr "Jenis lingkungan belajar yang diwakili arena ini: Intrakurikuler = di dalam pelajaran mata pelajaran, Kokurikuler = kegiatan yang terkait dengan kurikulum, Ekstrakurikuler = kegiatan di luar kurikulum, Budaya Sekolah = kebiasaan dan norma sehari-hari sekolah, Rombel = lingkungan rombel/bimbingan."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_anchor____last_update
