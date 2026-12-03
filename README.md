@@ -27,6 +27,7 @@ addon | version | maintainers | summary
 [ssi_school_character_evidence_operating_unit](ssi_school_character_evidence_operating_unit/) | 14.0.1.0.1 |  | Character Observation & Teacher Calibration - Operating Unit
 [ssi_school_character_growth_report](ssi_school_character_growth_report/) | 14.0.1.0.2 |  | Character Growth Report
 [ssi_school_character_growth_report_operating_unit](ssi_school_character_growth_report_operating_unit/) | 14.0.1.0.1 |  | Character Growth Report - Operating Unit
+[ssi_school_character_operating_unit](ssi_school_character_operating_unit/) | 14.0.1.0.1 |  | Character Learning - Operating Unit
 
 [//]: # (end addons)
 
