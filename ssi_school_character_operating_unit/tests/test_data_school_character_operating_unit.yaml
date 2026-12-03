@@ -1,0 +1,620 @@
+scenarios:
+  - name: "Character Operating Unit - master data visibility per user"
+    steps:
+      - step: "Setup - partner for Operating Unit A"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_a_partner"
+        values:
+          name: "Visibility OU A Partner"
+      - step: "Setup - Operating Unit A"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_a"
+        values:
+          name: "Visibility Operating Unit A"
+          code: "VISOUA"
+          company_id: "REF: base.main_company"
+          partner_id: "EVAL: registry['ou_a_partner'].id"
+      - step: "Setup - partner for Operating Unit B"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_b_partner"
+        values:
+          name: "Visibility OU B Partner"
+      - step: "Setup - Operating Unit B"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_b"
+        values:
+          name: "Visibility Operating Unit B"
+          code: "VISOUB"
+          company_id: "REF: base.main_company"
+          partner_id: "EVAL: registry['ou_b_partner'].id"
+      - step: "Setup - user u_a"
+        action: "create"
+        model: "res.users"
+        save_as: "u_a"
+        values:
+          name: "Visibility User A"
+          login: "vis_ou_a@ssi-school.test"
+          company_id: "REF: base.main_company"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+          assigned_operating_unit_ids: [[6, 0, ["EVAL: registry['ou_a'].id"]]]
+      - step: "Setup - user u_m"
+        action: "create"
+        model: "res.users"
+        save_as: "u_m"
+        values:
+          name: "Visibility User M"
+          login: "vis_ou_m@ssi-school.test"
+          company_id: "REF: base.main_company"
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: operating_unit.group_manager_operating_unit",
+                ],
+              ],
+            ]
+          assigned_operating_unit_ids: [[6, 0, []]]
+      - step: "Setup - user u_0"
+        action: "create"
+        model: "res.users"
+        save_as: "u_0"
+        values:
+          name: "Visibility User 0"
+          login: "vis_ou_0@ssi-school.test"
+          company_id: "REF: base.main_company"
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+          assigned_operating_unit_ids: [[6, 0, []]]
+      - step: "Setup - profile pa"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "pa"
+        values:
+          name: "Visibility Profile pa"
+          code: "VIS-PRF-PA"
+          operating_unit_ids: [[6, 0, ["EVAL: registry['ou_a'].id"]]]
+      - step: "Setup - profile pb"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "pb"
+        values:
+          name: "Visibility Profile pb"
+          code: "VIS-PRF-PB"
+          operating_unit_ids: [[6, 0, ["EVAL: registry['ou_b'].id"]]]
+      - step: "Setup - profile pab"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "pab"
+        values:
+          name: "Visibility Profile pab"
+          code: "VIS-PRF-PAB"
+          operating_unit_ids:
+            [[6, 0, ["EVAL: registry['ou_a'].id", "EVAL: registry['ou_b'].id"]]]
+      - step: "Setup - profile pf"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "pf"
+        values:
+          name: "Visibility Profile pf"
+          code: "VIS-PRF-PF"
+          operating_unit_ids: [[6, 0, []]]
+      - step: "Setup - construct ca"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "ca"
+        values:
+          name: "Visibility Construct ca"
+          code: "VIS-CON-CA"
+          profile_id: "EVAL: registry['pa'].id"
+      - step: "Setup - construct cb"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "cb"
+        values:
+          name: "Visibility Construct cb"
+          code: "VIS-CON-CB"
+          profile_id: "EVAL: registry['pb'].id"
+      - step: "Setup - construct cab"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "cab"
+        values:
+          name: "Visibility Construct cab"
+          code: "VIS-CON-CAB"
+          profile_id: "EVAL: registry['pab'].id"
+      - step: "Setup - construct cf"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "cf"
+        values:
+          name: "Visibility Construct cf"
+          code: "VIS-CON-CF"
+          profile_id: "EVAL: registry['pf'].id"
+      - step: "Setup - construct cn"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "cn"
+        values:
+          name: "Visibility Construct cn"
+          code: "VIS-CON-CN"
+      - step: "Setup - subconstruct sa"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "sa"
+        values:
+          name: "Visibility Subconstruct sa"
+          code: "VIS-SUB-SA"
+          construct_id: "EVAL: registry['ca'].id"
+      - step: "Setup - subconstruct sb"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "sb"
+        values:
+          name: "Visibility Subconstruct sb"
+          code: "VIS-SUB-SB"
+          construct_id: "EVAL: registry['cb'].id"
+      - step: "Setup - subconstruct sab"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "sab"
+        values:
+          name: "Visibility Subconstruct sab"
+          code: "VIS-SUB-SAB"
+          construct_id: "EVAL: registry['cab'].id"
+      - step: "Setup - subconstruct sf"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "sf"
+        values:
+          name: "Visibility Subconstruct sf"
+          code: "VIS-SUB-SF"
+          construct_id: "EVAL: registry['cf'].id"
+      - step: "Setup - subconstruct sn"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "sn"
+        values:
+          name: "Visibility Subconstruct sn"
+          code: "VIS-SUB-SN"
+          construct_id: "EVAL: registry['cn'].id"
+      - step: "Setup - indicator ia"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "ia"
+        values:
+          name: "Visibility Indicator ia"
+          code: "VIS-IND-IA"
+          construct_id: "EVAL: registry['ca'].id"
+          subconstruct_id: "EVAL: registry['sa'].id"
+      - step: "Setup - indicator ib"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "ib"
+        values:
+          name: "Visibility Indicator ib"
+          code: "VIS-IND-IB"
+          construct_id: "EVAL: registry['cb'].id"
+          subconstruct_id: "EVAL: registry['sb'].id"
+      - step: "Setup - indicator iab"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "iab"
+        values:
+          name: "Visibility Indicator iab"
+          code: "VIS-IND-IAB"
+          construct_id: "EVAL: registry['cab'].id"
+          subconstruct_id: "EVAL: registry['sab'].id"
+      - step: "Setup - indicator if_"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "if_"
+        values:
+          name: "Visibility Indicator if_"
+          code: "VIS-IND-IF_"
+          construct_id: "EVAL: registry['cf'].id"
+          subconstruct_id: "EVAL: registry['sf'].id"
+      - step: "Setup - indicator in_"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "in_"
+        values:
+          name: "Visibility Indicator in_"
+          code: "VIS-IND-IN_"
+          construct_id: "EVAL: registry['cn'].id"
+          subconstruct_id: "EVAL: registry['sn'].id"
+      - step: "u_a sees exactly the expected profile"
+        action: "search"
+        model: "school_character_profile"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_profile'].with_user(registry['u_a']).search([('id','in',[registry['pa'].id,
+              registry['pb'].id, registry['pab'].id, registry['pf'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['pa'].id, registry['pab'].id, registry['pf'].id]",
+            ],
+          ]
+        save_as: "seen_u_a_profile"
+        expect_count: 3
+      - step: "u_a sees none of the forbidden profile"
+        action: "search"
+        model: "school_character_profile"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_profile'].with_user(registry['u_a']).search([('id','in',[registry['pa'].id,
+              registry['pb'].id, registry['pab'].id, registry['pf'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['pb'].id]"],
+          ]
+        save_as: "hidden_u_a_profile"
+        expect_count: 0
+      - step: "u_a sees exactly the expected construct"
+        action: "search"
+        model: "school_character_construct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_construct'].with_user(registry['u_a']).search([('id','in',[registry['ca'].id,
+              registry['cb'].id, registry['cab'].id, registry['cf'].id,
+              registry['cn'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['ca'].id, registry['cab'].id, registry['cf'].id,
+              registry['cn'].id]",
+            ],
+          ]
+        save_as: "seen_u_a_construct"
+        expect_count: 4
+      - step: "u_a sees none of the forbidden construct"
+        action: "search"
+        model: "school_character_construct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_construct'].with_user(registry['u_a']).search([('id','in',[registry['ca'].id,
+              registry['cb'].id, registry['cab'].id, registry['cf'].id,
+              registry['cn'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['cb'].id]"],
+          ]
+        save_as: "hidden_u_a_construct"
+        expect_count: 0
+      - step: "u_a sees exactly the expected subconstruct"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_subconstruct'].with_user(registry['u_a']).search([('id','in',[registry['sa'].id,
+              registry['sb'].id, registry['sab'].id, registry['sf'].id,
+              registry['sn'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['sa'].id, registry['sab'].id, registry['sf'].id,
+              registry['sn'].id]",
+            ],
+          ]
+        save_as: "seen_u_a_subconstruct"
+        expect_count: 4
+      - step: "u_a sees none of the forbidden subconstruct"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_subconstruct'].with_user(registry['u_a']).search([('id','in',[registry['sa'].id,
+              registry['sb'].id, registry['sab'].id, registry['sf'].id,
+              registry['sn'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['sb'].id]"],
+          ]
+        save_as: "hidden_u_a_subconstruct"
+        expect_count: 0
+      - step: "u_a sees exactly the expected indicator"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_indicator'].with_user(registry['u_a']).search([('id','in',[registry['ia'].id,
+              registry['ib'].id, registry['iab'].id, registry['if_'].id,
+              registry['in_'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['ia'].id, registry['iab'].id, registry['if_'].id,
+              registry['in_'].id]",
+            ],
+          ]
+        save_as: "seen_u_a_indicator"
+        expect_count: 4
+      - step: "u_a sees none of the forbidden indicator"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_indicator'].with_user(registry['u_a']).search([('id','in',[registry['ia'].id,
+              registry['ib'].id, registry['iab'].id, registry['if_'].id,
+              registry['in_'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['ib'].id]"],
+          ]
+        save_as: "hidden_u_a_indicator"
+        expect_count: 0
+      - step: "u_m sees exactly the expected profile"
+        action: "search"
+        model: "school_character_profile"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_profile'].with_user(registry['u_m']).search([('id','in',[registry['pa'].id,
+              registry['pb'].id, registry['pab'].id, registry['pf'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['pa'].id, registry['pb'].id, registry['pab'].id,
+              registry['pf'].id]",
+            ],
+          ]
+        save_as: "seen_u_m_profile"
+        expect_count: 4
+      - step: "u_m sees exactly the expected construct"
+        action: "search"
+        model: "school_character_construct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_construct'].with_user(registry['u_m']).search([('id','in',[registry['ca'].id,
+              registry['cb'].id, registry['cab'].id, registry['cf'].id,
+              registry['cn'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['ca'].id, registry['cb'].id, registry['cab'].id,
+              registry['cf'].id, registry['cn'].id]",
+            ],
+          ]
+        save_as: "seen_u_m_construct"
+        expect_count: 5
+      - step: "u_m sees exactly the expected subconstruct"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_subconstruct'].with_user(registry['u_m']).search([('id','in',[registry['sa'].id,
+              registry['sb'].id, registry['sab'].id, registry['sf'].id,
+              registry['sn'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['sa'].id, registry['sb'].id, registry['sab'].id,
+              registry['sf'].id, registry['sn'].id]",
+            ],
+          ]
+        save_as: "seen_u_m_subconstruct"
+        expect_count: 5
+      - step: "u_m sees exactly the expected indicator"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_indicator'].with_user(registry['u_m']).search([('id','in',[registry['ia'].id,
+              registry['ib'].id, registry['iab'].id, registry['if_'].id,
+              registry['in_'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['ia'].id, registry['ib'].id, registry['iab'].id,
+              registry['if_'].id, registry['in_'].id]",
+            ],
+          ]
+        save_as: "seen_u_m_indicator"
+        expect_count: 5
+      - step: "u_0 sees exactly the expected profile"
+        action: "search"
+        model: "school_character_profile"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_profile'].with_user(registry['u_0']).search([('id','in',[registry['pa'].id,
+              registry['pb'].id, registry['pab'].id, registry['pf'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['pf'].id]"],
+          ]
+        save_as: "seen_u_0_profile"
+        expect_count: 1
+      - step: "u_0 sees none of the forbidden profile"
+        action: "search"
+        model: "school_character_profile"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_profile'].with_user(registry['u_0']).search([('id','in',[registry['pa'].id,
+              registry['pb'].id, registry['pab'].id, registry['pf'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['pa'].id, registry['pb'].id, registry['pab'].id]",
+            ],
+          ]
+        save_as: "hidden_u_0_profile"
+        expect_count: 0
+      - step: "u_0 sees exactly the expected construct"
+        action: "search"
+        model: "school_character_construct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_construct'].with_user(registry['u_0']).search([('id','in',[registry['ca'].id,
+              registry['cb'].id, registry['cab'].id, registry['cf'].id,
+              registry['cn'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['cf'].id, registry['cn'].id]"],
+          ]
+        save_as: "seen_u_0_construct"
+        expect_count: 2
+      - step: "u_0 sees none of the forbidden construct"
+        action: "search"
+        model: "school_character_construct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_construct'].with_user(registry['u_0']).search([('id','in',[registry['ca'].id,
+              registry['cb'].id, registry['cab'].id, registry['cf'].id,
+              registry['cn'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['ca'].id, registry['cb'].id, registry['cab'].id]",
+            ],
+          ]
+        save_as: "hidden_u_0_construct"
+        expect_count: 0
+      - step: "u_0 sees exactly the expected subconstruct"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_subconstruct'].with_user(registry['u_0']).search([('id','in',[registry['sa'].id,
+              registry['sb'].id, registry['sab'].id, registry['sf'].id,
+              registry['sn'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['sf'].id, registry['sn'].id]"],
+          ]
+        save_as: "seen_u_0_subconstruct"
+        expect_count: 2
+      - step: "u_0 sees none of the forbidden subconstruct"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_subconstruct'].with_user(registry['u_0']).search([('id','in',[registry['sa'].id,
+              registry['sb'].id, registry['sab'].id, registry['sf'].id,
+              registry['sn'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['sa'].id, registry['sb'].id, registry['sab'].id]",
+            ],
+          ]
+        save_as: "hidden_u_0_subconstruct"
+        expect_count: 0
+      - step: "u_0 sees exactly the expected indicator"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_indicator'].with_user(registry['u_0']).search([('id','in',[registry['ia'].id,
+              registry['ib'].id, registry['iab'].id, registry['if_'].id,
+              registry['in_'].id])]).ids",
+            ],
+            ["id", "in", "EVAL: [registry['if_'].id, registry['in_'].id]"],
+          ]
+        save_as: "seen_u_0_indicator"
+        expect_count: 2
+      - step: "u_0 sees none of the forbidden indicator"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              "EVAL:
+              env['school_character_indicator'].with_user(registry['u_0']).search([('id','in',[registry['ia'].id,
+              registry['ib'].id, registry['iab'].id, registry['if_'].id,
+              registry['in_'].id])]).ids",
+            ],
+            [
+              "id",
+              "in",
+              "EVAL: [registry['ia'].id, registry['ib'].id, registry['iab'].id]",
+            ],
+          ]
+        save_as: "hidden_u_0_indicator"
+        expect_count: 0
