@@ -14,6 +14,7 @@
     "depends": [
         "ssi_school_character",
         "ssi_school_character_evidence",
+        "ssi_school_character_curriculum",
         "ssi_transaction_confirm_mixin",
         "ssi_transaction_open_mixin",
         "ssi_transaction_done_mixin",
@@ -27,6 +28,7 @@
         "security/res_group_data.xml",
         "security/ir_model_access/school_character_growth_report.xml",
         "security/ir_model_access/school_character_growth_report_line.xml",
+        "security/ir_model_access/school_character_growth_report_indicator_line.xml",
         "security/ir_rule/school_character_growth_report.xml",
         "ir_sequence/school_character_growth_report.xml",
         "sequence_template/school_character_growth_report.xml",

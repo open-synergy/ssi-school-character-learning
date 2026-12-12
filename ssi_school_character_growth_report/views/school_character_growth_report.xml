@@ -87,6 +87,24 @@
                 <field name="academic_term_id" />
                 <field name="date" />
                 <field name="pathway" />
+                <field name="line_granularity" />
+                <field
+                        name="curriculum_id"
+                        attrs="{'invisible': [('line_granularity', '!=', 'indicator')], 'required': [('line_granularity', '=', 'indicator')]}"
+                    />
+                <field
+                        name="occurrence_scale_id"
+                        attrs="{'invisible': [('line_granularity', '!=', 'indicator')], 'required': [('line_granularity', '=', 'indicator')]}"
+                    />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_generate_indicator_lines"
+                        string="Generate Indicator Lines"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('line_granularity', '!=', 'indicator')]}"
+                    />
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="growth_lines" string="Growth Lines">
@@ -106,6 +124,29 @@
                                 <field name="narrative" />
                                 <field name="next_step" />
                                 <field name="evidence_ids" widget="many2many_tags" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page
+                        name="indicator_lines"
+                        string="Indicator Lines"
+                        attrs="{'invisible': [('line_granularity', '!=', 'indicator')]}"
+                    >
+                    <field name="indicator_line_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="occurrence_scale_id" invisible="1" />
+                            <field name="construct_id" readonly="1" />
+                            <field name="indicator_id" />
+                            <field name="level_id" />
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="occurrence_scale_id" invisible="1" />
+                                <field name="construct_id" readonly="1" />
+                                <field name="indicator_id" />
+                                <field name="level_id" />
                             </group>
                         </form>
                     </field>

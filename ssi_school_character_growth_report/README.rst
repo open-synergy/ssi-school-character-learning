@@ -18,6 +18,13 @@ Growth Profile, Bab 21).
   construct, the achieved level from the configured scale, the growth
   narrative, the feedforward next step, and the linked character evidence,
   with a stored evidence count.
+* **Optional per-indicator detail** -- a report can be switched from the
+  default Per Construct granularity to Per Indicator. The user selects the
+  open character curriculum of the student's grade and an occurrence scale
+  (for example Always, Often, Sometimes, Not Yet), generates one line per
+  indicator of the curriculum, grouped by construct, and chooses the
+  occurrence level of each indicator. Reports left on Per Construct behave
+  exactly as before.
 * **Full approval workflow** -- the report is a document with the standard
   SSI transactional lifecycle Draft -> Confirm -> Approve -> Open -> Done /
   Cancel, with an automatically generated document number.
@@ -42,6 +49,7 @@ Work Instruction
 * `Finish Character Growth Report <docs/school_character_growth_report/index.html>`_
 * `Cancel Character Growth Report <docs/school_character_growth_report/index.html>`_
 * `Restart Character Growth Report <docs/school_character_growth_report/index.html>`_
+* `Generate Indicator Lines of Character Growth Report <docs/school_character_growth_report/index.html>`_
 
 
 Installation

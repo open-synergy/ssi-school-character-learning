@@ -18,7 +18,10 @@
 2. Find and open the record to edit.
 3. Change the required fields.
 4. Add, edit, or remove lines on the **Growth Lines** tab as needed.
-5. Click **Save**.
+5. Optionally, to record occurrence per indicator, set **Line Granularity** to **Per
+   Indicator** and fill in **Character Curriculum** and **Occurrence Scale** (see
+   `13-generate-indicator-lines`).
+6. Click **Save**.
 
 ## Post-Condition
 

@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
@@ -208,6 +209,173 @@ class SchoolCharacterGrowthReport(models.Model):
             "linked character evidence."
         ),
     )
+
+    line_granularity = fields.Selection(
+        string="Line Granularity",
+        selection=[
+            ("construct", "Per Construct"),
+            ("indicator", "Per Indicator"),
+        ],
+        default="construct",
+        required=True,
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "Level of detail of this report. Per Construct keeps one "
+            "growth line per construct (the default). Per Indicator "
+            "additionally records an occurrence level for each indicator "
+            "of the character curriculum of the student's grade."
+        ),
+    )
+    curriculum_id = fields.Many2one(
+        string="Character Curriculum",
+        comodel_name="school_character_curriculum",
+        required=False,
+        ondelete="restrict",
+        domain=(
+            "[('state', '=', 'open'),"
+            " '|', ('academic_term_id', '=', False),"
+            " ('academic_term_id', '=', academic_term_id)]"
+        ),
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "The approved character curriculum of the student's grade "
+            "whose indicators are listed in the indicator lines. Required "
+            "when the line granularity is Per Indicator."
+        ),
+    )
+    occurrence_scale_id = fields.Many2one(
+        string="Occurrence Scale",
+        comodel_name="school_character_scale",
+        required=False,
+        ondelete="restrict",
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "The scale whose levels express how often an indicator "
+            "occurs (for example Always, Often, Sometimes, Not Yet). "
+            "Required when the line granularity is Per Indicator."
+        ),
+    )
+    indicator_line_ids = fields.One2many(
+        string="Indicator Lines",
+        comodel_name="school_character_growth_report.indicator_line",
+        inverse_name="report_id",
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        help=(
+            "The per-indicator lines: for each indicator of the selected "
+            "curriculum, the occurrence level observed for the student."
+        ),
+    )
+
+    @api.constrains(
+        "line_granularity",
+        "curriculum_id",
+        "occurrence_scale_id",
+    )
+    def _check_indicator_mode_setup(self):
+        """Reject Per Indicator reports without curriculum or scale.
+
+        :raises ValidationError: when the indicator condition fails
+        """
+        for record in self.sudo():
+            if not record._check_indicator_mode_setup_condition():
+                error_message = (
+                    _(
+                        """
+Context: Save a character growth report per indicator
+Database ID: %s
+Problem: Per Indicator needs a character curriculum and an occurrence scale
+Solution: Select both the character curriculum and the occurrence scale
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_indicator_mode_setup_condition(self):
+        """Tell whether the Per Indicator setup is complete.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: True when valid; never raises
+        """
+        self.ensure_one()
+        if self.line_granularity != "indicator":
+            return True
+        return bool(self.curriculum_id and self.occurrence_scale_id)
+
+    def action_generate_indicator_lines(self):
+        """Create one indicator line per curriculum indicator.
+
+        The button is shown in draft for Per Indicator reports. Existing
+        lines and their occurrence levels are kept.
+
+        :return: nothing; the indicator lines are refreshed in place
+        """
+        for record in self.sudo():
+            record._generate_indicator_lines()
+
+    def _generate_indicator_lines(self):
+        """Add the missing indicator lines of the selected curriculum.
+
+        Walks the curriculum lines in order, then their indicators, and
+        creates one line for every unique indicator that has no line yet.
+        Lines already present are neither changed nor deleted.
+
+        :raises UserError: when the report is not a draft Per Indicator one
+        """
+        self.ensure_one()
+        if self.state != "draft" or self.line_granularity != "indicator":
+            error_message = (
+                _(
+                    """
+Context: Generate indicator lines
+Database ID: %s
+Problem: Indicator lines can only be generated for a draft report per indicator
+Solution: Use a draft report with the Per Indicator granularity
+"""
+                )
+                % (self.id,)
+            )
+            raise UserError(error_message)
+        line_model = self.env["school_character_growth_report.indicator_line"]
+        known = self.indicator_line_ids.mapped("indicator_id")
+        sequence = max(self.indicator_line_ids.mapped("sequence") or [0])
+        vals_list = []
+        for curriculum_line in self.curriculum_id.line_ids:
+            for indicator in curriculum_line.indicator_ids:
+                if indicator in known:
+                    continue
+                known |= indicator
+                sequence += 10
+                vals_list.append(
+                    {
+                        "report_id": self.id,
+                        "indicator_id": indicator.id,
+                        "sequence": sequence,
+                    }
+                )
+        if vals_list:
+            line_model.create(vals_list)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
