@@ -39,6 +39,85 @@ class TestUiSchoolCharacterGrowthReport(HttpSavepointCase):
         )
 
     @classmethod
+    def _create_indicator_report(cls, suffix):
+        """Create a draft per-indicator report on an open curriculum.
+
+        The curriculum is driven to ``open`` as admin, with a flush and
+        cache invalidation between the two transitions so that the cached
+        policy fields are not stale.
+
+        :param suffix: unique suffix used for the backing master data.
+        :return: the created ``school_character_growth_report`` record.
+        """
+        profile = cls.env["school_character_profile"].create(
+            {"name": "TOUR Growth Profile", "code": "TOUR-GRP-PROF-%s" % suffix}
+        )
+        construct = cls.env["school_character_construct"].create(
+            {
+                "name": "TOUR Growth Construct",
+                "code": "TOUR-GRP-CON-%s" % suffix,
+                "profile_id": profile.id,
+            }
+        )
+        indicators = cls.env["school_character_indicator"]
+        for name, code in (
+            ("TOUR GRP Indicator One", "TOUR-GRP-IND-%s-1" % suffix),
+            ("TOUR GRP Indicator Two", "TOUR-GRP-IND-%s-2" % suffix),
+        ):
+            indicators |= cls.env["school_character_indicator"].create(
+                {"name": name, "code": code, "construct_id": construct.id}
+            )
+        scale = cls.env["school_character_scale"].create(
+            {"name": "TOUR Growth Scale", "code": "TOUR-GRP-SCL-%s" % suffix}
+        )
+        cls.env["school_character_level"].create(
+            {
+                "name": "TOUR Growth Level",
+                "code": "TOUR-GRP-LVL-%s" % suffix,
+                "scale_id": scale.id,
+                "sequence": 10,
+            }
+        )
+        year = cls.env["school_academic_year"].create(
+            {
+                "name": "TOUR Growth Year %s" % suffix,
+                "code": "TOUR-GRP-AY-%s" % suffix,
+                "date_start": "2026-07-01",
+                "date_end": "2027-06-30",
+            }
+        )
+        curriculum = cls.env["school_character_curriculum"].create(
+            {
+                "academic_year_id": year.id,
+                "profile_id": profile.id,
+                "user_id": cls.admin.id,
+                "line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "construct_id": construct.id,
+                            "indicator_ids": [(6, 0, indicators.ids)],
+                        },
+                    )
+                ],
+            }
+        )
+        curriculum.with_user(cls.admin).action_confirm()
+        curriculum.flush()
+        curriculum.invalidate_cache(ids=curriculum.ids)
+        curriculum.with_user(cls.admin).action_approve_approval()
+        report = cls._create_report(suffix, "TOUR Growth Student %s" % suffix)
+        report.write(
+            {
+                "line_granularity": "indicator",
+                "curriculum_id": curriculum.id,
+                "occurrence_scale_id": scale.id,
+            }
+        )
+        return report
+
+    @classmethod
     def setUpClass(cls):
         """Create the master data and per-tour fixture reports.
 
@@ -95,6 +174,10 @@ class TestUiSchoolCharacterGrowthReport(HttpSavepointCase):
         cls.rep_finish.flush()
         cls.rep_finish.invalidate_cache(ids=cls.rep_finish.ids)
         cls.rep_finish.with_user(cls.admin).action_approve_approval()
+
+        # 13-generate-indicator-lines: a draft per-indicator report on an
+        # open curriculum that lists two indicators.
+        cls.rep_generate = cls._create_indicator_report("13")
 
         # 12-restart: pre-drive to "cancel".
         cls.rep_restart = cls._create_report("12", "TOUR Growth Student 12")
@@ -179,4 +262,15 @@ class TestUiSchoolCharacterGrowthReport(HttpSavepointCase):
         """
         self.start_tour(
             "/web", "ssi_school_character_growth_report_restart", login="admin"
+        )
+
+    def test_generate_indicator_lines(self):
+        """Run the generate indicator lines tour.
+
+        IK: docs/school_character_growth_report/13-generate-indicator-lines.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_character_growth_report_generate_indicator_lines",
+            login="admin",
         )

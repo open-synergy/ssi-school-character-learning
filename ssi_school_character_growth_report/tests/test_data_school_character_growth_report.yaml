@@ -408,3 +408,338 @@ scenarios:
           date: 2026-12-16
           student_id: "REC: student.id"
           counseling_id: 1
+
+  - name: "Growth Report Per Indicator Granularity"
+    steps:
+      - step: "Setup - create character profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Growth Profile C"
+          code: "GRI-PROF-C"
+
+      - step: "Setup - create first construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct_a"
+        values:
+          name: "Integrity Growth C"
+          code: "GRI-CON-C1"
+          profile_id: "REC: profile.id"
+
+      - step: "Setup - create second construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct_b"
+        values:
+          name: "Service Growth C"
+          code: "GRI-CON-C2"
+          profile_id: "REC: profile.id"
+
+      - step: "Setup - create shared indicator of the first construct"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "indicator_shared"
+        values:
+          name: "Shared Indicator C"
+          code: "GRI-IND-C1"
+          construct_id: "REC: construct_a.id"
+
+      - step: "Setup - create second indicator of the first construct"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "indicator_a"
+        values:
+          name: "Own Indicator C1"
+          code: "GRI-IND-C2"
+          construct_id: "REC: construct_a.id"
+
+      - step: "Setup - create indicator of the second construct"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "indicator_b"
+        values:
+          name: "Own Indicator C2"
+          code: "GRI-IND-C3"
+          construct_id: "REC: construct_b.id"
+
+      - step: "Setup - create occurrence scale"
+        action: "create"
+        model: "school_character_scale"
+        save_as: "scale"
+        values:
+          name: "Occurrence Scale C"
+          code: "GRI-SCL-C"
+
+      - step: "Setup - create occurrence level one"
+        action: "create"
+        model: "school_character_level"
+        save_as: "level_rare"
+        values:
+          name: "Not Yet C"
+          code: "GRI-LVL-C1"
+          scale_id: "REC: scale.id"
+          sequence: 10
+
+      - step: "Setup - create occurrence level two"
+        action: "create"
+        model: "school_character_level"
+        save_as: "level_always"
+        values:
+          name: "Always C"
+          code: "GRI-LVL-C2"
+          scale_id: "REC: scale.id"
+          sequence: 20
+
+      - step: "Setup - create another scale"
+        action: "create"
+        model: "school_character_scale"
+        save_as: "other_scale"
+        values:
+          name: "Other Scale C"
+          code: "GRI-SCL-C9"
+
+      - step: "Setup - create level of the other scale"
+        action: "create"
+        model: "school_character_level"
+        save_as: "level_other"
+        values:
+          name: "Other Level C"
+          code: "GRI-LVL-C9"
+          scale_id: "REC: other_scale.id"
+          sequence: 10
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type Growth C"
+          code: "GRI-GT-C"
+          sequence: 10
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Growth C"
+          code: "GRI-SCH-C"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Growth Student Contact C"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "Student Growth C"
+          code: "GRI-STU-C"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Academic Year Growth C"
+          code: "GRI-AY-C"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+      - step: "Setup - create curriculum sharing one indicator between two lines"
+        action: "create"
+        model: "school_character_curriculum"
+        save_as: "curriculum"
+        values:
+          date: 2026-07-01
+          academic_year_id: "REC: academic_year.id"
+          profile_id: "REC: profile.id"
+          pathway: "core"
+          line_ids:
+            - - 0
+              - 0
+              - construct_id: "REC: construct_a.id"
+                indicator_ids:
+                  - - 6
+                    - 0
+                    - "EVAL: [registry['indicator_shared'].id,
+                      registry['indicator_a'].id]"
+            - - 0
+              - 0
+              - construct_id: "REC: construct_b.id"
+                indicator_ids:
+                  - - 6
+                    - 0
+                    - "EVAL: [registry['indicator_shared'].id,
+                      registry['indicator_b'].id]"
+
+      - step: "Setup - confirm curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Setup - approve curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create growth report without the new fields"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "construct_report"
+        values:
+          date: 2026-12-15
+          student_id: "REC: student.id"
+
+      - step: "Assert granularity defaults to per construct"
+        action: "assert"
+        target: "construct_report"
+        asserts:
+          line_granularity:
+            type: "value"
+            expected: "construct"
+
+      - step: "Per indicator without occurrence scale is rejected"
+        action: "create"
+        model: "school_character_growth_report"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Per Indicator needs a character curriculum"
+        values:
+          date: 2026-12-15
+          student_id: "REC: student.id"
+          line_granularity: "indicator"
+          curriculum_id: "REC: curriculum.id"
+
+      - step: "Per indicator without curriculum is rejected"
+        action: "create"
+        model: "school_character_growth_report"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Per Indicator needs a character curriculum"
+        values:
+          date: 2026-12-15
+          student_id: "REC: student.id"
+          line_granularity: "indicator"
+          occurrence_scale_id: "REC: scale.id"
+
+      - step: "Create growth report per indicator"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report"
+        values:
+          date: 2026-12-15
+          student_id: "REC: student.id"
+          line_granularity: "indicator"
+          curriculum_id: "REC: curriculum.id"
+          occurrence_scale_id: "REC: scale.id"
+
+      - step: "Generate indicator lines"
+        action: "call"
+        target: "report"
+        method: "action_generate_indicator_lines"
+        as_user: "base.user_admin"
+        asserts:
+          indicator_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+      - step: "Fetch the line of the second construct indicator"
+        action: "search"
+        model: "school_character_growth_report.indicator_line"
+        domain:
+          - ["report_id", "=", "REC: report.id"]
+          - ["indicator_id", "=", "REC: indicator_b.id"]
+        save_as: "line_b"
+        expect_count: 1
+
+      - step: "Assert the line is grouped under the construct of its indicator"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          construct_id:
+            type: "m2o"
+            expected: "REC: construct_b"
+
+      - step: "Fill the occurrence level of one line"
+        action: "write"
+        target: "line_b"
+        values:
+          level_id: "REC: level_always.id"
+
+      - step: "Generate indicator lines again"
+        action: "call"
+        target: "report"
+        method: "action_generate_indicator_lines"
+        as_user: "base.user_admin"
+        asserts:
+          indicator_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+      - step: "Assert the filled level is kept"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          level_id:
+            type: "m2o"
+            expected: "REC: level_always"
+
+      - step: "Level of another scale is rejected"
+        action: "write"
+        target: "line_b"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not a level of the occurrence scale"
+        values:
+          level_id: "REC: level_other.id"
+
+      - step: "Duplicate indicator line is rejected"
+        action: "create"
+        model: "school_character_growth_report.indicator_line"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is listed more than once"
+        values:
+          report_id: "REC: report.id"
+          indicator_id: "REC: indicator_b.id"
+
+      - step: "Confirm the growth report"
+        action: "call"
+        target: "report"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Changing a line after draft is rejected"
+        action: "write"
+        target: "line_b"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed while the report is a draft"
+        values:
+          level_id: "REC: level_rare.id"

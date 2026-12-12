@@ -444,5 +444,54 @@ odoo.define(
                 },
             ])
         );
+
+        // IK: docs/school_character_growth_report/13-generate-indicator-lines.md
+        tour.register(
+            "ssi_school_character_growth_report_generate_indicator_lines",
+            {test: true, url: "/web"},
+            [].concat(openMenuSteps(), [
+                {
+                    content: "Open the record",
+                    trigger:
+                        ".o_data_row:contains(TOUR Growth Student 13) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    trigger: ".o_form_view",
+                    run: function () {
+                        return true;
+                    },
+                },
+                {
+                    content: "Open the Indicator Lines tab",
+                    trigger: "a.nav-link:contains(Indicator Lines)",
+                    extra_trigger: ".o_form_view",
+                },
+                {
+                    content: "Click the Generate Indicator Lines button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_generate_indicator_lines']",
+                    extra_trigger: ".o_form_view",
+                },
+                // The indicator names exist on no row before the button
+                // runs, so these rows prove the lines were generated.
+                {
+                    content: "The first indicator line is listed",
+                    trigger:
+                        ".tab-pane.active .o_data_row:contains(TOUR GRP Indicator One)",
+                    run: function () {
+                        return true;
+                    },
+                },
+                {
+                    content: "The second indicator line is listed",
+                    trigger:
+                        ".tab-pane.active .o_data_row:contains(TOUR GRP Indicator Two)",
+                    run: function () {
+                        return true;
+                    },
+                },
+            ])
+        );
     }
 );

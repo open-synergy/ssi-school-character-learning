@@ -5,4 +5,5 @@
 from . import (  # noqa: F401
     school_character_growth_report,
     school_character_growth_report_line,
+    school_character_growth_report_indicator_line,
 )
