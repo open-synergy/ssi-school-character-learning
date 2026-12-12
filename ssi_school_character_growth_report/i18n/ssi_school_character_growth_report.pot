@@ -14,11 +14,67 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_school_character_growth_report
+#: code:addons/ssi_school_character_growth_report/models/school_character_growth_report_indicator_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: %s a growth report indicator line\n"
+"Database ID: %s\n"
+"Problem: Indicator lines can only be changed while the report is a draft\n"
+"Solution: Restart the report to draft before changing its indicator lines\n"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: code:addons/ssi_school_character_growth_report/models/school_character_growth_report.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate indicator lines\n"
+"Database ID: %s\n"
+"Problem: Indicator lines can only be generated for a draft report per indicator\n"
+"Solution: Use a draft report with the Per Indicator granularity\n"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: code:addons/ssi_school_character_growth_report/models/school_character_growth_report.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save a character growth report per indicator\n"
+"Database ID: %s\n"
+"Problem: Per Indicator needs a character curriculum and an occurrence scale\n"
+"Solution: Select both the character curriculum and the occurrence scale\n"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: code:addons/ssi_school_character_growth_report/models/school_character_growth_report_indicator_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save a growth report indicator line\n"
+"Database ID: %s\n"
+"Problem: Indicator %s is listed more than once in the report\n"
+"Solution: Keep a single line for each indicator\n"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: code:addons/ssi_school_character_growth_report/models/school_character_growth_report_indicator_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save a growth report indicator line\n"
+"Database ID: %s\n"
+"Problem: Occurrence %s is not a level of the occurrence scale of the report\n"
+"Solution: Choose a level of the occurrence scale selected on the report\n"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__name
 msgid "# Document"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__report_id
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__report_id
 msgid "# Growth Report"
 msgstr ""
@@ -182,6 +238,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__curriculum_id
+msgid "Character Curriculum"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model,name:ssi_school_character_growth_report.model_school_character_growth_report
 msgid "Character Growth Report"
 msgstr ""
@@ -194,6 +255,11 @@ msgstr ""
 #. module: ssi_school_character_growth_report
 #: model:ir.module.category,name:ssi_school_character_growth_report.school_character_growth_report_workflow_module_category
 msgid "Character Growth Report - Workflow"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model,name:ssi_school_character_growth_report.model_school_character_growth_report_indicator_line
+msgid "Character Growth Report Indicator Line"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
@@ -235,6 +301,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__construct_id
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__construct_id
 msgid "Construct"
 msgstr ""
@@ -246,20 +313,28 @@ msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__create_uid
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__create_uid
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__create_date
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__create_date
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__create_date
 msgid "Created on"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__display_name
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__sequence
+msgid "Display order of this line inside its construct."
 msgstr ""
 
 #. module: ssi_school_character_growth_report
@@ -318,6 +393,11 @@ msgid "Full"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model_terms:ir.ui.view,arch_db:ssi_school_character_growth_report.school_character_growth_report_view_form
+msgid "Generate Indicator Lines"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model_terms:ir.ui.view,arch_db:ssi_school_character_growth_report.school_character_growth_report_view_search
 msgid "Group By"
 msgstr ""
@@ -345,7 +425,15 @@ msgid "Homeroom Teacher"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__level_id
+msgid ""
+"How often the indicator occurs, chosen from the occurrence scale of the "
+"report."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__id
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__id
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__id
 msgid "ID"
 msgstr ""
@@ -372,26 +460,53 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__indicator_id
+msgid "Indicator"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__indicator_line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_character_growth_report.school_character_growth_report_view_form
+msgid "Indicator Lines"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__message_is_follower
 msgid "Is Follower"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report____last_update
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line____last_update
 msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__write_uid
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__write_uid
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__write_date
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__write_date
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_line__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__line_granularity
+msgid ""
+"Level of detail of this report. Per Construct keeps one growth line per "
+"construct (the default). Per Indicator additionally records an occurrence "
+"level for each indicator of the character curriculum of the student's grade."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__line_granularity
+msgid "Line Granularity"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
@@ -498,6 +613,17 @@ msgid "Number of unread messages"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__level_id
+msgid "Occurrence"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__occurrence_scale_id
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__occurrence_scale_id
+msgid "Occurrence Scale"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:res.groups,name:ssi_school_character_growth_report.school_character_growth_report_officer_group
 msgid "Officer"
 msgstr ""
@@ -522,6 +648,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__pathway
 #: model_terms:ir.ui.view,arch_db:ssi_school_character_growth_report.school_character_growth_report_view_search
 msgid "Pathway"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields.selection,name:ssi_school_character_growth_report.selection__school_character_growth_report__line_granularity__construct
+msgid "Per Construct"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields.selection,name:ssi_school_character_growth_report.selection__school_character_growth_report__line_granularity__indicator
+msgid "Per Indicator"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
@@ -574,6 +710,11 @@ msgid "Reviewer"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__open_ok
 msgid ""
 "Start policy\n"
@@ -612,6 +753,14 @@ msgid "The academic year this growth report covers."
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__curriculum_id
+msgid ""
+"The approved character curriculum of the student's grade whose indicators "
+"are listed in the indicator lines. Required when the line granularity is Per"
+" Indicator."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_line__construct_id
 msgid "The character construct this growth line profiles."
 msgstr ""
@@ -625,6 +774,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__report_id
 #: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_line__report_id
 msgid "The character growth report document this line belongs to."
 msgstr ""
@@ -634,6 +784,16 @@ msgstr ""
 msgid ""
 "The character-learning pathway (lite/core/full) this report is compiled at, "
 "chosen per school."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__construct_id
+msgid "The construct (pillar) of the indicator, used for grouping."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__indicator_id
+msgid "The curriculum indicator whose occurrence is recorded."
 msgstr ""
 
 #. module: ssi_school_character_growth_report
@@ -662,6 +822,11 @@ msgid "The homeroom teacher who compiles this growth report."
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_indicator_line__occurrence_scale_id
+msgid "The occurrence scale of the report, limiting the levels."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__overall_narrative
 msgid ""
 "The overall, formative growth narrative for the student across this term, "
@@ -678,10 +843,25 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__indicator_line_ids
+msgid ""
+"The per-indicator lines: for each indicator of the selected curriculum, the "
+"occurrence level observed for the student."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report_line__level_id
 msgid ""
 "The scale level the student achieved for this construct, taken from the "
 "configured character scale. Never hardcoded."
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__occurrence_scale_id
+msgid ""
+"The scale whose levels express how often an indicator occurs (for example "
+"Always, Often, Sometimes, Not Yet). Required when the line granularity is "
+"Per Indicator."
 msgstr ""
 
 #. module: ssi_school_character_growth_report
