@@ -12,5 +12,7 @@ from . import (  # noqa: F401
     school_character_narrative,
     school_character_narrative_line,
     school_character_narrative_recap,
+    school_character_narrative_matrix,
+    school_homeroom,
     school_assessment_journal,
 )

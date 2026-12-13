@@ -25,6 +25,7 @@
         "ssi_transaction_done_mixin",
         "ssi_transaction_cancel_mixin",
         "web_tour",
+        "web_widget_x2many_2d_matrix",
     ],
     "data": [
         "security/ir_module_category/school_character_narrative.xml",
@@ -42,6 +43,7 @@
         "views/school_character_narrative_period.xml",
         "views/school_character_narrative.xml",
         "views/school_character_narrative_recap.xml",
+        "views/school_character_narrative_matrix.xml",
         "views/school_assessment_journal.xml",
         "reports/school_character_narrative.xml",
         "views/assets.xml",

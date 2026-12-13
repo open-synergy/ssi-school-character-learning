@@ -28,6 +28,11 @@ character learning modules, without adding a new character model.
   student and period, with the review result.
 * The assessment journal shows a banner with the Next Step of the previous period of
   the same homeroom.
+* The homeroom form has a **Character Matrix** smart button that opens a read-only
+  matrix of the students against the character narrative periods of the academic year
+  of the homeroom. A done narrative shows its Context (K), Observed Behavior (P),
+  Limited Interpretation (I) and Next Step (L) in the cell, a narrative that is not
+  done shows a draft mark only, and a period without a narrative stays empty.
 
 Work Instruction
 ================
@@ -47,6 +52,7 @@ Work Instruction
 * `Character Narrative - Restart <docs/school_character_narrative/07-restart.md>`_
 * `Character Narrative - Print <docs/school_character_narrative/08-print.md>`_
 * `Character Narrative Recap - View Recap <docs/school_character_narrative_recap/01-view-recap.md>`_
+* `School Homeroom - View Character Narrative Matrix <docs/school_homeroom/19-view-character-narrative-matrix.md>`_
 
 Installation
 ============
@@ -54,4 +60,5 @@ Installation
 To install this module, you need to:
 
 * Install the modules ``ssi_school_academic``, ``ssi_school_character_growth_report``
-  and ``ssi_school_character_evidence``.
+  and ``ssi_school_character_evidence``, and the OCA module
+  ``web_widget_x2many_2d_matrix`` for the character narrative matrix.

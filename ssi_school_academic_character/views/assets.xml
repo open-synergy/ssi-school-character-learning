@@ -4,6 +4,20 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
 <template
+        id="assets_backend"
+        name="ssi_school_academic_character assets backend"
+        inherit_id="web.assets_backend"
+    >
+    <xpath expr="." position="inside">
+        <link
+                rel="stylesheet"
+                type="text/scss"
+                href="/ssi_school_academic_character/static/src/scss/school_character_narrative_matrix.scss"
+            />
+    </xpath>
+</template>
+
+<template
         id="assets_tests"
         name="ssi_school_academic_character assets tests"
         inherit_id="web.assets_tests"
@@ -16,6 +30,10 @@
         <script
                 type="text/javascript"
                 src="/ssi_school_academic_character/static/tests/tours/school_character_narrative_tour.js"
+            />
+        <script
+                type="text/javascript"
+                src="/ssi_school_academic_character/static/tests/tours/school_homeroom_character_narrative_matrix_tour.js"
             />
     </xpath>
 </template>
