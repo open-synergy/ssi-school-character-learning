@@ -185,8 +185,9 @@ Solution: Keep the indicator on the line
                     % (self.id, evidence.indicator_id.display_name)
                 )
                 raise UserError(error_message)
+        kept_indicators = (existing - stale).mapped("indicator_id")
         stale.unlink()
-        for indicator in self.character_indicator_ids - existing.mapped("indicator_id"):
+        for indicator in self.character_indicator_ids - kept_indicators:
             observation = self._get_character_observation(indicator)
             evidence_model.create(
                 self._prepare_character_evidence_values(observation, indicator)

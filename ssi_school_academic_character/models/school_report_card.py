@@ -145,13 +145,15 @@ Solution: Choose a character growth report of the same student and term
     def _60_approve_growth_report(self):
         """Approve the submitted growth report together with the report card.
 
-        Runs as the active user: the approval mixin only approves the
-        approval rows of that user, so a growth report with other
-        approvers keeps waiting for them.
+        Runs as the active user and only when that user is an approver
+        of the growth report (``approve_ok``). Otherwise the growth
+        report keeps waiting for its own approvers.
 
         :return: nothing
         """
         self.ensure_one()
         report = self.growth_report_id.sudo(False)
-        if report and report.state == "confirm":
+        # The policy flags were cached while the report was still draft.
+        report.invalidate_cache(fnames=["approve_ok"], ids=report.ids)
+        if report and report.state == "confirm" and report.approve_ok:
             report.action_approve_approval()

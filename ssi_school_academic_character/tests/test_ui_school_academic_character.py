@@ -127,12 +127,16 @@ class TestUiSchoolAcademicCharacter(HttpSavepointCase):
             {"name": "TOUR SAC Profile", "code": "/"}
         )
         construct = cls.env["school_character_construct"].create(
-            {"name": "TOUR SAC Construct", "code": "/", "profile_id": profile.id}
+            {
+                "name": "TOUR SAC Construct",
+                "code": "TOUR-SAC-CON",
+                "profile_id": profile.id,
+            }
         )
         cls.env["school_character_indicator"].create(
             {
                 "name": "TOUR SAC Indicator",
-                "code": "/",
+                "code": "TOUR-SAC-IND",
                 "construct_id": construct.id,
                 "indicator_type": "positive",
             }
