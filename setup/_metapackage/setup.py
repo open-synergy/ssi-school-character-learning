@@ -8,6 +8,7 @@ setuptools.setup(
     description="Meta package for open-synergy-ssi-school-character-learning Odoo addons",
     version=version,
     install_requires=[
+        'odoo14-addon-ssi_school_academic_character',
         'odoo14-addon-ssi_school_character',
         'odoo14-addon-ssi_school_character_activity',
         'odoo14-addon-ssi_school_character_activity_operating_unit',
