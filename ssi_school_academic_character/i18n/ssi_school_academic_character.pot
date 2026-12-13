@@ -140,6 +140,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__narrative_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__narrative_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__narrative_id
 msgid "# Narrative"
 msgstr ""
@@ -147,6 +148,12 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.actions.report,print_report_name:ssi_school_academic_character.report_school_character_narrative
 msgid "'Character Narrative - %s' % (object.homeroom_id.name or '')"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_character_narrative_matrix.py:0
+#, python-format
+msgid "(Draft…)"
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -365,6 +372,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__cancel
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__cancel
 msgid "Cancelled"
 msgstr ""
@@ -372,6 +380,14 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_line__interpretation
 msgid "Careful reading of the behavior, kept to what was seen."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_homeroom__character_narrative_matrix_ids
+msgid ""
+"Cells of the character narrative matrix of the homeroom: one per student and"
+" per period of the academic year of the homeroom. The record rules of the "
+"character narrative apply."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -405,6 +421,13 @@ msgid "Character Line Granularity"
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_homeroom.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_homeroom_view_form_character_narrative_matrix
+#, python-format
+msgid "Character Matrix"
+msgstr ""
+
+#. module: ssi_school_academic_character
 #: model:ir.actions.report,name:ssi_school_academic_character.report_school_character_narrative
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_workflow_module_category
@@ -420,6 +443,12 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative_line
 msgid "Character Narrative Line"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative_matrix
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom__character_narrative_matrix_ids
+msgid "Character Narrative Matrix"
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -471,6 +500,18 @@ msgid ""
 "Character indicators the note of this line is evidence of. Each indicator "
 "records the note as evidence on the draft character observation of the "
 "student."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__narrative_id
+msgid ""
+"Character narrative of the homeroom in the period. Empty when the homeroom "
+"has no narrative in the period."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__period_id
+msgid "Character narrative period of the column."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -551,9 +592,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__display_name
 msgid "Display Name"
@@ -561,6 +604,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__done
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__done
 msgid "Done"
 msgstr ""
@@ -575,6 +619,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__draft
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__draft
 msgid "Draft"
 msgstr ""
@@ -587,7 +632,13 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__enrollment_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__enrollment_id
 msgid "Enrollment"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__enrollment_id
+msgid "Enrollment of the student in the homeroom."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -600,6 +651,11 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_recap__date_start
 msgid "First day of the period of the narrative."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__date_start
+msgid "First day of the period. It orders the columns."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -693,6 +749,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__homeroom_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__homeroom_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_recap_view_search
@@ -712,13 +769,20 @@ msgid "Homeroom of the narrative."
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__homeroom_id
+msgid "Homeroom the student is enrolled in."
+msgstr ""
+
+#. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__id
 msgid "ID"
@@ -776,9 +840,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type____last_update
 msgid "Last Modified on"
@@ -824,6 +890,13 @@ msgstr ""
 msgid ""
 "Line of the assessment journal this evidence was recorded from. It is empty "
 "for evidence entered by hand."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__line_id
+msgid ""
+"Line of the student in the narrative. Empty when the student has no line in "
+"the period."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -902,6 +975,11 @@ msgid "Narrative (KAPIL)"
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__line_id
+msgid "Narrative Line"
+msgstr ""
+
+#. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_view_form
 msgid "Narrative Lines"
 msgstr ""
@@ -909,6 +987,11 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__narrative_state
 msgid "Narrative State"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__cell_text
+msgid "Narrative Text"
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -989,6 +1072,14 @@ msgid "Nickname of the contact of the student."
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__student_label
+msgid ""
+"Nickname of the student, or the name when there is none, followed by the "
+"code of the student. The code keeps two students with the same nickname on "
+"separate rows."
+msgstr ""
+
+#. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__note
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__note
 msgid "Note"
@@ -1064,6 +1155,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__period_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__period_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__period_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_period_view_form
@@ -1112,6 +1204,7 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__rejected
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__reject
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__reject
 msgid "Rejected"
 msgstr ""
@@ -1219,6 +1312,11 @@ msgid "School Assessment Journal Line"
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_homeroom
+msgid "School Homeroom"
+msgstr ""
+
+#. module: ssi_school_academic_character
 #: model:ir.model,name:ssi_school_academic_character.model_school_report_card
 msgid "School Report Card"
 msgstr ""
@@ -1258,6 +1356,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__date_start
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__date_start
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__date_start
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__date_start
 msgid "Start Date"
@@ -1265,9 +1364,15 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__state
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__state
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__state
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_recap_view_search
 msgid "State"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__state
+msgid "State of the narrative of the period."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -1294,9 +1399,20 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__student_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__student_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_view_form
 msgid "Student"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__student_label
+msgid "Student Label"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__student_id
+msgid "Student of the enrollment."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -1314,6 +1430,15 @@ msgstr ""
 msgid ""
 "Teacher who writes the narrative. It is the homeroom teacher of the selected"
 " Homeroom and can be changed in draft."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__cell_text
+msgid ""
+"Text of the cell. Empty when the student has no line in the period. A "
+"narrative that is not done shows a draft mark only. A done narrative shows "
+"the context (K), observed behavior (P), interpretation (I) and next step "
+"(L), each on its own line, without the parts that are empty."
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -1394,6 +1519,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__confirm
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__confirm
 msgid "Waiting for Approval"
 msgstr ""
