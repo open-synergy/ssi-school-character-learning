@@ -18,14 +18,21 @@ class TestUiSchoolCharacterNarrative(HttpSavepointCase):
     def _advance(cls, record):
         """Confirm and approve a record through its workflow actions.
 
-        :param record: the record to open or finish
+        :param record: the record to open
         :return: nothing
+        :raises AssertionError: when the record is not ``open`` once
+            the workflow actions have run
         """
-        record = record.with_user(cls.admin).with_context(bypass_policy_check=True)
+        record = record.with_user(cls.admin)
         record.action_confirm()
         record.invalidate_cache()
         record.action_approve_approval()
         record.invalidate_cache()
+        if record.state != "open":
+            raise AssertionError(
+                "Fixture %s id %s is in state %r after confirm and "
+                "approve, expected 'open'." % (record._name, record.id, record.state)
+            )
 
     @classmethod
     def _create_period(cls, name, date_start, date_end):
@@ -76,12 +83,16 @@ class TestUiSchoolCharacterNarrative(HttpSavepointCase):
 
         :param narrative: the narrative to confirm
         :return: nothing
+        :raises AssertionError: when the narrative is not ``confirm``
         """
-        narrative = narrative.with_user(cls.admin).with_context(
-            bypass_policy_check=True
-        )
+        narrative = narrative.with_user(cls.admin)
         narrative.action_confirm()
         narrative.invalidate_cache()
+        if narrative.state != "confirm":
+            raise AssertionError(
+                "Fixture %s id %s is in state %r after confirm, "
+                "expected 'confirm'." % (narrative._name, narrative.id, narrative.state)
+            )
 
     @classmethod
     def setUpClass(cls):
@@ -204,9 +215,14 @@ class TestUiSchoolCharacterNarrative(HttpSavepointCase):
         cls._create_narrative("CANCEL", "06")
         restart = cls._create_narrative("RESTART", "07")
         cls._confirm(restart)
-        restart = restart.with_user(cls.admin).with_context(bypass_policy_check=True)
+        restart = restart.with_user(cls.admin)
         restart.action_reject_approval()
         restart.invalidate_cache()
+        if restart.state != "reject":
+            raise AssertionError(
+                "Fixture %s id %s is in state %r after reject, "
+                "expected 'reject'." % (restart._name, restart.id, restart.state)
+            )
         cls._create_narrative("PRINT", "08")
         cls._create_narrative("RECAP", "09")
 

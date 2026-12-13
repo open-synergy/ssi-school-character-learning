@@ -35,6 +35,7 @@ class TestUiSchoolAcademicCharacter(HttpSavepointCase):
 
         :param student: the ``school_student`` to enroll
         :return: the opened ``school_enrollment`` record
+        :raises AssertionError: when the enrollment is not ``open``
         """
         enrollment = cls.env["school_enrollment"].create(
             {
@@ -48,13 +49,17 @@ class TestUiSchoolAcademicCharacter(HttpSavepointCase):
                 "currency_id": cls.env.company.currency_id.id,
             }
         )
-        enrollment = enrollment.with_user(cls.admin).with_context(
-            bypass_policy_check=True
-        )
+        enrollment = enrollment.with_user(cls.admin)
         enrollment.action_confirm()
         enrollment.invalidate_cache()
         enrollment.action_approve_approval()
         enrollment.invalidate_cache()
+        if enrollment.state != "open":
+            raise AssertionError(
+                "Fixture %s id %s is in state %r after confirm and "
+                "approve, expected 'open'."
+                % (enrollment._name, enrollment.id, enrollment.state)
+            )
         return enrollment
 
     @classmethod

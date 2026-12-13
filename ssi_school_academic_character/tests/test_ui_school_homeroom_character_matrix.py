@@ -18,12 +18,19 @@ class TestUiSchoolHomeroomCharacterMatrix(HttpSavepointCase):
 
         :param record: the record to open
         :return: nothing
+        :raises AssertionError: when the record is not ``open`` once
+            the workflow actions have run
         """
-        record = record.with_user(cls.admin).with_context(bypass_policy_check=True)
+        record = record.with_user(cls.admin)
         record.action_confirm()
         record.invalidate_cache()
         record.action_approve_approval()
         record.invalidate_cache()
+        if record.state != "open":
+            raise AssertionError(
+                "Fixture %s id %s is in state %r after confirm and "
+                "approve, expected 'open'." % (record._name, record.id, record.state)
+            )
 
     @classmethod
     def setUpClass(cls):
