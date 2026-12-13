@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_character_narrative_recap_view_search" model="ir.ui.view">
+    <field name="name">school_character_narrative_recap - search</field>
+    <field name="model">school_character_narrative_recap</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="student_id" />
+            <field name="nickname" />
+            <field name="school_id" />
+            <field name="academic_year_id" />
+            <field name="homeroom_id" />
+            <field name="period_id" />
+            <field name="state" />
+            <field name="review_result" />
+            <group expand="0" string="Group By">
+                <filter
+                        name="group_by_period_id"
+                        string="Period"
+                        context="{'group_by': 'period_id'}"
+                    />
+                <filter
+                        name="group_by_school_id"
+                        string="School"
+                        context="{'group_by': 'school_id'}"
+                    />
+                <filter
+                        name="group_by_homeroom_id"
+                        string="Homeroom"
+                        context="{'group_by': 'homeroom_id'}"
+                    />
+                <filter
+                        name="group_by_state"
+                        string="State"
+                        context="{'group_by': 'state'}"
+                    />
+                <filter
+                        name="group_by_review_result"
+                        string="Review Result"
+                        context="{'group_by': 'review_result'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="school_character_narrative_recap_view_tree" model="ir.ui.view">
+    <field name="name">school_character_narrative_recap - tree</field>
+    <field name="model">school_character_narrative_recap</field>
+    <field name="arch" type="xml">
+        <tree create="0" edit="0" delete="0">
+            <field name="student_id" />
+            <field name="nickname" />
+            <field name="homeroom_id" />
+            <field name="period_id" />
+            <field name="state" />
+            <field name="review_result" />
+        </tree>
+    </field>
+</record>
+
+<record id="school_character_narrative_recap_view_pivot" model="ir.ui.view">
+    <field name="name">school_character_narrative_recap - pivot</field>
+    <field name="model">school_character_narrative_recap</field>
+    <field name="arch" type="xml">
+        <pivot>
+            <field name="student_id" type="row" />
+            <field name="period_id" type="col" />
+            <field name="state" type="col" />
+        </pivot>
+    </field>
+</record>
+
+<record id="school_character_narrative_recap_action" model="ir.actions.act_window">
+    <field name="name">Character Narrative Recap</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_character_narrative_recap</field>
+    <field name="view_mode">tree,pivot</field>
+    <field name="context">{'search_default_group_by_period_id': 1}</field>
+</record>
+
+<menuitem
+        id="school_character_narrative_recap_menu"
+        name="Character Narrative Recap"
+        parent="ssi_school.menu_school_classroom"
+        action="school_character_narrative_recap_action"
+        groups="school_character_narrative_viewer_group"
+        sequence="75"
+    />
+</odoo>

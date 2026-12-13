@@ -12,6 +12,18 @@
         />
     <field name="arch" type="xml">
         <data>
+            <xpath expr="//sheet" position="before">
+                <div
+                        name="previous_narrative_banner"
+                        class="alert alert-info"
+                        role="alert"
+                        attrs="{'invisible': [('previous_narrative_next_step', '=', False)]}"
+                    >
+                    <strong>Next Week Plan (from Character Narrative)</strong>
+                    <br />
+                    <field name="previous_narrative_next_step" readonly="1" />
+                </div>
+            </xpath>
             <xpath
                     expr="//field[@name='line_ids']/tree/field[@name='photo_caption']"
                     position="after"

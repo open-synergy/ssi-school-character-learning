@@ -8,4 +8,9 @@ from . import (  # noqa: F401
     school_report_card,
     school_assessment_journal_line,
     school_character_observation_evidence,
+    school_character_narrative_period,
+    school_character_narrative,
+    school_character_narrative_line,
+    school_character_narrative_recap,
+    school_assessment_journal,
 )

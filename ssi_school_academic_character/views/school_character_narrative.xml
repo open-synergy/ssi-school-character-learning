@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_character_narrative_view_search" model="ir.ui.view">
+    <field name="name">school_character_narrative - search</field>
+    <field name="model">school_character_narrative</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="homeroom_id" />
+                <field name="school_id" />
+                <field name="period_id" />
+                <field name="grade_class_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_school_id"
+                            string="School"
+                            context="{'group_by': 'school_id'}"
+                        />
+                    <filter
+                            name="group_by_period_id"
+                            string="Period"
+                            context="{'group_by': 'period_id'}"
+                        />
+                    <filter
+                            name="group_by_grade_class_id"
+                            string="Grade Class"
+                            context="{'group_by': 'grade_class_id'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_character_narrative_view_tree" model="ir.ui.view">
+    <field name="name">school_character_narrative - tree</field>
+    <field name="model">school_character_narrative</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="homeroom_id" />
+                <field name="grade_class_id" />
+                <field name="period_id" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_character_narrative_view_form" model="ir.ui.view">
+    <field name="name">school_character_narrative - form</field>
+    <field name="model">school_character_narrative</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="homeroom_id" />
+                <field name="period_id" domain="[('school_id', '=', school_id)]" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_generate_lines"
+                        type="object"
+                        string="Generate Narrative Lines"
+                        class="oe_highlight"
+                        attrs="{'invisible':[('generate_lines_ok','=',False)]}"
+                    />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+                <field name="teacher_id" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="line" string="Narrative Lines">
+                    <field
+                            name="line_ids"
+                            colspan="4"
+                            nolabel="1"
+                            attrs="{'readonly': [('state', 'not in', ['draft', 'confirm'])]}"
+                        >
+                        <tree>
+                            <field name="narrative_state" invisible="1" />
+                            <field
+                                    name="enrollment_id"
+                                    domain="[('homeroom_id', '=', parent.homeroom_id)]"
+                                />
+                            <field name="student_id" />
+                            <field name="narrative" />
+                            <field name="review_result" />
+                        </tree>
+                        <form>
+                            <field name="narrative_state" invisible="1" />
+                            <group name="line_group_1" string="Student">
+                                <field
+                                        name="enrollment_id"
+                                        domain="[('homeroom_id', '=', parent.homeroom_id)]"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                    />
+                                <field name="student_id" />
+                            </group>
+                            <group name="line_group_2" string="Anecdote Summary">
+                                <field name="anecdote_summary" nolabel="1" />
+                            </group>
+                            <group name="line_group_3" string="Narrative (KAPIL)">
+                                <field
+                                        name="context"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                    />
+                                <field
+                                        name="observed_behavior"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                    />
+                                <field
+                                        name="interpretation"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                    />
+                                <field
+                                        name="next_step"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                    />
+                                <field
+                                        name="narrative"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                    />
+                            </group>
+                            <group
+                                    name="line_group_4"
+                                    string="Review Sheet (Lembar Kritisi)"
+                                >
+                                <field
+                                        name="context_review"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
+                                    />
+                                <field
+                                        name="behavior_review"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
+                                    />
+                                <field
+                                        name="interpretation_review"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
+                                    />
+                                <field
+                                        name="next_step_review"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
+                                    />
+                                <field
+                                        name="review_result"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
+                                    />
+                                <field
+                                        name="revision_note"
+                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
+                                    />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//group[@name='policy_2']" position="inside">
+                <field name="generate_lines_ok" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_character_narrative_action" model="ir.actions.act_window">
+    <field name="name">Character Narratives</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_character_narrative</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_character_narrative_menu"
+        name="Character Narratives"
+        parent="ssi_school.menu_school_classroom"
+        action="school_character_narrative_action"
+        groups="school_character_narrative_viewer_group"
+        sequence="70"
+    />
+</odoo>

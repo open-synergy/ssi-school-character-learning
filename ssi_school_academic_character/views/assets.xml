@@ -13,6 +13,10 @@
                 type="text/javascript"
                 src="/ssi_school_academic_character/static/tests/tours/school_academic_character_tour.js"
             />
+        <script
+                type="text/javascript"
+                src="/ssi_school_academic_character/static/tests/tours/school_character_narrative_tour.js"
+            />
     </xpath>
 </template>
 </odoo>
