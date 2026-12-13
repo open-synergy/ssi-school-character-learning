@@ -1,0 +1,888 @@
+# T-01: the `setup:` block replays before every scenario, so every
+# unique code is generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SAC Grade Type"
+        code: "EVAL: 'SACGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SAC School"
+        code: "EVAL: 'SACSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SAC Academic Year"
+        code: "EVAL: 'SACAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "SAC Term"
+        code: "EVAL: 'SACTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SAC Grade"
+        code: "EVAL: 'SACGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create another grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_other"
+      values:
+        name: "SAC Other Grade"
+        code: "EVAL: 'SACGO%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "SAC Class"
+        code: "EVAL: 'SACCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the employee of the homeroom teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "teacher_employee"
+      values:
+        name: "SAC Teacher Employee"
+        company_id: "REF: base.main_company"
+    - step: "Create the homeroom teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "SAC Teacher"
+        code: "EVAL: 'SACTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: teacher_employee.id"
+    - step: "Create the homeroom"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: teacher.id"
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact"
+      values:
+        name: "SAC Student Contact"
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "SAC Student"
+        code: "EVAL: 'SACST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of the student"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the character profile"
+      action: "create"
+      model: "school_character_profile"
+      save_as: "profile"
+      values:
+        name: "SAC Profile"
+        code: "EVAL: 'SACPF%d' % env['school_character_profile'].search_count([])"
+    - step: "Create the first construct"
+      action: "create"
+      model: "school_character_construct"
+      save_as: "construct_a"
+      values:
+        name: "SAC Construct A"
+        code: "EVAL: 'SACCA%d' % env['school_character_construct'].search_count([])"
+        profile_id: "REC: profile.id"
+    - step: "Create the second construct"
+      action: "create"
+      model: "school_character_construct"
+      save_as: "construct_b"
+      values:
+        name: "SAC Construct B"
+        code: "EVAL: 'SACCB%d' % env['school_character_construct'].search_count([])"
+        profile_id: "REC: profile.id"
+    - step: "Create the indicator of construct A for any grade"
+      action: "create"
+      model: "school_character_indicator"
+      save_as: "indicator_a"
+      values:
+        name: "SAC Indicator A"
+        code: "EVAL: 'SACIA%d' % env['school_character_indicator'].search_count([])"
+        construct_id: "REC: construct_a.id"
+        indicator_type: "positive"
+    - step: "Create the indicator of construct B for the grade"
+      action: "create"
+      model: "school_character_indicator"
+      save_as: "indicator_b"
+      values:
+        name: "SAC Indicator B"
+        code: "EVAL: 'SACIB%d' % env['school_character_indicator'].search_count([])"
+        construct_id: "REC: construct_b.id"
+        indicator_type: "positive"
+        grade_id: "REC: grade.id"
+    - step: "Create the indicator of another grade"
+      action: "create"
+      model: "school_character_indicator"
+      save_as: "indicator_other"
+      values:
+        name: "SAC Indicator Other"
+        code: "EVAL: 'SACIO%d' % env['school_character_indicator'].search_count([])"
+        construct_id: "REC: construct_a.id"
+        indicator_type: "positive"
+        grade_id: "REC: grade_other.id"
+    - step: "Create the report card type without character section"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "type_plain"
+      values:
+        name: "SAC Plain Type"
+        code: "EVAL: 'SACRP%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        assessment_mode: "narrative"
+    - step: "Create the report card type with character section"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "type_character"
+      values:
+        name: "SAC Character Type"
+        code: "EVAL: 'SACRC%d' % env['school_report_card_type'].search_count([])"
+        term_type: "final"
+        assessment_mode: "narrative"
+        show_character_section: true
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "SAC Cancel Reason"
+        code: "EVAL: 'SACCR%d' % env['base.cancel_reason'].search_count([])"
+
+scenarios:
+  - name: "Report Card - Type without character section is not linked"
+    steps:
+      - step: "Create the growth report report"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_plain.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "The report card is not linked to the growth report"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["id", "=", "REC: card.id"]
+          - ["growth_report_id", "=", false]
+        save_as: "card_unlinked"
+        expect_count: 1
+
+  - name: "Report Card - Type with character section links the latest growth report"
+    steps:
+      - step: "Create the growth report report_old"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_old"
+        values:
+          date: 2026-12-01
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the growth report report_new"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_new"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the growth report report_cancel"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_cancel"
+        values:
+          date: 2026-12-20
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Cancel the newest growth report"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "report_cancel"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Add a growth line to the linked report"
+        action: "create"
+        model: "school_character_growth_report.line"
+        values:
+          report_id: "REC: report_new.id"
+          construct_id: "REC: construct_a.id"
+          narrative: "Grows in integrity"
+
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "The latest report that is not cancelled is linked"
+        action: "assert"
+        target: "card"
+        asserts:
+          growth_report_id:
+            type: "m2o"
+            expected: "REC: report_new"
+          show_character_section:
+            type: "value"
+            expected: true
+          growth_report_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Report Card - Growth report of another student is refused"
+    steps:
+      - step: "Create the contact of another student"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_other"
+        values:
+          name: "SAC Other Student Contact"
+
+      - step: "Create another student"
+        action: "create"
+        model: "school_student"
+        save_as: "student_other"
+        values:
+          name: "SAC Other Student"
+          code: "EVAL: 'SACSO%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_other.id"
+          school_id: "REC: school.id"
+
+      - step: "Create the growth report of another student"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_other"
+        values:
+          student_id: "REC: student_other.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "A growth report of another student is refused"
+        action: "write"
+        target: "card"
+        values:
+          growth_report_id: "REC: report_other.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "character growth report is not of the student"
+
+  - name: "Report Card - Confirm and approve follow to the growth report"
+    steps:
+      - step: "Create the growth report report"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "Confirm the report card"
+        action: "call"
+        target: "card"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The growth report is confirmed with the report card"
+        action: "assert"
+        target: "report"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the report card, which finishes it"
+        action: "call"
+        target: "card"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The growth report is approved with the report card"
+        action: "assert"
+        target: "report"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+  - name: "Report Card - Growth report with other approvers keeps waiting"
+    steps:
+      - step: "Create the user of the other approver"
+        action: "create"
+        model: "res.users"
+        save_as: "approver_user"
+        values:
+          name: "SAC Other Approver"
+          login: "EVAL: 'sac_b_%d' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+
+      - step: "Create the approval template of the marked growth reports"
+        action: "create"
+        model: "approval.template"
+        save_as: "approval_template"
+        values:
+          name: "SAC Other Approver Template"
+          model_id:
+            "REF:
+            ssi_school_character_growth_report.model_school_character_growth_report"
+          sequence: 500
+          computation_method: "use_python"
+          python_code: "result = document.overall_narrative == 'SAC-OTHER-APPROVER'"
+          validate_sequence: true
+
+      - step: "Create the approver of the template"
+        action: "create"
+        model: "approval.template_detail"
+        values:
+          template_id: "REC: approval_template.id"
+          approver_selection_method: "use_user"
+          approver_user_ids:
+            - - 6
+              - 0
+              - - "REC: approver_user.id"
+
+      - step: "Create the growth report report"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+          overall_narrative: "SAC-OTHER-APPROVER"
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "Confirm the report card"
+        action: "call"
+        target: "card"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The growth report is confirmed with the report card"
+        action: "assert"
+        target: "report"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the report card, which finishes it"
+        action: "call"
+        target: "card"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The growth report still waits for its own approver"
+        action: "assert"
+        target: "report"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "Journal Line - Tagged indicator creates a draft observation with evidence"
+    steps:
+      - step: "Create the photo of the journal line"
+        action: "create"
+        model: "ir.attachment"
+        save_as: "photo"
+        values:
+          name: "sac-photo.png"
+          datas: "aGVsbG8="
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SAC Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the journal line"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment.id"
+          note_type: "character"
+          date: 2026-12-08
+          context: "Playground"
+          note: "Shared the toys"
+          photo_attachment_ids:
+            - - 6
+              - 0
+              - - "REC: photo.id"
+
+      - step: "Tag the indicator on the line"
+        action: "write"
+        target: "line"
+        values:
+          character_indicator_ids:
+            - - 6
+              - 0
+              - - "REC: indicator_a.id"
+
+      - step: "Find the observation of construct_a"
+        action: "search"
+        model: "school_character_observation"
+        domain:
+          - ["student_id", "=", "REC: student.id"]
+          - ["construct_id", "=", "REC: construct_a.id"]
+        save_as: "observation"
+        expect_count: 1
+
+      - step: "The new observation is draft"
+        action: "assert"
+        target: "observation"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term"
+
+      - step: "Find the evidence of indicator_a"
+        action: "search"
+        model: "school_character_observation.evidence"
+        domain:
+          - ["assessment_journal_line_id", "=", "REC: line.id"]
+          - ["indicator_id", "=", "REC: indicator_a.id"]
+        save_as: "evidence"
+        expect_count: 1
+
+      - step: "The evidence is made from the line"
+        action: "assert"
+        target: "evidence"
+        asserts:
+          observation_id:
+            type: "m2o"
+            expected: "REC: observation"
+          observed_behavior:
+            type: "value"
+            expected: "Shared the toys"
+          context:
+            type: "value"
+            expected: "Playground"
+          source_type:
+            type: "value"
+            expected: "observation"
+          observer_id:
+            type: "m2o"
+            expected: "REC: teacher"
+          attachment_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: photo"
+
+  - name: "Journal Line - Tagged indicator uses the existing draft observation"
+    steps:
+      - step: "Create the draft observation of construct A"
+        action: "create"
+        model: "school_character_observation"
+        save_as: "observation"
+        values:
+          student_id: "REC: student.id"
+          construct_id: "REC: construct_a.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the photo of the journal line"
+        action: "create"
+        model: "ir.attachment"
+        save_as: "photo"
+        values:
+          name: "sac-photo.png"
+          datas: "aGVsbG8="
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SAC Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the journal line"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment.id"
+          note_type: "character"
+          date: 2026-12-08
+          context: "Playground"
+          note: "Shared the toys"
+          photo_attachment_ids:
+            - - 6
+              - 0
+              - - "REC: photo.id"
+
+      - step: "Tag the indicator on the line"
+        action: "write"
+        target: "line"
+        values:
+          character_indicator_ids:
+            - - 6
+              - 0
+              - - "REC: indicator_a.id"
+
+      - step: "Find the observation of construct_a"
+        action: "search"
+        model: "school_character_observation"
+        domain:
+          - ["student_id", "=", "REC: student.id"]
+          - ["construct_id", "=", "REC: construct_a.id"]
+        save_as: "observation_found"
+        expect_count: 1
+
+      - step: "Find the evidence of indicator_a"
+        action: "search"
+        model: "school_character_observation.evidence"
+        domain:
+          - ["assessment_journal_line_id", "=", "REC: line.id"]
+          - ["indicator_id", "=", "REC: indicator_a.id"]
+        save_as: "evidence"
+        expect_count: 1
+
+      - step: "The evidence is in the existing observation"
+        action: "assert"
+        target: "evidence"
+        asserts:
+          observation_id:
+            type: "m2o"
+            expected: "REC: observation"
+
+  - name: "Journal Line - Removing a tag deletes the evidence of a draft observation"
+    steps:
+      - step: "Create the photo of the journal line"
+        action: "create"
+        model: "ir.attachment"
+        save_as: "photo"
+        values:
+          name: "sac-photo.png"
+          datas: "aGVsbG8="
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SAC Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the journal line"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment.id"
+          note_type: "character"
+          date: 2026-12-08
+          context: "Playground"
+          note: "Shared the toys"
+          photo_attachment_ids:
+            - - 6
+              - 0
+              - - "REC: photo.id"
+
+      - step: "Tag two indicators on the line"
+        action: "write"
+        target: "line"
+        values:
+          character_indicator_ids:
+            - - 6
+              - 0
+              - - "REC: indicator_a.id"
+                - "REC: indicator_b.id"
+
+      - step: "Find the evidence of indicator_a"
+        action: "search"
+        model: "school_character_observation.evidence"
+        domain:
+          - ["assessment_journal_line_id", "=", "REC: line.id"]
+          - ["indicator_id", "=", "REC: indicator_a.id"]
+        save_as: "evidence_a"
+        expect_count: 1
+
+      - step: "Find the evidence of indicator_b"
+        action: "search"
+        model: "school_character_observation.evidence"
+        domain:
+          - ["assessment_journal_line_id", "=", "REC: line.id"]
+          - ["indicator_id", "=", "REC: indicator_b.id"]
+        save_as: "evidence_b"
+        expect_count: 1
+
+      - step: "Find the observation of construct_a"
+        action: "search"
+        model: "school_character_observation"
+        domain:
+          - ["student_id", "=", "REC: student.id"]
+          - ["construct_id", "=", "REC: construct_a.id"]
+        save_as: "observation_a"
+        expect_count: 1
+
+      - step: "Remove the second tag"
+        action: "write"
+        target: "line"
+        values:
+          character_indicator_ids:
+            - - 6
+              - 0
+              - - "REC: indicator_a.id"
+
+      - step: "Find the evidence of indicator_b"
+        action: "search"
+        model: "school_character_observation.evidence"
+        domain:
+          - ["assessment_journal_line_id", "=", "REC: line.id"]
+          - ["indicator_id", "=", "REC: indicator_b.id"]
+        save_as: "evidence_b_gone"
+        expect_count: 0
+
+      - step: "Find the evidence of indicator_a"
+        action: "search"
+        model: "school_character_observation.evidence"
+        domain:
+          - ["assessment_journal_line_id", "=", "REC: line.id"]
+          - ["indicator_id", "=", "REC: indicator_a.id"]
+        save_as: "evidence_a_kept"
+        expect_count: 1
+
+      - step: "Confirm the observation of construct A"
+        action: "call"
+        target: "observation_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The tag of a processed observation cannot be removed"
+        action: "write"
+        target: "line"
+        values:
+          character_indicator_ids:
+            - - 5
+              - 0
+              - 0
+        expect_error:
+          type: "UserError"
+          message_contains: "already in a processed observation"
+
+  - name: "Journal Line - Indicators of another grade are not allowed"
+    steps:
+      - step: "Create the photo of the journal line"
+        action: "create"
+        model: "ir.attachment"
+        save_as: "photo"
+        values:
+          name: "sac-photo.png"
+          datas: "aGVsbG8="
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SAC Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the journal line"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment.id"
+          note_type: "character"
+          date: 2026-12-08
+          context: "Playground"
+          note: "Shared the toys"
+          photo_attachment_ids:
+            - - 6
+              - 0
+              - - "REC: photo.id"
+
+      - step: "The indicator of the grade is allowed"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          - ["id", "=", "REC: indicator_b.id"]
+          - ["id", "in", "EVAL: registry['line'].allowed_character_indicator_ids.ids"]
+        save_as: "allowed_found"
+        expect_count: 1
+
+      - step: "The indicator of another grade is not allowed"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          - ["id", "=", "REC: indicator_other.id"]
+          - ["id", "in", "EVAL: registry['line'].allowed_character_indicator_ids.ids"]
+        save_as: "not_allowed_found"
+        expect_count: 0

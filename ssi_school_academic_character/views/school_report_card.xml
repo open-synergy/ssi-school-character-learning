@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_report_card_view_form" model="ir.ui.view">
+    <field name="name">school_report_card - form (character)</field>
+    <field name="model">school_report_card</field>
+    <field name="inherit_id" ref="ssi_school_academic.school_report_card_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//page[@name='extracurricular']" position="after">
+                <page
+                        name="character"
+                        string="Character"
+                        attrs="{'invisible': [('show_character_section', '=', False)]}"
+                    >
+                    <field name="show_character_section" invisible="1" />
+                    <field name="growth_report_line_granularity" invisible="1" />
+                    <group name="character_header" col="2">
+                        <field name="growth_report_id" />
+                    </group>
+                    <separator string="Growth Narrative" />
+                    <field name="growth_report_line_ids" nolabel="1">
+                        <tree>
+                            <field name="construct_id" />
+                            <field name="level_id" />
+                            <field name="narrative" />
+                            <field name="next_step" />
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="construct_id" />
+                                <field name="level_id" />
+                                <field name="narrative" />
+                                <field name="next_step" />
+                            </group>
+                        </form>
+                    </field>
+                    <separator
+                            string="Indicators"
+                            attrs="{'invisible': [('growth_report_line_granularity', '!=', 'indicator')]}"
+                        />
+                    <field
+                            name="growth_report_indicator_line_ids"
+                            nolabel="1"
+                            attrs="{'invisible': [('growth_report_line_granularity', '!=', 'indicator')]}"
+                        >
+                        <tree>
+                            <field name="construct_id" />
+                            <field name="indicator_id" />
+                            <field name="level_id" />
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="construct_id" />
+                                <field name="indicator_id" />
+                                <field name="level_id" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
