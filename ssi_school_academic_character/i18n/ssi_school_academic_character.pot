@@ -1,0 +1,195 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_academic_character
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_assessment_journal_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Remove character indicator\n"
+"Database ID: %s\n"
+"Problem: The character evidence of indicator %s is already in a processed observation\n"
+"Solution: Keep the indicator on the line\n"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_report_card.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Report Card\n"
+"Context: Save report card\n"
+"Database ID: %s\n"
+"Problem: The character growth report is not of the student and the academic term of the report card.\n"
+"Solution: Choose a character growth report of the same student and term\n"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__allowed_character_indicator_ids
+msgid "Allowed Character Indicators"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__assessment_journal_line_id
+msgid "Assessment Journal Line"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_report_card_view_form
+msgid "Character"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__growth_report_line_ids
+msgid "Character Growth Lines"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__growth_report_id
+msgid "Character Growth Report"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__growth_report_indicator_line_ids
+msgid "Character Indicator Lines"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__character_indicator_ids
+msgid "Character Indicators"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__growth_report_line_granularity
+msgid "Character Line Granularity"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_character_observation_evidence
+msgid "Character Observation Evidence Entry"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card__growth_report_id
+msgid ""
+"Character growth report of the student for the academic term of the report "
+"card. It is picked automatically when the report card type shows the "
+"character section: the latest report that is not cancelled."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_assessment_journal_line__allowed_character_indicator_ids
+msgid "Character indicators that may be tagged on this line."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_assessment_journal_line__character_indicator_ids
+msgid ""
+"Character indicators the note of this line is evidence of. Each indicator "
+"records the note as evidence on the draft character observation of the "
+"student."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_report_card_view_form
+msgid "Growth Narrative"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card__growth_report_indicator_line_ids
+msgid "Indicator lines of the linked character growth report."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_report_card_view_form
+msgid "Indicators"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card__growth_report_line_granularity
+msgid "Level of detail of the linked character growth report."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_observation_evidence__assessment_journal_line_id
+msgid ""
+"Line of the assessment journal this evidence was recorded from. It is empty "
+"for evidence entered by hand."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card__growth_report_line_ids
+msgid "Narrative per pillar of the linked character growth report."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_assessment_journal_line
+msgid "School Assessment Journal Line"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_report_card
+msgid "School Report Card"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_report_card_type
+msgid "School Report Card Type"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__show_character_section
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__show_character_section
+msgid "Show Character Section"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card_type__show_character_section
+msgid ""
+"When checked, the report cards of this type are linked to the character "
+"growth report of the student for the same academic term, show its narrative "
+"per pillar on the Character page, and submit and approve it together with "
+"the report card."
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card__show_character_section
+msgid "Whether the report card type shows the character section."
+msgstr ""
