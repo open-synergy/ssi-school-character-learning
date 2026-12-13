@@ -116,11 +116,13 @@ class TestSchoolCharacterNarrativeMatrix(YamlTransactionCase):
                     "currency_id": env.company.currency_id.id,
                 }
             )
-            enrollment = enrollment.with_context(bypass_policy_check=True)
-            enrollment.action_confirm()
+            # OdooBot (uid 1) is not an approver; the admin user is.
+            admin = env.ref("base.user_admin")
+            enrollment.with_user(admin).action_confirm()
             enrollment.invalidate_cache()
-            enrollment.action_approve_approval()
+            enrollment.with_user(admin).action_approve_approval()
             enrollment.invalidate_cache()
+            self.assertEqual(enrollment.state, "open")
         self.periods = {}
         for name, date_start, date_end in (
             ("P3", "2026-10-01", "2026-10-31"),
