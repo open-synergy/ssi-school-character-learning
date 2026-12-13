@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_character_narrative_period_view_search" model="ir.ui.view">
+    <field name="name">school_character_narrative_period - search</field>
+    <field name="model">school_character_narrative_period</field>
+    <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_school"
+                            string="School"
+                            context="{'group_by': 'school_id'}"
+                        />
+                    <filter
+                            name="group_by_academic_year"
+                            string="Academic Year"
+                            context="{'group_by': 'academic_year_id'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_character_narrative_period_view_tree" model="ir.ui.view">
+    <field name="name">school_character_narrative_period - tree</field>
+    <field name="model">school_character_narrative_period</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_character_narrative_period_view_form" model="ir.ui.view">
+    <field name="name">school_character_narrative_period - form</field>
+    <field name="model">school_character_narrative_period</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//notebook/page[@name='note']" position="before">
+                <page name="period" string="Period">
+                    <group name="period_group_1" string="Period Configuration">
+                        <field name="school_id" />
+                        <field name="academic_year_id" />
+                        <field name="date_start" />
+                        <field name="date_end" />
+                    </group>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_character_narrative_period_action" model="ir.actions.act_window">
+    <field name="name">Character Narrative Periods</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_character_narrative_period</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_character_narrative_period_menu"
+        name="Character Narrative Periods"
+        parent="ssi_school_character.menu_character_configuration"
+        action="school_character_narrative_period_action"
+        groups="school_character_narrative_period_group"
+        sequence="70"
+    />
+</odoo>

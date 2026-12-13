@@ -4,5 +4,8 @@
 
 from . import (  # noqa: F401
     test_school_academic_character,
+    test_school_character_narrative,
+    test_school_character_narrative_report,
     test_ui_school_academic_character,
+    test_ui_school_character_narrative,
 )

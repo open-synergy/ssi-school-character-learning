@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="report_school_character_narrative" model="ir.actions.report">
+    <field name="name">Character Narrative</field>
+    <field name="model">school_character_narrative</field>
+    <field name="report_type">qweb-pdf</field>
+    <field
+            name="report_name"
+        >ssi_school_academic_character.report_school_character_narrative_pdf</field>
+    <field
+            name="report_file"
+        >ssi_school_academic_character.report_school_character_narrative_pdf</field>
+    <field name="binding_model_id" ref="model_school_character_narrative" />
+    <field name="binding_type">report</field>
+    <field
+            name="print_report_name"
+        >'Character Narrative - %s' % (object.homeroom_id.name or '')</field>
+    <field
+            name="groups_id"
+            eval="[(4, ref('ssi_school_academic_character.school_character_narrative_viewer_group'))]"
+        />
+</record>
+
+<template id="report_school_character_narrative_document">
+    <t t-call="web.external_layout">
+        <div class="page">
+            <h4 class="text-center">Character Narrative</h4>
+            <table class="table table-sm table-borderless">
+                <tr>
+                    <td style="width: 20%;">Homeroom</td>
+                    <td>
+                        <span t-field="doc.homeroom_id.name" />
+                    </td>
+                    <td style="width: 20%;">Period</td>
+                    <td>
+                        <span t-field="doc.period_id.name" />
+                        (
+                        <span t-field="doc.date_start" />
+ -
+                        <span t-field="doc.date_end" />
+                        )
+                    </td>
+                </tr>
+                <tr>
+                    <td>Homeroom Teacher</td>
+                    <td>
+                        <span t-field="doc.teacher_id.name" />
+                    </td>
+                    <td>Academic Year</td>
+                    <td>
+                        <span t-field="doc.academic_year_id.name" />
+                    </td>
+                </tr>
+            </table>
+            <t t-foreach="doc.line_ids" t-as="line">
+                <div style="page-break-inside: avoid;">
+                    <h5>
+                        <span t-field="line.student_id.name" />
+                    </h5>
+                    <table
+                            class="table table-sm table-bordered"
+                            style="font-size: 11px;"
+                        >
+                        <tr>
+                            <th style="width: 25%;">Context (K)</th>
+                            <td>
+                                <span t-field="line.context" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Observed Behavior (P)</th>
+                            <td>
+                                <span t-field="line.observed_behavior" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Limited Interpretation (I)</th>
+                            <td>
+                                <span t-field="line.interpretation" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Next Step (L)</th>
+                            <td>
+                                <span t-field="line.next_step" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Narrative</th>
+                            <td>
+                                <span t-field="line.narrative" />
+                            </td>
+                        </tr>
+                        <t t-if="line.review_result or line.revision_note">
+                            <tr>
+                                <th>Review Result</th>
+                                <td>
+                                    <span t-field="line.review_result" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Revision Note</th>
+                                <td>
+                                    <span t-field="line.revision_note" />
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+            </t>
+        </div>
+    </t>
+</template>
+
+<template id="report_school_character_narrative_pdf">
+    <t t-foreach="docs" t-as="doc">
+        <t
+                t-call="ssi_school_academic_character.report_school_character_narrative_document"
+            />
+    </t>
+</template>
+</odoo>

@@ -15,12 +15,38 @@ character learning modules, without adding a new character model.
   and approves it together with the report card.
 * A journal line can be tagged with character indicators. Each tag records the note
   of the line as evidence on the draft character observation of the student.
+* A **Character Narrative Period** master, kept per school, lists the periods the
+  homeroom teachers write a character narrative for. The periods of one school never
+  overlap.
+* A **Character Narrative (KAPIL)** is written per homeroom and period. Each student
+  has a line with Context (K), Observed Behavior (P), Limited Interpretation (I) and
+  Next Step (L), joined into an editable narrative, and an anecdote summary collected
+  from the assessment journals of the period. A validator fills in the review sheet
+  (Lembar Kritisi) while the narrative waits for approval, and approving it makes it
+  done. The narrative can be printed as a PDF.
+* The **Character Narrative Recap** lists the narratives that are not cancelled per
+  student and period, with the review result.
+* The assessment journal shows a banner with the Next Step of the previous period of
+  the same homeroom.
 
 Work Instruction
 ================
 
 * `School Report Card - Review Character Section <docs/school_report_card/12-review-character-section.md>`_
 * `School Assessment Journal - Tag Character Indicators <docs/school_assessment_journal/07-tag-character-indicators.md>`_
+* `School Assessment Journal - Read Previous Narrative Plan <docs/school_assessment_journal/08-read-previous-narrative-plan.md>`_
+* `Character Narrative Period - Create <docs/school_character_narrative_period/01-create.md>`_
+* `Character Narrative Period - Edit <docs/school_character_narrative_period/02-edit.md>`_
+* `Character Narrative Period - Delete <docs/school_character_narrative_period/03-delete.md>`_
+* `Character Narrative - Create <docs/school_character_narrative/01-create.md>`_
+* `Character Narrative - Generate Lines <docs/school_character_narrative/02-generate-lines.md>`_
+* `Character Narrative - Confirm <docs/school_character_narrative/03-confirm.md>`_
+* `Character Narrative - Review and Approve <docs/school_character_narrative/04-review-and-approve.md>`_
+* `Character Narrative - Reject <docs/school_character_narrative/05-reject.md>`_
+* `Character Narrative - Cancel <docs/school_character_narrative/06-cancel.md>`_
+* `Character Narrative - Restart <docs/school_character_narrative/07-restart.md>`_
+* `Character Narrative - Print <docs/school_character_narrative/08-print.md>`_
+* `Character Narrative Recap - View Recap <docs/school_character_narrative_recap/01-view-recap.md>`_
 
 Installation
 ============
