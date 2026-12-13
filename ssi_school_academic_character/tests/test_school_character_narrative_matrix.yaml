@@ -1,0 +1,562 @@
+# T-01: the `setup:` block replays before every scenario, so every
+# unique code and login is generated per replay and aliases never
+# carry over between scenarios.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SMX Grade Type"
+        code: "EVAL: 'SMXGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school_1"
+      values:
+        name: "SMX School"
+        code: "EVAL: 'SMXS%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year Y1"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_1"
+      values:
+        name: "SMX Year 1"
+        code: "EVAL: 'SMXY1%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create academic year Y2"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_2"
+      values:
+        name: "SMX Year 2"
+        code: "EVAL: 'SMXY2%d' % env['school_academic_year'].search_count([])"
+        date_start: 2027-07-01
+        date_end: 2028-06-30
+    - step: "Create the academic term of Y1, open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SMX Term"
+        code: "EVAL: 'SMXTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year_1.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SMX Grade"
+        code: "EVAL: 'SMXGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create grade class 1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_1"
+      values:
+        name: "SMX Class 1"
+        code: "EVAL: 'SMXC1%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school_1.id"
+        grade_id: "REC: grade.id"
+    - step: "Create grade class 2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_2"
+      values:
+        name: "SMX Class 2"
+        code: "EVAL: 'SMXC2%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school_1.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the home address partner of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "w1_partner"
+      values:
+        name: "SMX Teacher 1 Home Address"
+    - step: "Create the user of teacher 1, a homeroom teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "w1_user"
+      values:
+        name: "SMX Teacher 1 User"
+        login: "EVAL: 'smx_w1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_viewer_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_user_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_homeroom_teacher_group"
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "w1_employee"
+      values:
+        name: "SMX Teacher 1 Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: w1_partner.id"
+        user_id: "REC: w1_user.id"
+    - step: "Create teacher 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "w1"
+      values:
+        name: "SMX Teacher 1"
+        code: "EVAL: 'SMXT1%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: w1_employee.id"
+    - step: "Create the home address partner of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "w2_partner"
+      values:
+        name: "SMX Teacher 2 Home Address"
+    - step: "Create the user of teacher 2, a homeroom teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "w2_user"
+      values:
+        name: "SMX Teacher 2 User"
+        login: "EVAL: 'smx_w2_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_viewer_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_user_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_homeroom_teacher_group"
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "w2_employee"
+      values:
+        name: "SMX Teacher 2 Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: w2_partner.id"
+        user_id: "REC: w2_user.id"
+    - step: "Create teacher 2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "w2"
+      values:
+        name: "SMX Teacher 2"
+        code: "EVAL: 'SMXT2%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: w2_employee.id"
+    - step: "Create the validator V, in the validator group and the company ownership"
+      action: "create"
+      model: "res.users"
+      save_as: "validator_user"
+      values:
+        name: "SMX Validator"
+        login: "EVAL: 'smx_v_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_viewer_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_user_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_validator_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_homeroom_teacher_group"
+              - "REF:
+                ssi_school_academic_character.school_character_narrative_company_group"
+    - step: "Create homeroom 1 led by teacher 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_1"
+      values:
+        academic_year_id: "REC: year_1.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school_1.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        teacher_id: "REC: w1.id"
+    - step: "Create homeroom 2 led by teacher 2"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_2"
+      values:
+        academic_year_id: "REC: year_1.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school_1.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_2.id"
+        teacher_id: "REC: w2.id"
+    - step: "Create the contact of student A"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_a"
+      values:
+        name: "SMX Student A Contact"
+        nickname: "Nicky"
+    - step: "Create student A"
+      action: "create"
+      model: "school_student"
+      save_as: "student_a"
+      values:
+        name: "SMX Student A"
+        code: "EVAL: 'SMXSTA%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_a.id"
+        school_id: "REC: school_1.id"
+    - step: "Create the enrollment of student A in homeroom 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_a"
+      values:
+        academic_year_id: "REC: year_1.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school_1.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_a.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student A"
+      action: "call"
+      target: "enrollment_a"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student A, which opens it"
+      action: "call"
+      target: "enrollment_a"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the contact of student B"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_b"
+      values:
+        name: "SMX Student B Contact"
+    - step: "Create student B"
+      action: "create"
+      model: "school_student"
+      save_as: "student_b"
+      values:
+        name: "SMX Student B"
+        code: "EVAL: 'SMXSTB%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_b.id"
+        school_id: "REC: school_1.id"
+    - step: "Create the enrollment of student B in homeroom 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_b"
+      values:
+        academic_year_id: "REC: year_1.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school_1.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_b.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student B"
+      action: "call"
+      target: "enrollment_b"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student B, which opens it"
+      action: "call"
+      target: "enrollment_b"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create period P3"
+      action: "create"
+      model: "school_character_narrative_period"
+      save_as: "period_3"
+      values:
+        name: "SMX P3"
+        code:
+          "EVAL: 'SMXP3%d' % env['school_character_narrative_period'].search_count([])"
+        school_id: "REC: school_1.id"
+        academic_year_id: "REC: year_1.id"
+        date_start: 2026-10-01
+        date_end: 2026-10-31
+    - step: "Create period P1"
+      action: "create"
+      model: "school_character_narrative_period"
+      save_as: "period_1"
+      values:
+        name: "SMX P1"
+        code:
+          "EVAL: 'SMXP1%d' % env['school_character_narrative_period'].search_count([])"
+        school_id: "REC: school_1.id"
+        academic_year_id: "REC: year_1.id"
+        date_start: 2026-08-01
+        date_end: 2026-08-31
+    - step: "Create period P2"
+      action: "create"
+      model: "school_character_narrative_period"
+      save_as: "period_2"
+      values:
+        name: "SMX P2"
+        code:
+          "EVAL: 'SMXP2%d' % env['school_character_narrative_period'].search_count([])"
+        school_id: "REC: school_1.id"
+        academic_year_id: "REC: year_1.id"
+        date_start: 2026-09-01
+        date_end: 2026-09-30
+    - step: "Create period P4"
+      action: "create"
+      model: "school_character_narrative_period"
+      save_as: "period_4"
+      values:
+        name: "SMX P4"
+        code:
+          "EVAL: 'SMXP4%d' % env['school_character_narrative_period'].search_count([])"
+        school_id: "REC: school_1.id"
+        academic_year_id: "REC: year_2.id"
+        date_start: 2027-08-01
+        date_end: 2027-08-31
+    - step: "Create the narrative of homeroom 1 in P1"
+      action: "create"
+      model: "school_character_narrative"
+      save_as: "narrative_1"
+      values:
+        homeroom_id: "REC: homeroom_1.id"
+        period_id: "REC: period_1.id"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the narrative lines of P1"
+      action: "call"
+      target: "narrative_1"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "draft"
+    - step: "Create the narrative of homeroom 1 in P2"
+      action: "create"
+      model: "school_character_narrative"
+      save_as: "narrative_2"
+      values:
+        homeroom_id: "REC: homeroom_1.id"
+        period_id: "REC: period_2.id"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the narrative lines of P2"
+      action: "call"
+      target: "narrative_2"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "draft"
+    - step: "Get the line of student A in P1"
+      action: "search"
+      model: "school_character_narrative.line"
+      domain:
+        - ["narrative_id", "=", "REC: narrative_1.id"]
+        - ["student_id", "=", "REC: student_a.id"]
+      save_as: "line_a1"
+      expect_count: 1
+    - step: "Fill the K, P, I and L of student A in P1"
+      action: "write"
+      target: "line_a1"
+      as_user: "base.user_admin"
+      values:
+        context: "SMX context"
+        observed_behavior: "SMX behavior"
+        interpretation: "SMX reading"
+        next_step: "SMX next"
+    - step: "Get the line of student A in P2"
+      action: "search"
+      model: "school_character_narrative.line"
+      domain:
+        - ["narrative_id", "=", "REC: narrative_2.id"]
+        - ["student_id", "=", "REC: student_a.id"]
+      save_as: "line_a2"
+      expect_count: 1
+    - step: "Fill the K of student A in P2, which must stay hidden in draft"
+      action: "write"
+      target: "line_a2"
+      as_user: "base.user_admin"
+      values:
+        context: "SMX hidden draft"
+    - step: "Confirm the narrative of P1"
+      action: "call"
+      target: "narrative_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the narrative of P1 as the validator"
+      action: "call"
+      target: "narrative_1"
+      method: "action_approve_approval"
+      as_user: "validator_user"
+      asserts:
+        state:
+          type: "value"
+          expected: "done"
+
+scenarios:
+  - name: "Character Narrative Matrix - Cells hold the narrative of the period"
+    steps:
+      - step: "Two students against three periods of the year, no row of P4"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+        save_as: "matrix_all"
+        expect_count: 6
+      - step: "No row of the period of the other academic year"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["period_id", "=", "REC: period_4.id"]
+        save_as: "matrix_p4"
+        expect_count: 0
+      - step: "Get the cell of student A in P1"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+          - ["period_id", "=", "REC: period_1.id"]
+          - ["student_id", "=", "REC: student_a.id"]
+        save_as: "cell_a1"
+        expect_count: 1
+      - step: "The done narrative shows the K, P, I and L in one line each"
+        action: "assert"
+        target: "cell_a1"
+        asserts:
+          cell_text:
+            type: "value"
+            expected: "K: SMX context\nP: SMX behavior\nI: SMX reading\nL: SMX next"
+      - step: "Get the cell of student A in P2"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+          - ["period_id", "=", "REC: period_2.id"]
+          - ["student_id", "=", "REC: student_a.id"]
+        save_as: "cell_a2"
+        expect_count: 1
+      - step: "The draft narrative shows the mark only"
+        action: "assert"
+        target: "cell_a2"
+        asserts:
+          cell_text:
+            type: "value"
+            expected: "(Draft\u2026)"
+      - step: "Get the cell of student A in P3, a period without a narrative"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+          - ["period_id", "=", "REC: period_3.id"]
+          - ["student_id", "=", "REC: student_a.id"]
+        save_as: "cell_a3"
+        expect_count: 1
+      - step: "The cell of the period without a narrative is empty"
+        action: "assert"
+        target: "cell_a3"
+        asserts:
+          cell_text:
+            type: "value"
+            expected: false
+      - step: "Get the cell of student B in P3"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+          - ["period_id", "=", "REC: period_3.id"]
+          - ["student_id", "=", "REC: student_b.id"]
+        save_as: "cell_b3"
+        expect_count: 1
+      - step: "The cell of student B in P3 is empty too"
+        action: "assert"
+        target: "cell_b3"
+        asserts:
+          cell_text:
+            type: "value"
+            expected: false
+      - step: "Get the cell of student B in P1, who has a line without text"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+          - ["period_id", "=", "REC: period_1.id"]
+          - ["student_id", "=", "REC: student_b.id"]
+        save_as: "cell_b1"
+        expect_count: 1
+      - step: "The label of student B is the name and the code"
+        action: "assert"
+        target: "cell_b1"
+        asserts:
+          student_label:
+            type: "value"
+            expected: "EVAL: 'SMX Student B [%s]' % registry['student_b'].code"
+          cell_text:
+            type: "value"
+            expected: false
+
+  - name: "Character Narrative Matrix - Access follows the data ownership"
+    steps:
+      - step: "Teacher 1 reads the six cells of the own homeroom"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        as_user: "w1_user"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+        save_as: "matrix_w1"
+        expect_count: 6
+      - step: "Teacher 2 finds no cell of the other homeroom"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        as_user: "w2_user"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+        save_as: "matrix_w2"
+        expect_count: 0
+      - step: "Get a cell as the administrator"
+        action: "search"
+        model: "school_character_narrative_matrix"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_1.id"]
+          - ["period_id", "=", "REC: period_1.id"]
+          - ["student_id", "=", "REC: student_a.id"]
+        save_as: "cell_admin"
+        expect_count: 1
+      - step: "The matrix is read-only for the homeroom teacher"
+        action: "write"
+        target: "cell_admin"
+        as_user: "w1_user"
+        values:
+          student_label: "SMX changed"
+        expect_error:
+          type: "AccessError"

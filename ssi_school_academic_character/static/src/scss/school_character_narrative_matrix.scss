@@ -1,0 +1,8 @@
+// Cells of the character narrative matrix need room: the narrative
+// text is several lines (K/P/I/L) and each line keeps its break.
+.o_school_character_narrative_matrix {
+    td.o_list_text {
+        min-width: 16rem;
+        vertical-align: top;
+    }
+}

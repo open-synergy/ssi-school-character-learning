@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_homeroom_character_narrative_matrix_view_form" model="ir.ui.view">
+    <field name="name">school_homeroom - character narrative matrix - form</field>
+    <field name="model">school_homeroom</field>
+    <field name="priority" eval="99" />
+    <field name="arch" type="xml">
+        <form create="0" edit="0" delete="0">
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" readonly="1" />
+                    </h1>
+                </div>
+                <group name="header">
+                    <group name="header_left">
+                        <field name="school_id" readonly="1" />
+                        <field name="academic_year_id" readonly="1" />
+                    </group>
+                    <group name="header_right">
+                        <field name="grade_class_id" readonly="1" />
+                        <field name="teacher_id" readonly="1" />
+                    </group>
+                </group>
+                <field
+                        name="character_narrative_matrix_ids"
+                        widget="x2many_2d_matrix"
+                        field_x_axis="period_id"
+                        field_y_axis="student_label"
+                        field_value="cell_text"
+                        x_axis_clickable="0"
+                        y_axis_clickable="0"
+                        class="o_school_character_narrative_matrix"
+                        readonly="1"
+                        nolabel="1"
+                    >
+                    <tree>
+                        <field name="period_id" />
+                        <field name="student_label" />
+                        <field name="cell_text" />
+                    </tree>
+                    <form>
+                        <group>
+                            <field name="period_id" />
+                            <field name="student_label" />
+                            <field name="cell_text" />
+                        </group>
+                    </form>
+                </field>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="school_homeroom_view_form_character_narrative_matrix" model="ir.ui.view">
+    <field name="name">school_homeroom - form - character narrative matrix</field>
+    <field name="model">school_homeroom</field>
+    <field name="inherit_id" ref="ssi_school.school_homeroom_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="action_view_character_narrative_matrix"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-th"
+                        string="Character Matrix"
+                        groups="ssi_school_academic_character.school_character_narrative_viewer_group"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
