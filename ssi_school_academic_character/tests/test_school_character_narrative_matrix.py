@@ -162,7 +162,7 @@ class TestSchoolCharacterNarrativeMatrix(YamlTransactionCase):
             self.periods["P3"],
             self.periods["P3"],
         ]
-        self.assertEqual(rows.mapped("period_id").ids, [p.id for p in expected])
+        self.assertEqual([r.period_id.id for r in rows], [p.id for p in expected])
         labels = rows.mapped("student_label")
         self.assertEqual(labels[0:2], labels[2:4])
         self.assertEqual(labels[0:2], labels[4:6])
