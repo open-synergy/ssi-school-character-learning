@@ -8,11 +8,11 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_academic_character
 #: code:addons/ssi_school_academic_character/models/school_character_narrative.py:0
@@ -131,6 +131,24 @@ msgstr ""
 msgid ""
 "\n"
 "Document: Character Narrative Period\n"
+"Context: Delete period\n"
+"Database ID: %s\n"
+"Problem: The period is used by a character narrative.\n"
+"Solution: Archive the period instead of deleting it\n"
+msgstr ""
+"\n"
+"Dokumen: Periode Naratif Karakter\n"
+"Konteks: Hapus periode\n"
+"ID Basis Data: %s\n"
+"Masalah: Periode digunakan oleh naratif karakter.\n"
+"Solusi: Arsipkan periode alih-alih menghapusnya\n"
+
+#. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_character_narrative_period.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: Character Narrative Period\n"
 "Context: Save period\n"
 "Database ID: %s\n"
 "Problem: The period overlaps another period of the same school.\n"
@@ -210,6 +228,7 @@ msgstr "No. Dokumen"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__narrative_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__narrative_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__narrative_id
 msgid "# Narrative"
 msgstr "# Naratif"
@@ -218,6 +237,12 @@ msgstr "# Naratif"
 #: model:ir.actions.report,print_report_name:ssi_school_academic_character.report_school_character_narrative
 msgid "'Character Narrative - %s' % (object.homeroom_id.name or '')"
 msgstr "'Naratif Karakter - %s' % (object.homeroom_id.name or '')"
+
+#. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_character_narrative_matrix.py:0
+#, python-format
+msgid "(Draft…)"
+msgstr "(Draf…)"
 
 #. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_assessment_journal_view_form
@@ -443,6 +468,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__cancel
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__cancel
 msgid "Cancelled"
 msgstr "Dibatalkan"
@@ -451,6 +477,16 @@ msgstr "Dibatalkan"
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_line__interpretation
 msgid "Careful reading of the behavior, kept to what was seen."
 msgstr "Pembacaan perilaku secara cermat, terbatas pada apa yang terlihat."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_homeroom__character_narrative_matrix_ids
+msgid ""
+"Cells of the character narrative matrix of the homeroom: one per student and "
+"per period of the academic year of the homeroom. The record rules of the "
+"character narrative apply."
+msgstr ""
+"Sel matriks naratif karakter rombel: satu per siswa dan per periode tahun "
+"pelajaran rombel. Aturan rekaman naratif karakter berlaku."
 
 #. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_report_card_view_form
@@ -483,6 +519,13 @@ msgid "Character Line Granularity"
 msgstr "Tingkat Rinci Baris Karakter"
 
 #. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_homeroom.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_homeroom_view_form_character_narrative_matrix
+#, python-format
+msgid "Character Matrix"
+msgstr "Matriks Karakter"
+
+#. module: ssi_school_academic_character
 #: model:ir.actions.report,name:ssi_school_academic_character.report_school_character_narrative
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_workflow_module_category
@@ -499,6 +542,12 @@ msgstr "Naratif Karakter (KAPIL)"
 #: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative_line
 msgid "Character Narrative Line"
 msgstr "Baris Naratif Karakter"
+
+#. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative_matrix
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom__character_narrative_matrix_ids
+msgid "Character Narrative Matrix"
+msgstr "Matriks Naratif Karakter"
 
 #. module: ssi_school_academic_character
 #: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative_period
@@ -556,6 +605,20 @@ msgstr ""
 "Indikator karakter yang dibuktikan oleh catatan baris ini. Setiap indikator "
 "mencatat catatan tersebut sebagai bukti pada observasi karakter siswa yang "
 "masih draf."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__narrative_id
+msgid ""
+"Character narrative of the homeroom in the period. Empty when the homeroom "
+"has no narrative in the period."
+msgstr ""
+"Naratif karakter rombel pada periode. Kosong bila rombel tidak memiliki "
+"naratif pada periode."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__period_id
+msgid "Character narrative period of the column."
+msgstr "Periode naratif karakter dari kolom."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_recap__narrative_id
@@ -642,9 +705,11 @@ msgstr "Dibuat pada"
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__display_name
 msgid "Display Name"
@@ -652,6 +717,7 @@ msgstr "Nama Tampilan"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__done
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__done
 msgid "Done"
 msgstr "Selesai"
@@ -669,6 +735,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__draft
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__draft
 msgid "Draft"
 msgstr "Draf"
@@ -681,8 +748,14 @@ msgstr "Tanggal Berakhir"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__enrollment_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__enrollment_id
 msgid "Enrollment"
 msgstr "Pendaftaran"
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__enrollment_id
+msgid "Enrollment of the student in the homeroom."
+msgstr "Pendaftaran siswa di rombel."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_line__enrollment_id
@@ -697,6 +770,11 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_recap__date_start
 msgid "First day of the period of the narrative."
 msgstr "Hari pertama periode naratif."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__date_start
+msgid "First day of the period. It orders the columns."
+msgstr "Hari pertama periode. Menentukan urutan kolom."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_period__date_start
@@ -795,6 +873,7 @@ msgstr "Narasi Perkembangan"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__homeroom_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__homeroom_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_recap_view_search
@@ -814,13 +893,20 @@ msgid "Homeroom of the narrative."
 msgstr "Rombel naratif."
 
 #. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__homeroom_id
+msgid "Homeroom the student is enrolled in."
+msgstr "Rombel tempat siswa terdaftar."
+
+#. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type__id
 msgid "ID"
@@ -878,9 +964,11 @@ msgstr "Adalah Pengikut"
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_observation_evidence____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_homeroom____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card_type____last_update
 msgid "Last Modified on"
@@ -929,6 +1017,15 @@ msgid ""
 msgstr ""
 "Baris jurnal penilaian tempat bukti ini dicatat. Kosong untuk bukti yang "
 "diisi manual."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__line_id
+msgid ""
+"Line of the student in the narrative. Empty when the student has no line in "
+"the period."
+msgstr ""
+"Baris siswa pada naratif. Kosong bila siswa tidak memiliki baris pada "
+"periode."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__line_ids
@@ -1022,6 +1119,11 @@ msgid "Narrative (KAPIL)"
 msgstr "Naratif (KAPIL)"
 
 #. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__line_id
+msgid "Narrative Line"
+msgstr "Baris Naratif"
+
+#. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_view_form
 msgid "Narrative Lines"
 msgstr "Baris Naratif"
@@ -1030,6 +1132,11 @@ msgstr "Baris Naratif"
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__narrative_state
 msgid "Narrative State"
 msgstr "Status Naratif"
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__cell_text
+msgid "Narrative Text"
+msgstr "Teks Naratif"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_report_card__growth_report_line_ids
@@ -1110,6 +1217,17 @@ msgstr "Nama Panggilan"
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_recap__nickname
 msgid "Nickname of the contact of the student."
 msgstr "Nama panggilan kontak siswa."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__student_label
+msgid ""
+"Nickname of the student, or the name when there is none, followed by the "
+"code of the student. The code keeps two students with the same nickname on "
+"separate rows."
+msgstr ""
+"Nama panggilan siswa, atau nama bila tidak ada, diikuti kode siswa. Kode "
+"menjaga dua siswa dengan nama panggilan yang sama tetap berada di baris "
+"terpisah."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__note
@@ -1198,6 +1316,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__period_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__period_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__period_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_period_view_form
@@ -1250,6 +1369,7 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__rejected
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__reject
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__reject
 msgid "Rejected"
 msgstr "Ditolak"
@@ -1363,6 +1483,11 @@ msgid "School Assessment Journal Line"
 msgstr "Baris Jurnal Penilaian Sekolah"
 
 #. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_homeroom
+msgid "School Homeroom"
+msgstr "Rombel Sekolah"
+
+#. module: ssi_school_academic_character
 #: model:ir.model,name:ssi_school_academic_character.model_school_report_card
 msgid "School Report Card"
 msgstr "Raport Sekolah"
@@ -1404,6 +1529,7 @@ msgstr "Situasi atau kegiatan saat perilaku terlihat."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__date_start
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__date_start
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_period__date_start
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__date_start
 msgid "Start Date"
@@ -1411,10 +1537,16 @@ msgstr "Tanggal Mulai"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__state
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__state
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__state
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_recap_view_search
 msgid "State"
 msgstr "Status"
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__state
+msgid "State of the narrative of the period."
+msgstr "Status naratif pada periode."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_recap__state
@@ -1446,10 +1578,21 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__student_id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_recap__student_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_view_form
 msgid "Student"
 msgstr "Siswa"
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__student_label
+msgid "Student Label"
+msgstr "Label Siswa"
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__student_id
+msgid "Student of the enrollment."
+msgstr "Siswa dari pendaftaran."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_recap__student_id
@@ -1469,6 +1612,20 @@ msgid ""
 msgstr ""
 "Guru yang menulis naratif. Merupakan wali kelas rombel yang dipilih dan "
 "dapat diubah saat draf."
+
+#. module: ssi_school_academic_character
+#: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_matrix__cell_text
+msgid ""
+"Text of the cell. Empty when the student has no line in the period. A "
+"narrative that is not done shows a draft mark only. A done narrative shows "
+"the context (K), observed behavior (P), interpretation (I) and next step "
+"(L), each on its own line, without the parts that are empty."
+msgstr ""
+"Teks sel. Kosong bila siswa tidak memiliki baris pada periode. Naratif yang "
+"belum selesai hanya menampilkan tanda draf. Naratif yang sudah selesai "
+"menampilkan konteks (K), perilaku yang teramati (P), interpretasi (I), dan "
+"langkah lanjut (L), masing-masing pada barisnya sendiri, tanpa bagian yang "
+"kosong."
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,help:ssi_school_academic_character.field_school_character_narrative_line__narrative
@@ -1569,6 +1726,7 @@ msgstr "Peninjau"
 
 #. module: ssi_school_academic_character
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative__state__confirm
+#: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_matrix__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic_character.selection__school_character_narrative_recap__state__confirm
 msgid "Waiting for Approval"
 msgstr "Menunggu Persetujuan"
