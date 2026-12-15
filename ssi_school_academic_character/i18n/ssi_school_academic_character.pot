@@ -413,6 +413,7 @@ msgid "Character Growth Lines"
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__growth_report_id
 msgid "Character Growth Report"
 msgstr ""
@@ -602,6 +603,7 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_growth_report__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__display_name
@@ -788,6 +790,7 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_growth_report__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__id
@@ -850,6 +853,7 @@ msgstr ""
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_growth_report____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix____last_update
