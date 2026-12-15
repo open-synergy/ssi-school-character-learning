@@ -824,7 +824,51 @@ scenarios:
         asserts:
           previous_narrative_next_step:
             type: "value"
-            operator: "is_falsy"
+            operator: "equals"
+            expected: false
+      - step: "Empty the next step of student 1"
+        action: "write"
+        target: "line_1"
+        as_user: "base.user_admin"
+        values:
+          next_step: false
+      - step: "No next step is left, so the banner text is false"
+        action: "assert"
+        target: "journal_p2"
+        asserts:
+          previous_narrative_next_step:
+            type: "value"
+            operator: "equals"
+            expected: false
+
+  - name: "Narrative Period - A used period cannot be deleted"
+    steps:
+      - step: "Create the narrative that uses period 1"
+        action: "create"
+        model: "school_character_narrative"
+        save_as: "narrative"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          period_id: "REC: period_1.id"
+          user_id: "REF: base.user_admin"
+      - step: "Delete the used period is refused"
+        action: "call"
+        target: "period_1"
+        method: "unlink"
+        expect_error:
+          type: "UserError"
+          message_contains: "used by a character narrative"
+      - step: "Delete a period that no narrative uses"
+        action: "call"
+        target: "period_2"
+        method: "unlink"
+      - step: "The unused period is gone"
+        action: "search"
+        model: "school_character_narrative_period"
+        domain:
+          - ["id", "=", "REC: period_2.id"]
+        save_as: "found_period_2"
+        expect_count: 0
 
   - name: "Character Narrative - Visibility follows the data ownership"
     steps:

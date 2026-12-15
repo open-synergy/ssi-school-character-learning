@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class SchoolCharacterNarrativePeriod(models.Model):
@@ -47,6 +47,41 @@ class SchoolCharacterNarrativePeriod(models.Model):
         required=True,
         help="Last day of the period. It is not before the start date.",
     )
+
+    def unlink(self):
+        """Delete periods and refuse it on a period a narrative uses.
+
+        :return: True
+        :rtype: bool
+        :raises UserError: when a character narrative uses a period.
+        """
+        self._check_unused_period()
+        return super().unlink()
+
+    def _check_unused_period(self):
+        """Check that no character narrative uses the periods.
+
+        Every narrative counts, whatever its state and owner, so the
+        record rules are ignored.
+
+        :raises UserError: when a character narrative uses a period.
+        """
+        narrative_model = self.env["school_character_narrative"].sudo()
+        for record in self:
+            if narrative_model.search_count([("period_id", "=", record.id)]):
+                error_message = (
+                    _(
+                        """
+Document: Character Narrative Period
+Context: Delete period
+Database ID: %s
+Problem: The period is used by a character narrative.
+Solution: Archive the period instead of deleting it
+"""
+                    )
+                    % (record.id,)
+                )
+                raise UserError(error_message)
 
     @api.constrains("date_start", "date_end")
     def _check_date_range(self):

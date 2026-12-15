@@ -116,10 +116,12 @@
 </template>
 
 <template id="report_school_character_narrative_pdf">
-    <t t-foreach="docs" t-as="doc">
-        <t
-                t-call="ssi_school_academic_character.report_school_character_narrative_document"
-            />
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t
+                    t-call="ssi_school_academic_character.report_school_character_narrative_document"
+                />
+        </t>
     </t>
 </template>
 </odoo>
