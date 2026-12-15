@@ -886,3 +886,235 @@ scenarios:
           - ["id", "in", "EVAL: registry['line'].allowed_character_indicator_ids.ids"]
         save_as: "not_allowed_found"
         expect_count: 0
+
+  - name: "Report Card - Draft card is linked when the growth report is created"
+    steps:
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "The draft card has no growth report yet"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["id", "=", "REC: card.id"]
+          - ["growth_report_id", "=", false]
+        save_as: "card_unlinked_1"
+        expect_count: 1
+      - step: "Create the growth report report_one"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_one"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "The draft card is linked to the new growth report"
+        action: "assert"
+        target: "card"
+        asserts:
+          growth_report_id:
+            type: "m2o"
+            expected: "REC: report_one"
+
+  - name: "Report Card - Cancelled growth report is replaced or released"
+    steps:
+      - step: "Create the growth report report_one"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_one"
+        values:
+          date: 2026-12-01
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the growth report report_two"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_two"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "The latest growth report is linked"
+        action: "assert"
+        target: "card"
+        asserts:
+          growth_report_id:
+            type: "m2o"
+            expected: "REC: report_two"
+      - step: "Cancel the growth report report_two"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "report_two"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The card moves to the other active growth report"
+        action: "assert"
+        target: "card"
+        asserts:
+          growth_report_id:
+            type: "m2o"
+            expected: "REC: report_one"
+      - step: "Cancel the growth report report_one"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "report_one"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The card is released when no active growth report is left"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["id", "=", "REC: card.id"]
+          - ["growth_report_id", "=", false]
+        save_as: "card_unlinked_2"
+        expect_count: 1
+
+  - name: "Report Card - Confirmed card keeps its link"
+    steps:
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "Confirm the report card"
+        action: "call"
+        target: "card"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Create the growth report report_one"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_one"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "The confirmed card is not linked"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["id", "=", "REC: card.id"]
+          - ["growth_report_id", "=", false]
+        save_as: "card_unlinked_3"
+        expect_count: 1
+      - step: "Cancel the growth report report_one"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "report_one"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The confirmed card is still not linked"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["id", "=", "REC: card.id"]
+          - ["growth_report_id", "=", false]
+        save_as: "card_unlinked_4"
+        expect_count: 1
+
+  - name: "Report Card - Manual link is not overwritten by a new growth report"
+    steps:
+      - step: "Create the growth report report_one"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_one"
+        values:
+          date: 2026-12-01
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the growth report report_two"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_two"
+        values:
+          date: 2026-12-05
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "Create the report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_character.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "Link the card to the older growth report by hand"
+        action: "write"
+        target: "card"
+        values:
+          growth_report_id: "REC: report_one.id"
+      - step: "Create the growth report report_three"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report_three"
+        values:
+          date: 2026-12-10
+          student_id: "REC: student.id"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          user_id: "REF: base.user_admin"
+      - step: "The manual link is kept"
+        action: "assert"
+        target: "card"
+        asserts:
+          growth_report_id:
+            type: "m2o"
+            expected: "REC: report_one"
