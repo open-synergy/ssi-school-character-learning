@@ -6,6 +6,7 @@
 from . import (  # noqa: F401
     school_report_card_type,
     school_report_card,
+    school_character_growth_report,
     school_assessment_journal_line,
     school_character_observation_evidence,
     school_character_narrative_period,

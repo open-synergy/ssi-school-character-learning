@@ -13,6 +13,12 @@ character learning modules, without adding a new character model.
 * A report card of such a type is linked to the character growth report of the
   student for the same academic term, shows it on a **Character** page, and confirms
   and approves it together with the report card.
+* A draft report card is linked automatically as soon as the character growth report of
+  the same student and academic term is created, even when the report card was created
+  first. When the linked growth report is cancelled, the draft report card is released
+  from it and moves to the latest other growth report that is not cancelled, if any. A
+  report card that is not draft, or that was linked by hand to another growth report,
+  is never changed.
 * A journal line can be tagged with character indicators. Each tag records the note
   of the line as evidence on the draft character observation of the student.
 * A **Character Narrative Period** master, kept per school, lists the periods the
