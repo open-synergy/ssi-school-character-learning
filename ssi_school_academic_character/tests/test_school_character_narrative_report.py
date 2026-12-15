@@ -189,4 +189,4 @@ class TestSchoolCharacterNarrativeReport(YamlTransactionCase):
         self.assertIn("<main", html)
         bodies = report._prepare_html(html)[0]
         self.assertEqual(len(bodies), 2)
-        self.assertIn("SCR Student", bodies[0])
+        self.assertIn("SCR Student", bodies[0].decode("utf-8"))
