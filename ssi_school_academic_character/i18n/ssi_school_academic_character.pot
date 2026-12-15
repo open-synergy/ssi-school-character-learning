@@ -91,6 +91,18 @@ msgstr ""
 msgid ""
 "\n"
 "Document: Character Narrative Period\n"
+"Context: Delete period\n"
+"Database ID: %s\n"
+"Problem: The period is used by a character narrative.\n"
+"Solution: Archive the period instead of deleting it\n"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: code:addons/ssi_school_academic_character/models/school_character_narrative_period.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: Character Narrative Period\n"
 "Context: Save period\n"
 "Database ID: %s\n"
 "Problem: The period overlaps another period of the same school.\n"
