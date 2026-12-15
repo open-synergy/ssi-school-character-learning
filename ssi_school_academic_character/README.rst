@@ -24,6 +24,8 @@ character learning modules, without adding a new character model.
   from the assessment journals of the period. A validator fills in the review sheet
   (Lembar Kritisi) while the narrative waits for approval, and approving it makes it
   done. The narrative can be printed as a PDF.
+* A character narrative period that a narrative uses cannot be deleted. Archive it
+  instead.
 * The **Character Narrative Recap** lists the narratives that are not cancelled per
   student and period, with the review result.
 * The assessment journal shows a banner with the Next Step of the previous period of

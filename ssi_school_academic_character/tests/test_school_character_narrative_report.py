@@ -156,3 +156,37 @@ class TestSchoolCharacterNarrativeReport(YamlTransactionCase):
         self.assertIn("SCR context text", html)
         self.assertIn("SCR context text SCR behavior text", html)
         self.assertIn("SCR Student", html)
+
+    def test_narrative_report_pdf_body(self):
+        """Prepare the report HTML as the PDF render does (P8, L-01).
+
+        ``_render_qweb_pdf`` falls back to HTML in a test, so the
+        HTML of two narratives is read back and split into the body
+        the PDF engine receives.
+        """
+        env = self.env
+        first_period = self.narrative.period_id
+        next_period = env["school_character_narrative_period"].create(
+            {
+                "name": "SCR Next Period",
+                "code": "SCRNP%d" % first_period.id,
+                "school_id": first_period.school_id.id,
+                "academic_year_id": first_period.academic_year_id.id,
+                "date_start": "2026-09-01",
+                "date_end": "2026-09-30",
+            }
+        )
+        second = env["school_character_narrative"].create(
+            {
+                "homeroom_id": self.narrative.homeroom_id.id,
+                "period_id": next_period.id,
+                "user_id": env.ref("base.user_admin").id,
+            }
+        )
+        report = env["ir.actions.report"]._get_report_from_name(REPORT)
+        html = report._render_qweb_html([self.narrative.id, second.id])[0]
+        html = html.decode("utf-8")
+        self.assertIn("<main", html)
+        bodies = report._prepare_html(html)[0]
+        self.assertEqual(len(bodies), 2)
+        self.assertIn("SCR Student", bodies[0].decode("utf-8"))

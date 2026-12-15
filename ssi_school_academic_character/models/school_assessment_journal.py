@@ -52,5 +52,5 @@ class SchoolAssessmentJournal(models.Model):
                         student = line.student_id
                         name = student.contact_id.nickname or student.name
                         rows.append("%s: %s" % (name, next_step))
-                result = "\n".join(rows)
+                result = "\n".join(rows) or False
             record.previous_narrative_next_step = result
