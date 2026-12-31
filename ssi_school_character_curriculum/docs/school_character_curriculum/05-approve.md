@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_curriculum`\
 > **Model:** `school_character_curriculum`\
 > **Menu:** School ‣ Character Learning ‣ Curriculum ‣ Character Curriculum Maps\
-> **Actor:** Character Curriculum Manager\
+> **Actor:** Character Curriculum Validator\
 > **State:** `confirm` → `open` (via `approve_ok`, then automatic Open)\
 > **Requires:** `04-confirm`
 

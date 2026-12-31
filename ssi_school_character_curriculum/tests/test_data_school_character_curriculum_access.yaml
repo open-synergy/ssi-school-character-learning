@@ -1,0 +1,343 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Curriculum Groups Implication Chain"
+    steps:
+      - step: "all_group implies company_child_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_all_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_company_child_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "company_child_group implies company_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_company_child_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_company_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "validator_group implies user_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_validator_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_user_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "user_group implies viewer_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_user_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_viewer_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "officer_group implies validator_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_officer_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_validator_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+  - name: "Curriculum Data Ownership Record Rules"
+    steps:
+      - step: "Record rule of company_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_curriculum"]
+          - [
+              "groups",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_company_group').ids",
+            ]
+          - ["domain_force", "=", "[('company_id','=',user.company_id.id)]"]
+        save_as: "rule"
+        expect_count: 1
+      - step: "Record rule of company_child_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_curriculum"]
+          - [
+              "groups",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_company_child_group').ids",
+            ]
+          - ["domain_force", "=", "[('company_id','in',user.company_ids.ids)]"]
+        save_as: "rule"
+        expect_count: 1
+      - step: "Record rule of all_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_curriculum"]
+          - [
+              "groups",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_curriculum.school_character_curriculum_all_group').ids",
+            ]
+          - ["domain_force", "=", "[(1,'=',1)]"]
+        save_as: "rule"
+        expect_count: 1
+  - name: "Curriculum Approved by a Validator"
+    steps:
+      - step: "Create the fixture user"
+        action: "create"
+        model: "res.users"
+        save_as: "actor"
+        values:
+          name: "CCM VAL User"
+          login: "ccm_access_val"
+          email: "ccm_access_val@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_curriculum.school_character_curriculum_validator_group"
+      - step: "Setup - create character profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Access Profile VAL"
+          code: "CCM-ACC-PROF-VAL"
+      - step: "Setup - create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Access Construct VAL"
+          code: "CCM-ACC-CON-VAL"
+          profile_id: "REC: profile.id"
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Access AY VAL"
+          code: "CCM-ACC-AY-VAL"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create curriculum"
+        action: "create"
+        model: "school_character_curriculum"
+        save_as: "curriculum"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          profile_id: "REC: profile.id"
+          line_ids:
+            - - 0
+              - 0
+              - construct_id: "REC: construct.id"
+      - step: "Confirm curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The validator approves the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_approve_approval"
+        as_user: "actor"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+  - name: "Curriculum Cannot Be Approved by a User"
+    steps:
+      - step: "Create the fixture user"
+        action: "create"
+        model: "res.users"
+        save_as: "actor"
+        values:
+          name: "CCM USR User"
+          login: "ccm_access_usr"
+          email: "ccm_access_usr@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_curriculum.school_character_curriculum_user_group"
+      - step: "Setup - create character profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Access Profile USR"
+          code: "CCM-ACC-PROF-USR"
+      - step: "Setup - create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Access Construct USR"
+          code: "CCM-ACC-CON-USR"
+          profile_id: "REC: profile.id"
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Access AY USR"
+          code: "CCM-ACC-AY-USR"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create curriculum"
+        action: "create"
+        model: "school_character_curriculum"
+        save_as: "curriculum"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          profile_id: "REC: profile.id"
+          line_ids:
+            - - 0
+              - 0
+              - construct_id: "REC: construct.id"
+      - step: "Confirm curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The user is not allowed to approve"
+        action: "assert"
+        target: "curriculum"
+        as_user: "actor"
+        asserts:
+          approve_ok:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Approving as the user is rejected"
+        action: "call"
+        target: "curriculum"
+        method: "action_approve_approval"
+        as_user: "actor"
+        expect_error:
+          type: "UserError"
+          message_contains: "not allowed to approve"
+  - name: "Curriculum Deletion Removes Its Lines"
+    steps:
+      - step: "Setup - create character profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Access Profile DEL"
+          code: "CCM-ACC-PROF-DEL"
+      - step: "Setup - create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Access Construct DEL"
+          code: "CCM-ACC-CON-DEL"
+          profile_id: "REC: profile.id"
+      - step: "Setup - create indicator"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "indicator"
+        values:
+          name: "Access Indicator DEL"
+          code: "CCM-ACC-IND-DEL"
+          construct_id: "REC: construct.id"
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Access AY DEL"
+          code: "CCM-ACC-AY-DEL"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create curriculum using the indicator"
+        action: "create"
+        model: "school_character_curriculum"
+        save_as: "curriculum"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          profile_id: "REC: profile.id"
+          line_ids:
+            - - 0
+              - 0
+              - construct_id: "REC: construct.id"
+                indicator_ids:
+                  - - 6
+                    - 0
+                    - - "REC: indicator.id"
+      - step: "Delete the draft curriculum"
+        action: "unlink"
+        target: "curriculum"
+      - step: "Its lines are gone"
+        action: "search"
+        model: "school_character_curriculum.line"
+        domain:
+          - ["construct_id", "=", "REC: construct.id"]
+        save_as: "lines"
+        expect_count: 0
