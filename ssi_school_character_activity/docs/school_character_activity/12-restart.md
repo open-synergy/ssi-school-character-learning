@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_activity`\
 > **Model:** `school_character_activity`\
 > **Menu:** School ‣ Character Learning ‣ Activity ‣ Character Learning Activities\
-> **Actor:** Character Activity User\
+> **Actor:** Character Activity Validator\
 > **State:** `cancel` → `draft`\
 > **Requires:** > `10-cancel`
 

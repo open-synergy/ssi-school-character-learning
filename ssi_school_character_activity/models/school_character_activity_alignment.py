@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class SchoolCharacterActivityAlignment(models.Model):
@@ -38,6 +39,7 @@ class SchoolCharacterActivityAlignment(models.Model):
         string="Indicator",
         comodel_name="school_character_indicator",
         required=False,
+        ondelete="restrict",
         help=(
             "The behavioral indicator that this alignment line observes as "
             "evidence of the construct."
@@ -78,3 +80,54 @@ class SchoolCharacterActivityAlignment(models.Model):
             "the learning loop."
         ),
     )
+
+    def name_get(self):
+        """Build the display name from the activity and the indicator.
+
+        A line without an indicator shows ``/`` in its place.
+
+        :return: list of ``(id, display_name)`` tuples
+        """
+        result = []
+        for record in self:
+            indicator = record.indicator_id.display_name or "/"
+            name = "%s - %s" % (record.activity_id.name, indicator)
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name="", args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search lines by activity number or indicator name and code.
+
+        An empty ``name`` or a negative ``operator`` falls back to the
+        standard search.
+
+        :param name: text typed by the user
+        :param args: additional search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name=name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            "|",
+            ("activity_id.name", operator, name),
+            ("indicator_id.name", operator, name),
+            ("indicator_id.code", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, list(args or [])]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
