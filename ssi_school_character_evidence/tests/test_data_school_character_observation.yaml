@@ -397,3 +397,294 @@ scenarios:
           observation_id: "REC: observation.id"
           date: 2026-08-12
           counseling_id: 1
+
+  - name: "Observation Security Groups And Record Rules"
+    steps:
+      - step: "all_group implies company_child_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF: ssi_school_character_evidence.school_character_observation_all_group",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_company_child_group",
+              ],
+            ]
+        save_as: "chain_0"
+        expect_count: 1
+
+      - step: "company_child_group implies company_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_evidence.school_character_observation_company_child_group",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_company_group",
+              ],
+            ]
+        save_as: "chain_1"
+        expect_count: 1
+
+      - step: "validator_group implies user_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_evidence.school_character_observation_validator_group",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_user_group",
+              ],
+            ]
+        save_as: "chain_2"
+        expect_count: 1
+
+      - step: "user_group implies viewer_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_evidence.school_character_observation_user_group",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_viewer_group",
+              ],
+            ]
+        save_as: "chain_3"
+        expect_count: 1
+
+      - step: "officer_group implies validator_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_evidence.school_character_observation_officer_group",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_validator_group",
+              ],
+            ]
+        save_as: "chain_4"
+        expect_count: 1
+
+      - step: "Data ownership rule for company_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_evidence.school_character_observation_company_group_rule",
+            ]
+          - [
+              "groups",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_company_group",
+              ],
+            ]
+          - ["domain_force", "=", "[('company_id','=',user.company_id.id)]"]
+        save_as: "rule_company_group"
+        expect_count: 1
+
+      - step: "Data ownership rule for company_child_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_evidence.school_character_observation_companies_rule",
+            ]
+          - [
+              "groups",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_company_child_group",
+              ],
+            ]
+          - ["domain_force", "=", "[('company_id','in',user.company_ids.ids)]"]
+        save_as: "rule_company_child_group"
+        expect_count: 1
+
+      - step: "Data ownership rule for all_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF: ssi_school_character_evidence.school_character_observation_all_rule",
+            ]
+          - [
+              "groups",
+              "in",
+              [
+                "REF:
+                ssi_school_character_evidence.school_character_observation_all_group",
+              ],
+            ]
+          - ["domain_force", "=", "[(1,'=',1)]"]
+        save_as: "rule_all_group"
+        expect_count: 1
+
+  - name: "Observation Approval Requires The Validator Group"
+    steps:
+      - step: "Setup - create User only account"
+        action: "create"
+        model: "res.users"
+        save_as: "plain_user"
+        values:
+          name: "Observation User Only"
+          login: "test_school_character_observation_plain_user@ssi-school.test"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_evidence.school_character_observation_user_group"
+
+      - step: "Setup - create Validator only account"
+        action: "create"
+        model: "res.users"
+        save_as: "validator"
+        values:
+          name: "Observation Validator Only"
+          login: "test_school_character_observation_validator@ssi-school.test"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_evidence.school_character_observation_validator_group"
+
+      - step: "Setup - create profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Approval Profile"
+          code: "APV-PROF"
+
+      - step: "Setup - create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Approval Construct"
+          code: "APV-CON"
+          profile_id: "REC: profile.id"
+
+      - step: "Setup - create grade_type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Approval Grade Type"
+          code: "APV-GT"
+          sequence: 10
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "Approval School"
+          code: "APV-SCH"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Approval Student Contact"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "Approval Student"
+          code: "APV-STU"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Setup - create document"
+        action: "create"
+        model: "school_character_observation"
+        save_as: "document"
+        values:
+          date: 2026-09-30
+          student_id: "REC: student.id"
+          construct_id: "REC: construct.id"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "document"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approving with the User group only is rejected"
+        action: "call"
+        target: "document"
+        method: "action_approve_approval"
+        as_user: "plain_user"
+        expect_error:
+          type: "UserError"
+          message_contains: "not allowed to approve"
+
+      - step: "Approving with the Validator group succeeds"
+        action: "call"
+        target: "document"
+        method: "action_approve_approval"
+        as_user: "validator"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
