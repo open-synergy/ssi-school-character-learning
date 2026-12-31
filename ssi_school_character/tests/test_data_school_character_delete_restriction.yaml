@@ -1,0 +1,42 @@
+scenarios:
+  - name: "Deleting a construct removes its sub-constructs and indicators"
+    steps:
+      - step: "Create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Cascade Construct"
+          code: "DEL-CONSTRUCT"
+      - step: "Create sub-construct under the construct"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "subconstruct"
+        values:
+          name: "Cascade Sub-construct"
+          code: "DEL-SUBCONSTRUCT"
+          construct_id: "REC: construct.id"
+      - step: "Create indicator referencing the sub-construct"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "indicator"
+        values:
+          name: "Cascade Indicator"
+          code: "DEL-INDICATOR"
+          construct_id: "REC: construct.id"
+          subconstruct_id: "REC: subconstruct.id"
+      - step: "Delete the construct"
+        action: "unlink"
+        target: "construct"
+      - step: "Assert the sub-construct is gone"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain: [["code", "=", "DEL-SUBCONSTRUCT"]]
+        save_as: "gone_subconstruct"
+        expect_count: 0
+      - step: "Assert the indicator is gone"
+        action: "search"
+        model: "school_character_indicator"
+        domain: [["code", "=", "DEL-INDICATOR"]]
+        save_as: "gone_indicator"
+        expect_count: 0

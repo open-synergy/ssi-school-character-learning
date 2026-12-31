@@ -35,6 +35,7 @@ class SchoolCharacterIndicator(models.Model):  # pylint: disable=too-few-public-
     subconstruct_id = fields.Many2one(
         string="Sub-construct",
         comodel_name="school_character_subconstruct",
+        ondelete="restrict",
         help="Optional sub-construct this indicator provides evidence for, "
         "when the indicator targets a specific facet of the construct.",
     )

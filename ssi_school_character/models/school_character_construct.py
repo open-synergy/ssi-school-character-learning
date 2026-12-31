@@ -65,3 +65,30 @@ class SchoolCharacterConstruct(models.Model):  # pylint: disable=too-few-public-
         inverse_name="construct_id",
         help="Sub-constructs that decompose this construct into finer parts.",
     )
+
+    def unlink(self):
+        """Delete the indicators of the constructs before the constructs.
+
+        Sub-constructs and indicators are both removed by the database when
+        their construct is deleted, but an indicator restricts the deletion
+        of its sub-construct, so the order of those cascades is not
+        reliable. Deleting the indicators first makes it deterministic.
+
+        The access rights of the constructs are checked first. The
+        indicators are then deleted with ``sudo`` (the database cascade
+        never required rights on them), archived ones included. An
+        indicator still referenced elsewhere is rejected by that foreign
+        key.
+
+        :return: ``True``
+        """
+        self.check_access_rights("unlink")
+        self.check_access_rule("unlink")
+        indicators = (
+            self.env["school_character_indicator"]
+            .sudo()
+            .with_context(active_test=False)
+            .search([("construct_id", "in", self.ids)])
+        )
+        indicators.unlink()
+        return super().unlink()
