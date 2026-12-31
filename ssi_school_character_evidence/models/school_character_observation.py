@@ -120,6 +120,7 @@ class SchoolCharacterObservation(models.Model):
     subconstruct_id = fields.Many2one(
         string="Sub-construct",
         comodel_name="school_character_subconstruct",
+        ondelete="restrict",
         required=False,
         readonly=True,
         states={

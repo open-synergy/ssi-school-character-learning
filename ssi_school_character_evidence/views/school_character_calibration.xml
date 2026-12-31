@@ -100,7 +100,7 @@
         name="Character Teacher Calibrations"
         parent="menu_character_measurement_root"
         action="school_character_calibration_action"
-        groups="school_character_calibration_user_group"
+        groups="school_character_calibration_viewer_group"
         sequence="20"
     />
 

@@ -5,6 +5,8 @@
 from . import (  # noqa: F401
     test_school_character_observation,
     test_school_character_calibration,
+    test_school_character_line_name,
+    test_school_character_master_restrict,
     test_ui_school_character_observation,
     test_ui_school_character_calibration,
 )

@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_evidence`\
 > **Model:** `school_character_calibration`\
 > **Menu:** School ‣ Character Learning ‣ Measurement ‣ Character Teacher Calibrations\
-> **Actor:** Character Calibration Officer\
+> **Actor:** Character Calibration Validator\
 > **State:** `cancel` | `reject` → `draft`\
 > **Requires:** `10-cancel`
 

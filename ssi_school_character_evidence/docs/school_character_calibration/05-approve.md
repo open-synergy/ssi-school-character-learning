@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_evidence`\
 > **Model:** `school_character_calibration`\
 > **Menu:** School ‣ Character Learning ‣ Measurement ‣ Character Teacher Calibrations\
-> **Actor:** Character Calibration Manager\
+> **Actor:** Character Calibration Validator\
 > **State:** `confirm` → `open` (via `approve_ok`, then automatic Open)\
 > **Requires:** `04-confirm`
 
