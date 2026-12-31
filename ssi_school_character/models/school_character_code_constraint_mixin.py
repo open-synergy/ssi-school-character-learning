@@ -39,15 +39,20 @@ class SchoolCharacterCodeConstraintMixin(models.AbstractModel):
         for record in self:
             code = (record.code or "").strip()
             if not code or code == "/":
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Document Type: %s
 Context: Save Character master data
 Database ID: %s
 Problem: Code is empty or still the '/' placeholder
 Solution: Fill in a meaningful, unique code for this record. The '/' \
 placeholder is not allowed for Character master data
-""" % (
-                    record._description,
-                    record.id,
+"""
+                    )
+                    % (
+                        record._description,
+                        record.id,
+                    )
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)

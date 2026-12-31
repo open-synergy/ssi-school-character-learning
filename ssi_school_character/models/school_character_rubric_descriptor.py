@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class SchoolCharacterRubricDescriptor(
@@ -41,3 +42,57 @@ class SchoolCharacterRubricDescriptor(
         help="Concrete, observable criteria used to decide whether a learner "
         "is at this level.",
     )
+
+    def name_get(self):
+        """Show each descriptor as its rubric name and level name.
+
+        The model has no ``name`` field, so without this override a
+        Many2one would list the descriptors as ``model,id``.
+
+        :return: list of ``(id, "<rubric> - <level>")`` tuples, with ``/``
+            standing in for an empty name
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.rubric_id.name or "/",
+                record.level_id.name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search descriptors by rubric name or level name.
+
+        An empty text or a negative operator falls back to the default
+        behaviour.
+
+        :param name: Text typed by the user.
+        :param args: Extra domain to AND with the match.
+        :param operator: Comparison operator for ``name``.
+        :param limit: Maximum number of results.
+        :param name_get_uid: User used for the access rights check.
+        :return: List of matching record ids.
+        :rtype: list[int]
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("rubric_id.name", operator, name),
+            ("level_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
