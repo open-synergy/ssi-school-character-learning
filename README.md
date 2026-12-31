@@ -20,7 +20,7 @@ addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_school_academic_character](ssi_school_academic_character/) | 14.0.1.3.0 |  | School Academic - Character Learning
 [ssi_school_character](ssi_school_character/) | 14.0.1.4.3 |  | School Character Learning
-[ssi_school_character_activity](ssi_school_character_activity/) | 14.0.1.0.2 |  | Character Learning Activity
+[ssi_school_character_activity](ssi_school_character_activity/) | 14.0.1.1.0 |  | Character Learning Activity
 [ssi_school_character_activity_operating_unit](ssi_school_character_activity_operating_unit/) | 14.0.1.0.1 |  | Character Learning Activity - Operating Unit
 [ssi_school_character_curriculum](ssi_school_character_curriculum/) | 14.0.1.0.2 |  | Character Curriculum Map / Annual Syllabus
 [ssi_school_character_curriculum_operating_unit](ssi_school_character_curriculum_operating_unit/) | 14.0.1.0.1 |  | Character Curriculum Map / Annual Syllabus - Operating Unit
