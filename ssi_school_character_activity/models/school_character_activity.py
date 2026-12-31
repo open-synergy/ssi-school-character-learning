@@ -137,6 +137,7 @@ class SchoolCharacterActivity(models.Model):
         string="Sub-construct",
         comodel_name="school_character_subconstruct",
         required=False,
+        ondelete="restrict",
         readonly=True,
         states={
             "draft": [

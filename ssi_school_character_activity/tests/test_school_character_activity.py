@@ -14,3 +14,7 @@ class TestSchoolCharacterActivity(YamlTransactionCase):
     def test_school_character_activity(self):
         """Run the full create/confirm/approve/done/cancel scenarios."""
         self.run_yaml_scenario("test_data_school_character_activity.yaml")
+
+    def test_school_character_activity_access(self):
+        """Run the group, record rule and approval access scenarios."""
+        self.run_yaml_scenario("test_data_school_character_activity_access.yaml")

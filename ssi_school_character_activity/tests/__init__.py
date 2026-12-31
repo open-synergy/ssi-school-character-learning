@@ -4,5 +4,6 @@
 
 from . import (  # noqa: F401
     test_school_character_activity,
+    test_school_character_activity_python,
     test_ui_school_character_activity,
 )

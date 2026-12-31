@@ -1,0 +1,256 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Activity Groups Implication Chain"
+    steps:
+      - step: "all_group implies company_child_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_all_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_company_child_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "company_child_group implies company_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_company_child_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_company_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "validator_group implies user_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_validator_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_user_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "user_group implies viewer_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_user_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_viewer_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+      - step: "officer_group implies validator_group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_officer_group').id",
+            ]
+          - [
+              "implied_ids",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_validator_group').ids",
+            ]
+        save_as: "group"
+        expect_count: 1
+  - name: "Activity Data Ownership Record Rules"
+    steps:
+      - step: "Record rule of company_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_activity"]
+          - [
+              "groups",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_company_group').ids",
+            ]
+          - ["domain_force", "=", "[('company_id','=',user.company_id.id)]"]
+        save_as: "rule"
+        expect_count: 1
+      - step: "Record rule of company_child_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_activity"]
+          - [
+              "groups",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_company_child_group').ids",
+            ]
+          - ["domain_force", "=", "[('company_id','in',user.company_ids.ids)]"]
+        save_as: "rule"
+        expect_count: 1
+      - step: "Record rule of all_group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_activity"]
+          - [
+              "groups",
+              "in",
+              "EVAL:
+              env.ref('ssi_school_character_activity.school_character_activity_all_group').ids",
+            ]
+          - ["domain_force", "=", "[(1,'=',1)]"]
+        save_as: "rule"
+        expect_count: 1
+  - name: "Activity Approved by a Validator"
+    steps:
+      - step: "Create the fixture user"
+        action: "create"
+        model: "res.users"
+        save_as: "actor"
+        values:
+          name: "CLA VAL User"
+          login: "cla_access_val"
+          email: "cla_access_val@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_activity.school_character_activity_validator_group"
+      - step: "Setup - create character profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Access Profile VAL"
+          code: "CLA-ACC-PROF-VAL"
+      - step: "Setup - create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Access Construct VAL"
+          code: "CLA-ACC-CON-VAL"
+          profile_id: "REC: profile.id"
+      - step: "Create activity"
+        action: "create"
+        model: "school_character_activity"
+        save_as: "activity"
+        values:
+          construct_id: "REC: construct.id"
+      - step: "Confirm activity"
+        action: "call"
+        target: "activity"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The validator approves the activity"
+        action: "call"
+        target: "activity"
+        method: "action_approve_approval"
+        as_user: "actor"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+  - name: "Activity Cannot Be Approved by a User"
+    steps:
+      - step: "Create the fixture user"
+        action: "create"
+        model: "res.users"
+        save_as: "actor"
+        values:
+          name: "CLA USR User"
+          login: "cla_access_usr"
+          email: "cla_access_usr@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_activity.school_character_activity_user_group"
+      - step: "Setup - create character profile"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "profile"
+        values:
+          name: "Access Profile USR"
+          code: "CLA-ACC-PROF-USR"
+      - step: "Setup - create construct"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "construct"
+        values:
+          name: "Access Construct USR"
+          code: "CLA-ACC-CON-USR"
+          profile_id: "REC: profile.id"
+      - step: "Create activity"
+        action: "create"
+        model: "school_character_activity"
+        save_as: "activity"
+        values:
+          construct_id: "REC: construct.id"
+      - step: "Confirm activity"
+        action: "call"
+        target: "activity"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The user is not allowed to approve"
+        action: "assert"
+        target: "activity"
+        as_user: "actor"
+        asserts:
+          approve_ok:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Approving as the user is rejected"
+        action: "call"
+        target: "activity"
+        method: "action_approve_approval"
+        as_user: "actor"
+        expect_error:
+          type: "UserError"
+          message_contains: "not allowed to approve"
