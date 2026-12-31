@@ -7,12 +7,26 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"character-learning-14/ssi_school_character/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
+
+#. module: ssi_school_character
+#: code:addons/ssi_school_character/models/school_character_code_constraint_mixin.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Save Character master data\n"
+"Database ID: %s\n"
+"Problem: Code is empty or still the '/' placeholder\n"
+"Solution: Fill in a meaningful, unique code for this record. The '/' "
+"placeholder is not allowed for Character master data\n"
+msgstr ""
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_rubric_descriptor__rubric_id
@@ -156,7 +170,10 @@ msgid ""
 "Ascending order of this level within its scale: a lower value means a less "
 "advanced level and a higher value a more advanced one (levels are shown and "
 "evaluated from the lowest sequence up)."
-msgstr "Urutan menaik level ini dalam skalanya: nilai yang lebih rendah berarti level yang kurang maju dan nilai yang lebih tinggi berarti level yang lebih maju (level ditampilkan dan dievaluasi dari urutan terendah ke atas)."
+msgstr ""
+"Urutan menaik level ini dalam skalanya: nilai yang lebih rendah berarti "
+"level yang kurang maju dan nilai yang lebih tinggi berarti level yang lebih "
+"maju (level ditampilkan dan dievaluasi dari urutan terendah ke atas)."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_anchor__message_attachment_count
@@ -396,14 +413,17 @@ msgstr "Tuntutan Kognitif"
 msgid ""
 "Cognitive level of this indicator on the Revised Bloom's Taxonomy (ICLAD Bab "
 "8)."
-msgstr "Level kognitif indikator ini menurut Taksonomi Bloom Revisi (ICLAD Bab 8)."
+msgstr ""
+"Level kognitif indikator ini menurut Taksonomi Bloom Revisi (ICLAD Bab 8)."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_rubric_descriptor__criteria
 msgid ""
 "Concrete, observable criteria used to decide whether a learner is at this "
 "level."
-msgstr "Kriteria konkret dan teramati yang dipakai untuk menentukan apakah peserta didik berada pada level ini."
+msgstr ""
+"Kriteria konkret dan teramati yang dipakai untuk menentukan apakah peserta "
+"didik berada pada level ini."
 
 #. module: ssi_school_character
 #: model:school_character_level,name:ssi_school_character.level_iclad_consistent
@@ -625,7 +645,9 @@ msgstr "Rumpun"
 msgid ""
 "Family this construct is grouped under, used to report and analyse related "
 "constructs together."
-msgstr "Rumpun tempat konstruk ini dikelompokkan, digunakan untuk melaporkan dan menganalisis konstruk terkait secara bersama-sama."
+msgstr ""
+"Rumpun tempat konstruk ini dikelompokkan, digunakan untuk melaporkan dan "
+"menganalisis konstruk terkait secara bersama-sama."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_anchor__message_follower_ids
@@ -730,7 +752,9 @@ msgstr "Kelompokkan Berdasarkan"
 msgid ""
 "Guidance on the situations, developmental stages, or construct types this "
 "method is most appropriate for."
-msgstr "Panduan tentang situasi, tahap perkembangan, atau jenis konstruk yang paling sesuai untuk metode ini."
+msgstr ""
+"Panduan tentang situasi, tahap perkembangan, atau jenis konstruk yang paling "
+"sesuai untuk metode ini."
 
 #. module: ssi_school_character
 #: model:school_character_method,name:ssi_school_character.method_reflection
@@ -892,7 +916,10 @@ msgid ""
 "Kind of evidence this anchor sample was drawn from. The values mirror the "
 "evidence source types used when recording real character evidence, so "
 "anchors and evidence stay comparable."
-msgstr "Jenis bukti asal contoh jangkar ini. Nilainya mengikuti jenis sumber bukti yang dipakai saat mencatat bukti karakter yang sebenarnya, sehingga jangkar dan bukti tetap dapat dibandingkan."
+msgstr ""
+"Jenis bukti asal contoh jangkar ini. Nilainya mengikuti jenis sumber bukti "
+"yang dipakai saat mencatat bukti karakter yang sebenarnya, sehingga jangkar "
+"dan bukti tetap dapat dibandingkan."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_arena__arena_type
@@ -902,7 +929,12 @@ msgid ""
 "Extracurricular = activities outside the curriculum, School Culture = the "
 "day-to-day habits and norms of the school, Homeroom = the homeroom/guidance "
 "setting."
-msgstr "Jenis lingkungan belajar yang diwakili arena ini: Intrakurikuler = di dalam pelajaran mata pelajaran, Kokurikuler = kegiatan yang terkait dengan kurikulum, Ekstrakurikuler = kegiatan di luar kurikulum, Budaya Sekolah = kebiasaan dan norma sehari-hari sekolah, Rombel = lingkungan rombel/bimbingan."
+msgstr ""
+"Jenis lingkungan belajar yang diwakili arena ini: Intrakurikuler = di dalam "
+"pelajaran mata pelajaran, Kokurikuler = kegiatan yang terkait dengan "
+"kurikulum, Ekstrakurikuler = kegiatan di luar kurikulum, Budaya Sekolah = "
+"kebiasaan dan norma sehari-hari sekolah, Rombel = lingkungan rombel/"
+"bimbingan."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_anchor____last_update
@@ -1011,7 +1043,14 @@ msgid ""
 "* Transaction with inactive master data can still be viewed\n"
 "* Set master data as inactive if master data no longger needed,\n"
 "but master data already used on transaction"
-msgstr "Status data master\n\n* Data yang tidak aktif tidak dapat dipilih saat membuat transaksi baru\n* Transaksi dengan data master tidak aktif tetap dapat dilihat\n* Atur data master sebagai tidak aktif jika data master tidak diperlukan lagi,\ntetapi data master sudah digunakan pada transaksi"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data yang tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif tetap dapat dilihat\n"
+"* Atur data master sebagai tidak aktif jika data master tidak diperlukan "
+"lagi,\n"
+"tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_anchor__code
@@ -1032,7 +1071,13 @@ msgid ""
 "* Click 'Generate Code' button to automatically assign code.\n"
 "  Sequence template mush be set to perform this action\n"
 "  Only master data with '/' code will be assign automatic code"
-msgstr "Pengenal unik data master.\n\n* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n  Templat urutan harus diatur untuk melakukan tindakan ini\n  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+msgstr ""
+"Pengenal unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Templat urutan harus diatur untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_anchor__message_has_error
@@ -1125,28 +1170,36 @@ msgstr "Deskripsi naratif tentang cara metode pedagogis ini dilaksanakan."
 msgid ""
 "Narrative description of the common theme shared by the constructs grouped "
 "in this family."
-msgstr "Deskripsi naratif tentang tema bersama yang dimiliki konstruk-konstruk dalam rumpun ini."
+msgstr ""
+"Deskripsi naratif tentang tema bersama yang dimiliki konstruk-konstruk dalam "
+"rumpun ini."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_profile__description
 msgid ""
 "Narrative description of this character profile and the intent behind the "
 "set of values it groups."
-msgstr "Deskripsi naratif tentang profil karakter ini dan maksud di balik kumpulan nilai yang dikelompokkannya."
+msgstr ""
+"Deskripsi naratif tentang profil karakter ini dan maksud di balik kumpulan "
+"nilai yang dikelompokkannya."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_arena__description
 msgid ""
 "Narrative description of this learning arena and how character is formed and "
 "observed within it."
-msgstr "Deskripsi naratif tentang arena pembelajaran ini dan bagaimana karakter dibentuk serta diamati di dalamnya."
+msgstr ""
+"Deskripsi naratif tentang arena pembelajaran ini dan bagaimana karakter "
+"dibentuk serta diamati di dalamnya."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_level__description
 msgid ""
 "Narrative description of what this level represents within its scale, i.e. "
 "the qualities a learner shows to be placed at this level."
-msgstr "Deskripsi naratif tentang apa yang diwakili level ini dalam skalanya, yaitu kualitas yang ditunjukkan peserta didik agar ditempatkan pada level ini."
+msgstr ""
+"Deskripsi naratif tentang apa yang diwakili level ini dalam skalanya, yaitu "
+"kualitas yang ditunjukkan peserta didik agar ditempatkan pada level ini."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_anchor__activity_date_deadline
@@ -1308,14 +1361,17 @@ msgstr "Petugas"
 msgid ""
 "One descriptor per level of the scale, describing what performance at that "
 "level looks like."
-msgstr "Satu deskriptor untuk setiap level skala, yang menjelaskan seperti apa kinerja pada level tersebut."
+msgstr ""
+"Satu deskriptor untuk setiap level skala, yang menjelaskan seperti apa "
+"kinerja pada level tersebut."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_anchor__grade_type_id
 msgid ""
 "Optional education level (grade type) this anchor example is calibrated for."
 msgstr ""
-"Tingkat pendidikan (jenis tingkat) opsional yang menjadi acuan kalibrasi contoh jangkar ini."
+"Tingkat pendidikan (jenis tingkat) opsional yang menjadi acuan kalibrasi "
+"contoh jangkar ini."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_indicator__grade_type_id
@@ -1323,7 +1379,9 @@ msgid ""
 "Optional education level (grade type) this indicator is calibrated for, e.g. "
 "an indicator worded for a particular stage of schooling."
 msgstr ""
-"Tingkat pendidikan (jenis tingkat) opsional yang menjadi acuan kalibrasi indikator ini, mis. indikator yang dirumuskan untuk tahap pendidikan tertentu."
+"Tingkat pendidikan (jenis tingkat) opsional yang menjadi acuan kalibrasi "
+"indikator ini, mis. indikator yang dirumuskan untuk tahap pendidikan "
+"tertentu."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_indicator__grade_id
@@ -1331,21 +1389,26 @@ msgid ""
 "Optional grade this indicator is calibrated for, when it is specific to a "
 "single grade rather than a whole grade type."
 msgstr ""
-"Tingkat opsional yang menjadi acuan kalibrasi indikator ini, bila indikator ini khusus untuk satu tingkat dan bukan seluruh jenis tingkat."
+"Tingkat opsional yang menjadi acuan kalibrasi indikator ini, bila indikator "
+"ini khusus untuk satu tingkat dan bukan seluruh jenis tingkat."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_indicator__subconstruct_id
 msgid ""
 "Optional sub-construct this indicator provides evidence for, when the "
 "indicator targets a specific facet of the construct."
-msgstr "Subkonstruk opsional yang dibuktikan oleh indikator ini, bila indikator menyasar segi tertentu dari konstruk."
+msgstr ""
+"Subkonstruk opsional yang dibuktikan oleh indikator ini, bila indikator "
+"menyasar segi tertentu dari konstruk."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_scale__level_ids
 msgid ""
 "Ordered set of levels that make up this scale. Each level is a School "
 "Character Level record ordered by its Sequence."
-msgstr "Kumpulan level berurutan yang menyusun skala ini. Setiap level adalah rekaman Level Karakter Sekolah yang diurutkan berdasarkan Urutan."
+msgstr ""
+"Kumpulan level berurutan yang menyusun skala ini. Setiap level adalah "
+"rekaman Level Karakter Sekolah yang diurutkan berdasarkan Urutan."
 
 #. module: ssi_school_character
 #: model:school_character_level,name:ssi_school_character.level_status_par
@@ -1356,7 +1419,9 @@ msgstr "Sebagian (PAR)"
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_construct__method_ids
 msgid ""
 "Pedagogical methods used to teach, practise, and habituate this construct."
-msgstr "Metode pedagogis yang dipakai untuk mengajarkan, melatih, dan membiasakan konstruk ini."
+msgstr ""
+"Metode pedagogis yang dipakai untuk mengajarkan, melatih, dan membiasakan "
+"konstruk ini."
 
 #. module: ssi_school_character
 #: model:ir.model.fields.selection,name:ssi_school_character.selection__school_character_anchor__source_type__peer_report
@@ -1373,14 +1438,18 @@ msgstr "Indikator Positif"
 msgid ""
 "Precise definition of the construct: the observable trait or disposition the "
 "school intends to form and assess."
-msgstr "Definisi yang tepat dari konstruk: sifat atau disposisi teramati yang ingin dibentuk dan dinilai oleh sekolah."
+msgstr ""
+"Definisi yang tepat dari konstruk: sifat atau disposisi teramati yang ingin "
+"dibentuk dan dinilai oleh sekolah."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_subconstruct__definition
 msgid ""
 "Precise definition of this sub-construct as a narrower facet of its parent "
 "construct."
-msgstr "Definisi yang tepat dari subkonstruk ini sebagai segi yang lebih sempit dari konstruk induknya."
+msgstr ""
+"Definisi yang tepat dari subkonstruk ini sebagai segi yang lebih sempit dari "
+"konstruk induknya."
 
 #. module: ssi_school_character
 #: model:ir.model.fields.selection,name:ssi_school_character.selection__school_character_indicator__solo_level__prestructural
@@ -1484,7 +1553,9 @@ msgstr "Skala tempat level ini berada. Level tidak dapat ada tanpa skala."
 msgid ""
 "Scale this rubric is built on; each descriptor line maps to a level of this "
 "scale."
-msgstr "Skala yang mendasari rubrik ini; setiap baris deskriptor dipetakan ke satu level skala ini."
+msgstr ""
+"Skala yang mendasari rubrik ini; setiap baris deskriptor dipetakan ke satu "
+"level skala ini."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_profile__school_id
@@ -1507,7 +1578,10 @@ msgstr "Budaya Sekolah (5S)"
 msgid ""
 "School this character profile belongs to. Optional: a profile may be defined "
 "at foundation level and shared across schools, or scoped to a single school."
-msgstr "Sekolah tempat profil karakter ini berada. Opsional: profil dapat ditetapkan di tingkat yayasan dan dibagikan ke berbagai sekolah, atau dibatasi untuk satu sekolah."
+msgstr ""
+"Sekolah tempat profil karakter ini berada. Opsional: profil dapat ditetapkan "
+"di tingkat yayasan dan dibagikan ke berbagai sekolah, atau dibatasi untuk "
+"satu sekolah."
 
 #. module: ssi_school_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_character.school_character_indicator_view_form
@@ -1550,7 +1624,10 @@ msgid ""
 "Statement of what this construct is NOT (ICLAD Bab 6.2), used to keep the "
 "construct distinct from neighbouring constructs and to protect the validity "
 "of its assessment."
-msgstr "Pernyataan tentang apa yang BUKAN konstruk ini (ICLAD Bab 6.2), dipakai untuk menjaga konstruk tetap berbeda dari konstruk di sekitarnya dan melindungi validitas penilaiannya."
+msgstr ""
+"Pernyataan tentang apa yang BUKAN konstruk ini (ICLAD Bab 6.2), dipakai "
+"untuk menjaga konstruk tetap berbeda dari konstruk di sekitarnya dan "
+"melindungi validitas penilaiannya."
 
 #. module: ssi_school_character
 #: model:school_character_scale,name:ssi_school_character.scale_status_tdk_par_eff
@@ -1574,14 +1651,20 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr "Status berdasarkan aktivitas\nTerlambat: Tanggal jatuh tempo sudah lewat\nHari ini: Tanggal aktivitas adalah hari ini\nDirencanakan: Aktivitas mendatang."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_indicator__solo_level
 msgid ""
 "Structure of the Observed Learning Outcome (SOLO taxonomy) level of this "
 "indicator (ICLAD Bab 8)."
-msgstr "Level Structure of the Observed Learning Outcome (taksonomi SOLO) dari indikator ini (ICLAD Bab 8)."
+msgstr ""
+"Level Structure of the Observed Learning Outcome (taksonomi SOLO) dari "
+"indikator ini (ICLAD Bab 8)."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_indicator__subconstruct_id
@@ -1598,7 +1681,9 @@ msgstr "Subkonstruk"
 #. module: ssi_school_character
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_construct__subconstruct_ids
 msgid "Sub-constructs that decompose this construct into finer parts."
-msgstr "Subkonstruk yang menguraikan konstruk ini menjadi bagian-bagian yang lebih halus."
+msgstr ""
+"Subkonstruk yang menguraikan konstruk ini menjadi bagian-bagian yang lebih "
+"halus."
 
 #. module: ssi_school_character
 #: model:ir.model.fields,field_description:ssi_school_character.field_school_character_method__suitable_for
@@ -1615,7 +1700,8 @@ msgstr "Laporan Guru"
 #: model:ir.model.fields,help:ssi_school_character.field_school_character_anchor__sample_text
 msgid ""
 "The concrete sample of performance that anchors this construct at this level."
-msgstr "Contoh konkret kinerja yang menjadi jangkar konstruk ini pada level ini."
+msgstr ""
+"Contoh konkret kinerja yang menjadi jangkar konstruk ini pada level ini."
 
 #. module: ssi_school_character
 #: model:school_character_level,name:ssi_school_character.level_iclad_transfer
@@ -1718,4 +1804,7 @@ msgid ""
 "Whether this is a Positive Indicator (a behaviour that counts as evidence of "
 "the construct) or a Non-indicator (a behaviour that must explicitly NOT be "
 "read as evidence of the construct)."
-msgstr "Apakah ini Indikator Positif (perilaku yang dihitung sebagai bukti konstruk) atau Bukan Indikator (perilaku yang secara eksplisit TIDAK boleh dibaca sebagai bukti konstruk)."
+msgstr ""
+"Apakah ini Indikator Positif (perilaku yang dihitung sebagai bukti konstruk) "
+"atau Bukan Indikator (perilaku yang secara eksplisit TIDAK boleh dibaca "
+"sebagai bukti konstruk)."
