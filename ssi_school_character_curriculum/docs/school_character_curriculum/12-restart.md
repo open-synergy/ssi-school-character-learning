@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_curriculum`\
 > **Model:** `school_character_curriculum`\
 > **Menu:** School ‣ Character Learning ‣ Curriculum ‣ Character Curriculum Maps\
-> **Actor:** Character Curriculum Officer\
+> **Actor:** Character Curriculum Validator\
 > **State:** `cancel` | `reject` → `draft`\
 > **Requires:** `10-cancel`
 

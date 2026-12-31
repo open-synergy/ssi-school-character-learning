@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class SchoolCharacterCurriculumLine(models.Model):
@@ -45,6 +46,7 @@ class SchoolCharacterCurriculumLine(models.Model):
     subconstruct_id = fields.Many2one(
         string="Sub-construct",
         comodel_name="school_character_subconstruct",
+        ondelete="restrict",
         help=(
             "The specific sub-construct addressed on this line, when the "
             "mapping is more granular than the construct itself."
@@ -95,8 +97,61 @@ class SchoolCharacterCurriculumLine(models.Model):
         relation="rel_school_character_curriculum_line_2_indicator",
         column1="line_id",
         column2="indicator_id",
+        ondelete="restrict",
         help=(
             "The behavioral indicators used to observe progress on this "
             "construct for the period."
         ),
     )
+
+    def name_get(self):
+        """Build the display name from the map, construct and sub-construct.
+
+        The sub-construct is appended only when it is filled in.
+
+        :return: list of ``(id, display_name)`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (record.curriculum_id.name, record.construct_id.name)
+            if record.subconstruct_id:
+                name = "%s / %s" % (name, record.subconstruct_id.name)
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name="", args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search lines by map number, construct or sub-construct name.
+
+        An empty ``name`` or a negative ``operator`` falls back to the
+        standard search.
+
+        :param name: text typed by the user
+        :param args: additional search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name=name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            "|",
+            ("curriculum_id.name", operator, name),
+            ("construct_id.name", operator, name),
+            ("subconstruct_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, list(args or [])]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )

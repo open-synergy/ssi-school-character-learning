@@ -142,7 +142,7 @@
         name="Character Curriculum Maps"
         parent="menu_character_curriculum_root"
         action="school_character_curriculum_action"
-        groups="school_character_curriculum_user_group"
+        groups="school_character_curriculum_viewer_group"
         sequence="10"
     />
 
