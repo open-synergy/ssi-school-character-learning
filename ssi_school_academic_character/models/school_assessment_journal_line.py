@@ -19,6 +19,7 @@ class SchoolAssessmentJournalLine(models.Model):
         relation="rel_school_assessment_journal_line_2_character_indicator",
         column1="line_id",
         column2="indicator_id",
+        ondelete="restrict",
         help=(
             "Character indicators the note of this line is evidence of. "
             "Each indicator records the note as evidence on the draft "

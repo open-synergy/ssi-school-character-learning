@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.osv import expression
 
 REVIEW_FIELDS = [
     "context_review",
@@ -159,6 +160,58 @@ class SchoolCharacterNarrativeLine(models.Model):
                 )
             ]
             record.narrative = " ".join(part for part in parts if part)
+
+    def name_get(self):
+        """Return the display name of each line.
+
+        The name reads ``narrative - student``; an empty part is shown
+        as ``/``.
+
+        :return: pairs of id and display name.
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.narrative_id.name or "/",
+                record.student_id.name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search lines by narrative number or student name.
+
+        An empty name or a negative operator keeps the standard search.
+
+        :param str name: text typed by the user.
+        :param list args: extra domain that restricts the search.
+        :param str operator: comparison operator of the search.
+        :param int limit: maximum number of results.
+        :param int name_get_uid: user the access rights are checked for.
+        :return: ids of the matching lines.
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("narrative_id.name", operator, name),
+            ("student_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.model_create_multi
     def create(self, vals_list):
