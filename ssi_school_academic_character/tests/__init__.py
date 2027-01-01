@@ -4,6 +4,7 @@
 
 from . import (  # noqa: F401
     test_school_academic_character,
+    test_school_academic_character_restrict,
     test_school_character_narrative,
     test_school_character_narrative_matrix,
     test_school_character_narrative_report,
