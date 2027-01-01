@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class SchoolCharacterGrowthReportLine(models.Model):
@@ -90,3 +91,54 @@ class SchoolCharacterGrowthReportLine(models.Model):
         """
         for record in self:
             record.evidence_count = len(record.evidence_ids)
+
+    def name_get(self):
+        """Build the display name of each growth line.
+
+        The format is ``<report> - <construct>``.
+
+        :return: list of ``(id, display name)`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.report_id.name,
+                record.construct_id.name,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search growth lines by the report number or the construct.
+
+        Negative operators and an empty search term keep the standard
+        behaviour.
+
+        :param name: text typed by the user
+        :param args: additional search domain
+        :param operator: comparison operator
+        :param limit: maximum number of results
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("report_id.name", operator, name),
+            ("construct_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )

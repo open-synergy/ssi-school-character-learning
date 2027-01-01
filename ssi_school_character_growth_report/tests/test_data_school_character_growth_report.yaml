@@ -743,3 +743,261 @@ scenarios:
           message_contains: "can only be changed while the report is a draft"
         values:
           level_id: "REC: level_rare.id"
+
+  - name: "Growth Report Data Ownership Groups Are Chained"
+    steps:
+      - step: "all group implies company_child group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_all_group",
+            ]
+          - [
+              "implied_ids",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_company_child_group",
+            ]
+        save_as: "chain_all"
+        expect_count: 1
+
+      - step: "company_child group implies company group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_company_child_group",
+            ]
+          - [
+              "implied_ids",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_company_group",
+            ]
+        save_as: "chain_company_child"
+        expect_count: 1
+
+  - name: "Growth Report Workflow Groups Are Chained"
+    steps:
+      - step: "validator group implies user group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_validator_group",
+            ]
+          - [
+              "implied_ids",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_user_group",
+            ]
+        save_as: "chain_validator"
+        expect_count: 1
+
+      - step: "user group implies viewer group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_user_group",
+            ]
+          - [
+              "implied_ids",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_viewer_group",
+            ]
+        save_as: "chain_user"
+        expect_count: 1
+
+      - step: "officer group implies validator group"
+        action: "search"
+        model: "res.groups"
+        domain:
+          - [
+              "id",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_officer_group",
+            ]
+          - [
+              "implied_ids",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_validator_group",
+            ]
+        save_as: "chain_officer"
+        expect_count: 1
+
+  - name: "Growth Report Data Ownership Record Rules"
+    steps:
+      - step: "Record rule of the company group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_growth_report"]
+          - [
+              "groups",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_company_group",
+            ]
+          - ["domain_force", "=", "[('company_id','=',user.company_id.id)]"]
+        save_as: "rule_company"
+        expect_count: 1
+
+      - step: "Record rule of the company_child group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_growth_report"]
+          - [
+              "groups",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_company_child_group",
+            ]
+          - ["domain_force", "=", "[('company_id','in',user.company_ids.ids)]"]
+        save_as: "rule_company_child"
+        expect_count: 1
+
+      - step: "Record rule of the all group"
+        action: "search"
+        model: "ir.rule"
+        domain:
+          - ["model_id.model", "=", "school_character_growth_report"]
+          - [
+              "groups",
+              "=",
+              "REF:
+              ssi_school_character_growth_report.school_character_growth_report_all_group",
+            ]
+          - ["domain_force", "=", "[(1,'=',1)]"]
+        save_as: "rule_all"
+        expect_count: 1
+
+  - name: "Growth Report Approval Needs The Validator Group"
+    steps:
+      - step: "Setup - create user with only the validator group"
+        action: "create"
+        model: "res.users"
+        save_as: "validator_user"
+        values:
+          name: "Growth validator User D"
+          login: "grd_validator_user"
+          email: "grd_validator@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_growth_report.school_character_growth_report_validator_group"
+
+      - step: "Setup - create user with only the user group"
+        action: "create"
+        model: "res.users"
+        save_as: "plain_user"
+        values:
+          name: "Growth plain User D"
+          login: "grd_plain_user"
+          email: "grd_plain@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_character_growth_report.school_character_growth_report_user_group"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type Growth D"
+          code: "GRD-GT-D"
+          sequence: 10
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Growth D"
+          code: "GRD-SCH-D"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Growth Student Contact D"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "Student Growth D"
+          code: "GRD-STU-D"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Create growth report"
+        action: "create"
+        model: "school_character_growth_report"
+        save_as: "report"
+        values:
+          date: 2026-12-15
+          student_id: "REC: student.id"
+
+      - step: "Confirm growth report"
+        action: "call"
+        target: "report"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "User group only cannot approve"
+        action: "call"
+        target: "report"
+        method: "action_approve_approval"
+        as_user: "plain_user"
+        expect_error:
+          type: "UserError"
+          message_contains: "not allowed to approve"
+
+      - step: "Refresh the policy cached for the previous user"
+        action: "assert"
+        target: "report"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Validator group only approves"
+        action: "call"
+        target: "report"
+        method: "action_approve_approval"
+        as_user: "validator_user"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"

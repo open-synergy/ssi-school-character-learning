@@ -13,4 +13,46 @@
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
 </record>
+
+<record id="school_character_growth_report_company_group_rule" model="ir.rule">
+    <field name="name">Character Growth Report - Company Group</field>
+    <field name="model_id" ref="model_school_character_growth_report" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_character_growth_report_company_group'))]"
+        />
+    <field name="domain_force">[('company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_character_growth_report_companies_rule" model="ir.rule">
+    <field name="name">Character Growth Report - Companies</field>
+    <field name="model_id" ref="model_school_character_growth_report" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_character_growth_report_company_child_group'))]"
+        />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_character_growth_report_all_rule" model="ir.rule">
+    <field name="name">Character Growth Report - All</field>
+    <field name="model_id" ref="model_school_character_growth_report" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_character_growth_report_all_group'))]"
+        />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
 </odoo>

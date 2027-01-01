@@ -3,14 +3,42 @@
      Copyright 2026 PT. Simetri Sinergi Indonesia
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-<!-- Workflow tier groups for the Character Growth Report document:
-     User (compiles growth reports) < Officer (reviews/approves) <
-     Manager (owns the character growth report policy). -->
+<!-- Workflow groups of the Character Growth Report document:
+     Viewer < User (compiles) < Validator (approves). The Officer and Manager
+     tiers are kept for existing members; Officer implies Validator. -->
+<record id="school_character_growth_report_viewer_group" model="res.groups">
+    <field name="name">Viewer</field>
+    <field
+            name="category_id"
+            ref="school_character_growth_report_workflow_module_category"
+        />
+</record>
+
 <record id="school_character_growth_report_user_group" model="res.groups">
     <field name="name">User</field>
     <field
             name="category_id"
             ref="school_character_growth_report_workflow_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_character_growth_report_viewer_group'))]"
+        />
+</record>
+
+<record id="school_character_growth_report_validator_group" model="res.groups">
+    <field name="name">Validator</field>
+    <field
+            name="category_id"
+            ref="school_character_growth_report_workflow_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_character_growth_report_user_group'))]"
+        />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
         />
 </record>
 
@@ -22,7 +50,8 @@
         />
     <field
             name="implied_ids"
-            eval="[(4, ref('school_character_growth_report_user_group'))]"
+            eval="[(4, ref('school_character_growth_report_user_group')),
+                   (4, ref('school_character_growth_report_validator_group'))]"
         />
 </record>
 
@@ -35,6 +64,43 @@
     <field
             name="implied_ids"
             eval="[(4, ref('school_character_growth_report_officer_group'))]"
+        />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+</record>
+
+<!-- Data Ownership -->
+<record id="school_character_growth_report_company_group" model="res.groups">
+    <field name="name">Company</field>
+    <field
+            name="category_id"
+            ref="school_character_growth_report_data_ownership_module_category"
+        />
+</record>
+
+<record id="school_character_growth_report_company_child_group" model="res.groups">
+    <field name="name">Company and All Child Companies</field>
+    <field
+            name="category_id"
+            ref="school_character_growth_report_data_ownership_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_character_growth_report_company_group'))]"
+        />
+</record>
+
+<record id="school_character_growth_report_all_group" model="res.groups">
+    <field name="name">All</field>
+    <field
+            name="category_id"
+            ref="school_character_growth_report_data_ownership_module_category"
+        />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_character_growth_report_company_child_group'))]"
         />
     <field
             name="users"
