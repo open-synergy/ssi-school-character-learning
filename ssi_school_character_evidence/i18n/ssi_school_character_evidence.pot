@@ -107,6 +107,12 @@ msgid "Agreement Result"
 msgstr ""
 
 #. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_all_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
@@ -310,6 +316,8 @@ msgstr ""
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__company_id
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation__company_id
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_company_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_company_group
 msgid "Company"
 msgstr ""
 
@@ -317,6 +325,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation__company_partner_id
 msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_company_child_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_company_child_group
+msgid "Company and All Child Companies"
 msgstr ""
 
 #. module: ssi_school_character_evidence
@@ -1119,6 +1133,18 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__active_approver_user_ids
 msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_validator_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_viewer_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_viewer_group
+msgid "Viewer"
 msgstr ""
 
 #. module: ssi_school_character_evidence
