@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_growth_report`\
 > **Model:** `school_character_growth_report`\
 > **Menu:** School ‣ Character Learning ‣ Growth Report ‣ Character Growth Reports\
-> **Actor:** Character Growth Report Officer\
+> **Actor:** Character Growth Report Validator\
 > **State:** `confirm` → `open` (via `approve_ok`, then automatic Open)\
 > **Requires:** `04-confirm`
 
@@ -14,7 +14,7 @@
   routes it to the actor's group.
 - **Config:** An active `policy.template` grants `approve_ok` for state `confirm` to the
   actor's group.
-- **Access:** User is in group **Character Growth Report Officer**.
+- **Access:** User is in group **Character Growth Report Validator**.
 
 ## Flow
 

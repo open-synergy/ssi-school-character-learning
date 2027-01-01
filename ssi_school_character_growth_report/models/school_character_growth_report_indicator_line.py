@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.osv import expression
 
 
 class SchoolCharacterGrowthReportIndicatorLine(models.Model):
@@ -66,6 +67,57 @@ class SchoolCharacterGrowthReportIndicatorLine(models.Model):
             "scale of the report."
         ),
     )
+
+    def name_get(self):
+        """Build the display name of each indicator line.
+
+        The format is ``<report> - <indicator>``.
+
+        :return: list of ``(id, display name)`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.report_id.name,
+                record.indicator_id.name,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search indicator lines by the report number or the indicator.
+
+        Negative operators and an empty search term keep the standard
+        behaviour.
+
+        :param name: text typed by the user
+        :param args: additional search domain
+        :param operator: comparison operator
+        :param limit: maximum number of results
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("report_id.name", operator, name),
+            ("indicator_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.constrains("report_id", "indicator_id")
     def _check_duplicate_indicator(self):

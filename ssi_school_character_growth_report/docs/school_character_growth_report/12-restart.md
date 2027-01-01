@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_character_growth_report`\
 > **Model:** `school_character_growth_report`\
 > **Menu:** School ‣ Character Learning ‣ Growth Report ‣ Character Growth Reports\
-> **Actor:** Character Growth Report User\
+> **Actor:** Character Growth Report Validator\
 > **State:** `cancel` → `draft`\
 > **Requires:** `10-cancel`
 
@@ -12,7 +12,7 @@
 - **Record:** Status is **Cancel**.
 - **Config:** An active `policy.template` grants `restart_ok` for state `cancel` to the
   actor's group.
-- **Access:** User is in group **Character Growth Report User**.
+- **Access:** User is in group **Character Growth Report Validator**.
 
 ## Flow
 

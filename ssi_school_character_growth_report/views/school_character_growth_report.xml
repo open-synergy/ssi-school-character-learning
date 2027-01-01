@@ -173,7 +173,7 @@
         name="Character Growth Reports"
         parent="menu_character_growth_report_root"
         action="school_character_growth_report_action"
-        groups="school_character_growth_report_user_group"
+        groups="school_character_growth_report_viewer_group"
         sequence="10"
     />
 
