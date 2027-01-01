@@ -137,6 +137,11 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
+#: model:res.groups,name:ssi_school_character_growth_report.school_character_growth_report_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
 msgstr ""
@@ -275,12 +280,18 @@ msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__company_id
+#: model:res.groups,name:ssi_school_character_growth_report.school_character_growth_report_company_group
 msgid "Company"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_character_growth_report.field_school_character_growth_report__company_partner_id
 msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:res.groups,name:ssi_school_character_growth_report.school_character_growth_report_company_child_group
+msgid "Company and All Child Companies"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
@@ -930,6 +941,16 @@ msgstr ""
 #. module: ssi_school_character_growth_report
 #: model:ir.model.fields,help:ssi_school_character_growth_report.field_school_character_growth_report__active_approver_user_ids
 msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:res.groups,name:ssi_school_character_growth_report.school_character_growth_report_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_school_character_growth_report
+#: model:res.groups,name:ssi_school_character_growth_report.school_character_growth_report_viewer_group
+msgid "Viewer"
 msgstr ""
 
 #. module: ssi_school_character_growth_report
