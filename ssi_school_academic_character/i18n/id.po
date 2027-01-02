@@ -522,13 +522,8 @@ msgstr "Tingkat Rinci Baris Karakter"
 
 #. module: ssi_school_academic_character
 #: code:addons/ssi_school_academic_character/models/school_homeroom.py:0
-#, python-format
-msgid "Character Matrix"
-msgstr "Matriks Karakter"
-
-#. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_homeroom_view_form_character_narrative_matrix
-#, fuzzy
+#, fuzzy, python-format
 #| msgid "Character Matrix"
 msgid "Character Matrix (KPIL)"
 msgstr "Matriks Karakter"
@@ -580,10 +575,6 @@ msgstr "Rekap Naratif Karakter"
 
 #. module: ssi_school_academic_character
 #: model:ir.actions.act_window,name:ssi_school_academic_character.school_character_narrative_action
-msgid "Character Narratives"
-msgstr "Naratif Karakter"
-
-#. module: ssi_school_academic_character
 #: model:ir.ui.menu,name:ssi_school_academic_character.school_character_narrative_menu
 #, fuzzy
 #| msgid "Character Narrative (KAPIL)"
@@ -1814,3 +1805,10 @@ msgstr ""
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
 "* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
 "  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
+
+#, python-format
+#~ msgid "Character Matrix"
+#~ msgstr "Matriks Karakter"
+
+#~ msgid "Character Narratives"
+#~ msgstr "Naratif Karakter"
