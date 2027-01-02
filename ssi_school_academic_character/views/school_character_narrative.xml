@@ -181,7 +181,7 @@
 </record>
 
 <record id="school_character_narrative_action" model="ir.actions.act_window">
-    <field name="name">Character Narratives</field>
+    <field name="name">Character Narratives (KPIL)</field>
     <field name="type">ir.actions.act_window</field>
     <field name="res_model">school_character_narrative</field>
     <field name="view_mode">tree,form</field>

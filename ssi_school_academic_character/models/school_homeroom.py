@@ -48,7 +48,7 @@ class SchoolHomeroom(models.Model):
         )
         return {
             "type": "ir.actions.act_window",
-            "name": _("Character Matrix"),
+            "name": _("Character Matrix (KPIL)"),
             "res_model": "school_homeroom",
             "res_id": self.id,
             "view_mode": "form",

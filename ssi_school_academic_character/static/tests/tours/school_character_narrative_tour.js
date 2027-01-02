@@ -52,9 +52,9 @@ odoo.define("ssi_school_academic_character.school_character_narrative_tour", fun
         return openList(
             "ssi_school.menu_school_classroom",
             "Classroom",
-            "Character Narratives",
+            "Character Narratives (KPIL)",
             "ssi_school_academic_character.school_character_narrative_menu",
-            "Character Narratives"
+            "Character Narratives (KPIL)"
         );
     }
 
