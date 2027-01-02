@@ -12,7 +12,7 @@ PREFIX = "ssi_school_academic_character_"
 
 @tagged("post_install", "-at_install")
 class TestUiSchoolCharacterNarrative(HttpSavepointCase):
-    """Tour tests for the character narrative (KAPIL) instructions."""
+    """Tour tests for the character narrative (KPIL) instructions."""
 
     @classmethod
     def _advance(cls, record):

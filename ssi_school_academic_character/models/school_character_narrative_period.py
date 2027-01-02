@@ -10,7 +10,7 @@ class SchoolCharacterNarrativePeriod(models.Model):
     """Represents a period of the character narrative of one school.
 
     A school sets the periods its homeroom teachers write a character
-    narrative (KAPIL) for, as a start date and an end date, so schools
+    narrative (KPIL) for, as a start date and an end date, so schools
     of the same foundation can follow different policies. The periods
     of one school never overlap, while the periods of different
     schools may.

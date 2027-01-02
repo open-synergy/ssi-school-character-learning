@@ -21,7 +21,7 @@
 
 1. Open the **School > Student Activity > Homerooms** menu.
 2. Click the homeroom in the list to open its form.
-3. Click the **Character Matrix** smart button at the top right of the form.
+3. Click the **Character Matrix (KPIL)** smart button at the top right of the form.
 4. The matrix opens: one row per student, one column per character narrative period of
    the academic year of the homeroom, from the oldest period to the newest.
 5. Read the cell of a student in a period. A done narrative shows its lines **K**,

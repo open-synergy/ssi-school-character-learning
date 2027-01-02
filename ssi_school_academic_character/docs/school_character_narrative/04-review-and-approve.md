@@ -2,7 +2,7 @@
 
 > **Module:** `ssi_school_academic_character`\
 > **Model:** `school_character_narrative`\
-> **Menu:** School > Classroom > Character Narratives\
+> **Menu:** School > Classroom > Character Narratives (KPIL)\
 > **Actor:** user in group `Character Narrative Validator`\
 > **State:** `confirm` → `done`\
 > **Requires:** `03-confirm`
@@ -17,7 +17,7 @@
 
 ## Flow
 
-1. Open the **School > Classroom > Character Narratives** menu.
+1. Open the **School > Classroom > Character Narratives (KPIL)** menu.
 2. Open the narrative to review.
 3. On the **Narrative Lines** tab, click the line of a student.
 4. In the **Review Sheet (Lembar Kritisi)** section, set **Context Review**, **Behavior

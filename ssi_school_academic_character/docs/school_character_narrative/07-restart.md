@@ -2,7 +2,7 @@
 
 > **Module:** `ssi_school_academic_character`\
 > **Model:** `school_character_narrative`\
-> **Menu:** School > Classroom > Character Narratives\
+> **Menu:** School > Classroom > Character Narratives (KPIL)\
 > **Actor:** user in group `Character Narrative Validator`\
 > **State:** `cancel` | `reject` → `draft`\
 > **Requires:** `06-cancel`
@@ -16,7 +16,7 @@
 
 ## Flow
 
-1. Open the **School > Classroom > Character Narratives** menu.
+1. Open the **School > Classroom > Character Narratives (KPIL)** menu.
 2. Open the narrative to restart.
 3. Click the **Restart** button.
 4. Click **OK** on the confirmation dialog.

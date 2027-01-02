@@ -2,7 +2,7 @@
 
 > **Module:** `ssi_school_academic_character`\
 > **Model:** `school_character_narrative`\
-> **Menu:** School > Classroom > Character Narratives\
+> **Menu:** School > Classroom > Character Narratives (KPIL)\
 > **Actor:** user in group `Character Narrative Validator`\
 > **State:** `draft` | `confirm` | `reject` → `cancel`\
 > **Requires:** `01-create`
@@ -16,7 +16,7 @@
 
 ## Flow
 
-1. Open the **School > Classroom > Character Narratives** menu.
+1. Open the **School > Classroom > Character Narratives (KPIL)** menu.
 2. Open the narrative to cancel.
 3. Click the **Cancel** button.
 4. In the wizard that appears, select the **Cancellation Reason**.

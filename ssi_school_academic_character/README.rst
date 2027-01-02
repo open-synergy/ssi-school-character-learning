@@ -24,7 +24,7 @@ character learning modules, without adding a new character model.
 * A **Character Narrative Period** master, kept per school, lists the periods the
   homeroom teachers write a character narrative for. The periods of one school never
   overlap.
-* A **Character Narrative (KAPIL)** is written per homeroom and period. Each student
+* A **Character Narrative (KPIL)** is written per homeroom and period. Each student
   has a line with Context (K), Observed Behavior (P), Limited Interpretation (I) and
   Next Step (L), joined into an editable narrative, and an anecdote summary collected
   from the assessment journals of the period. A validator fills in the review sheet
@@ -36,7 +36,7 @@ character learning modules, without adding a new character model.
   student and period, with the review result.
 * The assessment journal shows a banner with the Next Step of the previous period of
   the same homeroom.
-* The homeroom form has a **Character Matrix** smart button that opens a read-only
+* The homeroom form has a **Character Matrix (KPIL)** smart button that opens a read-only
   matrix of the students against the character narrative periods of the academic year
   of the homeroom. A done narrative shows its Context (K), Observed Behavior (P),
   Limited Interpretation (I) and Next Step (L) in the cell, a narrative that is not
