@@ -435,22 +435,26 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: code:addons/ssi_school_academic_character/models/school_homeroom.py:0
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_homeroom_view_form_character_narrative_matrix
 #, python-format
 msgid "Character Matrix"
 msgstr ""
 
 #. module: ssi_school_academic_character
-#: model:ir.actions.report,name:ssi_school_academic_character.report_school_character_narrative
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_homeroom_view_form_character_narrative_matrix
+msgid "Character Matrix (KPIL)"
+msgstr ""
+
+#. module: ssi_school_academic_character
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_workflow_module_category
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
 msgid "Character Narrative"
 msgstr ""
 
 #. module: ssi_school_academic_character
+#: model:ir.actions.report,name:ssi_school_academic_character.report_school_character_narrative
 #: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative
-msgid "Character Narrative (KAPIL)"
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
+msgid "Character Narrative (KPIL)"
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -485,8 +489,12 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model:ir.actions.act_window,name:ssi_school_academic_character.school_character_narrative_action
-#: model:ir.ui.menu,name:ssi_school_academic_character.school_character_narrative_menu
 msgid "Character Narratives"
+msgstr ""
+
+#. module: ssi_school_academic_character
+#: model:ir.ui.menu,name:ssi_school_academic_character.school_character_narrative_menu
+msgid "Character Narratives (KPIL)"
 msgstr ""
 
 #. module: ssi_school_academic_character
@@ -987,7 +995,7 @@ msgstr ""
 
 #. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_view_form
-msgid "Narrative (KAPIL)"
+msgid "Narrative (KPIL)"
 msgstr ""
 
 #. module: ssi_school_academic_character
