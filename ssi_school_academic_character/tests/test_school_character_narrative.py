@@ -9,7 +9,7 @@ from odoo.tests import tagged
 
 @tagged("post_install", "-at_install")
 class TestSchoolCharacterNarrative(YamlTransactionCase):
-    """Run the YAML scenarios of the character narrative (KAPIL)."""
+    """Run the YAML scenarios of the character narrative (KPIL)."""
 
     def test_school_character_narrative(self):
         """Run the period, generate, review, recap, banner and access scenarios."""

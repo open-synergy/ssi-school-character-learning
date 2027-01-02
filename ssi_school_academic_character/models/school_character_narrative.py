@@ -9,7 +9,7 @@ from odoo.addons.ssi_decorator import ssi_decorator
 
 
 class SchoolCharacterNarrative(models.Model):
-    """Represents the character narrative (KAPIL) of one homeroom.
+    """Represents the character narrative (KPIL) of one homeroom.
 
     The homeroom teacher writes one narrative per homeroom and period.
     It has one line per student with four parts: Context (K), Observed
@@ -28,7 +28,7 @@ class SchoolCharacterNarrative(models.Model):
         "mixin.transaction_done",
         "mixin.transaction_confirm",
     ]
-    _description = "Character Narrative (KAPIL)"
+    _description = "Character Narrative (KPIL)"
     _order = "date_start desc, id desc"
 
     # Multiple approval attribute

@@ -2,7 +2,7 @@
 
 > **Module:** `ssi_school_academic_character`\
 > **Model:** `school_character_narrative`\
-> **Menu:** School > Classroom > Character Narratives\
+> **Menu:** School > Classroom > Character Narratives (KPIL)\
 > **Actor:** user in group `Character Narrative User`\
 > **State:** `draft` (unchanged)\
 > **Requires:** `01-create`
@@ -18,7 +18,7 @@
 
 ## Flow
 
-1. Open the **School > Classroom > Character Narratives** menu.
+1. Open the **School > Classroom > Character Narratives (KPIL)** menu.
 2. Open the narrative to fill in.
 3. Click the **Generate Narrative Lines** button.
 4. On the **Narrative Lines** tab, click the line of a student.

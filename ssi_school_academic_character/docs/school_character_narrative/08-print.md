@@ -2,7 +2,7 @@
 
 > **Module:** `ssi_school_academic_character`\
 > **Model:** `school_character_narrative`\
-> **Menu:** School > Classroom > Character Narratives\
+> **Menu:** School > Classroom > Character Narratives (KPIL)\
 > **Actor:** user in group `Character Narrative Viewer`\
 > **State:** `any` (unchanged)\
 > **Requires:** `01-create`
@@ -15,10 +15,10 @@
 
 ## Flow
 
-1. Open the **School > Classroom > Character Narratives** menu.
+1. Open the **School > Classroom > Character Narratives (KPIL)** menu.
 2. Open the record to print.
 3. Click the **Print** button in the toolbar.
-4. Select **Character Narrative**.
+4. Select **Character Narrative (KPIL)**.
 5. Open the downloaded PDF file.
 
 ## Post-Condition

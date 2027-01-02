@@ -118,7 +118,7 @@
                             <group name="line_group_2" string="Anecdote Summary">
                                 <field name="anecdote_summary" nolabel="1" />
                             </group>
-                            <group name="line_group_3" string="Narrative (KAPIL)">
+                            <group name="line_group_3" string="Narrative (KPIL)">
                                 <field
                                         name="context"
                                         attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
@@ -189,7 +189,7 @@
 
 <menuitem
         id="school_character_narrative_menu"
-        name="Character Narratives"
+        name="Character Narratives (KPIL)"
         parent="ssi_school.menu_school_classroom"
         action="school_character_narrative_action"
         groups="school_character_narrative_viewer_group"

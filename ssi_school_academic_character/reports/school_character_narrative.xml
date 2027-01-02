@@ -4,7 +4,7 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
 <record id="report_school_character_narrative" model="ir.actions.report">
-    <field name="name">Character Narrative</field>
+    <field name="name">Character Narrative (KPIL)</field>
     <field name="model">school_character_narrative</field>
     <field name="report_type">qweb-pdf</field>
     <field
@@ -27,7 +27,7 @@
 <template id="report_school_character_narrative_document">
     <t t-call="web.external_layout">
         <div class="page">
-            <h4 class="text-center">Character Narrative</h4>
+            <h4 class="text-center">Character Narrative (KPIL)</h4>
             <table class="table table-sm table-borderless">
                 <tr>
                     <td style="width: 20%;">Homeroom</td>
