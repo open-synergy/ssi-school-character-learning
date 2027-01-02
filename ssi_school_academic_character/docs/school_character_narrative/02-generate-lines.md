@@ -22,9 +22,9 @@
 2. Open the narrative to fill in.
 3. Click the **Generate Narrative Lines** button.
 4. On the **Narrative Lines** tab, click the line of a student.
-5. Read the **Anecdote Summary** and fill in **Context (K)**, **Observed Behavior (P)**,
-   **Limited Interpretation (I)** and **Next Step (L)**. Edit the **Narrative** when the
-   joined text needs changes.
+5. Read the **Anecdote Summary** and the **Learning Objective Matrix**, and fill in
+   **Context (K)**, **Observed Behavior (P)**, **Limited Interpretation (I)** and **Next
+   Step (L)**. Edit the **Narrative** when the joined text needs changes.
 6. Click **Save**.
 
 ## Post-Condition
@@ -33,5 +33,10 @@
 - The **Anecdote Summary** of each line lists the notes of the journals of the homeroom
   that start inside the period, one per row with the date and the note type. Cancelled
   journals are left out.
+- The **Learning Objective Matrix** of each line lists every learning objective and
+  indicator named in those notes, with the number of **Occurrences** and the **Trend**
+  from the thresholds of the school. Notes without a learning objective add no row.
+- The matrix is a snapshot: a later change of the school thresholds or of the journals
+  shows only after the button is clicked again.
 - Clicking the button again adds only the missing lines. The four parts and the
   narrative that were filled in are kept.

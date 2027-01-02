@@ -12,5 +12,5 @@ class TestSchoolCharacterNarrative(YamlTransactionCase):
     """Run the YAML scenarios of the character narrative (KPIL)."""
 
     def test_school_character_narrative(self):
-        """Run the period, generate, review, recap, banner and access scenarios."""
+        """Run the period, generate, matrix, review, recap and access scenarios."""
         self.run_yaml_scenario("test_school_character_narrative.yaml")

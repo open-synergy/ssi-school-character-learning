@@ -118,6 +118,23 @@
                             <group name="line_group_2" string="Anecdote Summary">
                                 <field name="anecdote_summary" nolabel="1" />
                             </group>
+                            <separator string="Learning Objective Matrix" />
+                            <field name="objective_matrix_ids" nolabel="1" readonly="1">
+                                <tree>
+                                    <field name="objective_id" />
+                                    <field name="indicator_id" />
+                                    <field name="occurrence_count" />
+                                    <field name="trend" />
+                                </tree>
+                                <form>
+                                    <group name="objective_group_1">
+                                        <field name="objective_id" />
+                                        <field name="indicator_id" />
+                                        <field name="occurrence_count" />
+                                        <field name="trend" />
+                                    </group>
+                                </form>
+                            </field>
                             <group name="line_group_3" string="Narrative (KPIL)">
                                 <field
                                         name="context"
@@ -131,35 +148,25 @@
                                         name="interpretation"
                                         attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
                                     />
-                                <field
-                                        name="next_step"
-                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
-                                    />
-                                <field
-                                        name="narrative"
-                                        attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
-                                    />
+                            </group>
+                            <group name="line_group_narrative_next_step">
+                                <group name="line_group_narrative">
+                                    <field
+                                            name="narrative"
+                                            attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                        />
+                                </group>
+                                <group name="line_group_next_step">
+                                    <field
+                                            name="next_step"
+                                            attrs="{'readonly': [('narrative_state', '!=', 'draft')]}"
+                                        />
+                                </group>
                             </group>
                             <group
                                     name="line_group_4"
                                     string="Review Sheet (Lembar Kritisi)"
                                 >
-                                <field
-                                        name="context_review"
-                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
-                                    />
-                                <field
-                                        name="behavior_review"
-                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
-                                    />
-                                <field
-                                        name="interpretation_review"
-                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
-                                    />
-                                <field
-                                        name="next_step_review"
-                                        attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
-                                    />
                                 <field
                                         name="review_result"
                                         attrs="{'readonly': [('narrative_state', '!=', 'confirm')]}"
