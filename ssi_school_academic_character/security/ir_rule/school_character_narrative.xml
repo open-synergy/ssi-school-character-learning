@@ -144,6 +144,86 @@
     <field name="perm_create" eval="1" />
 </record>
 
+<record
+        id="school_character_narrative_line_objective_internal_user_rule"
+        model="ir.rule"
+    >
+    <field name="name">Character Narrative Line Objective - Internal Users</field>
+    <field name="model_id" ref="model_school_character_narrative_line_objective" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('line_id.narrative_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record
+        id="school_character_narrative_line_objective_homeroom_teacher_rule"
+        model="ir.rule"
+    >
+    <field name="name">Character Narrative Line Objective - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_character_narrative_line_objective" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_character_narrative_homeroom_teacher_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('line_id.narrative_id.homeroom_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_character_narrative_line_objective_company_rule" model="ir.rule">
+    <field
+            name="name"
+        >Character Narrative Line Objective - Responsible to company data</field>
+    <field name="model_id" ref="model_school_character_narrative_line_objective" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_character_narrative_company_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('line_id.narrative_id.company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_character_narrative_line_objective_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >Character Narrative Line Objective - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_character_narrative_line_objective" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_character_narrative_company_child_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('line_id.narrative_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_character_narrative_line_objective_all_rule" model="ir.rule">
+    <field name="name">Character Narrative Line Objective - All</field>
+    <field name="model_id" ref="model_school_character_narrative_line_objective" />
+    <field name="groups" eval="[(4, ref('school_character_narrative_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
 <record id="school_character_narrative_recap_internal_user_rule" model="ir.rule">
     <field name="name">Character Narrative Recap - Internal Users</field>
     <field name="model_id" ref="model_school_character_narrative_recap" />

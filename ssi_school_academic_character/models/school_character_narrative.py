@@ -276,8 +276,9 @@ Solution: Restart the document before changing it
         """Fill the lines and the anecdote summary of each narrative.
 
         Adds a line for every open enrollment of the homeroom that has
-        none, then refreshes the anecdote summary of every line from
-        the journals of the period. The four parts and the narrative of
+        none, then refreshes the anecdote summary and the learning
+        objective matrix of every line from the journals of the
+        period. The four parts and the narrative of
         a line are never touched, so the button can be clicked again.
         The button is shown according to the ``generate_lines_ok``
         policy.
@@ -288,7 +289,7 @@ Solution: Restart the document before changing it
             record._generate_lines()
 
     def _generate_lines(self):
-        """Add the missing lines and refresh the anecdote summaries.
+        """Add the missing lines and refresh the summaries and matrices.
 
         :raises ValidationError: when the narrative is not draft.
         :return: nothing
@@ -323,6 +324,39 @@ Solution: Restart the document before changing it
                 for note in notes
             )
             line.anecdote_summary = summary
+            self._replace_objective_matrix(line, notes)
+
+    def _replace_objective_matrix(self, line, notes):
+        """Replace the learning objective matrix of a line.
+
+        The rows of the line are deleted and made again, one per pair
+        of learning objective and indicator of the notes that name a
+        learning objective. The trend comes from the thresholds of the
+        school of the homeroom at this moment.
+
+        :param line: the ``school_character_narrative.line`` to fill.
+        :param notes: the journal lines of the student of the line.
+        :return: nothing
+        """
+        self.ensure_one()
+        line.objective_matrix_ids.unlink()
+        counts = {}
+        for note in notes.filtered("objective_id"):
+            key = (note.objective_id.id, note.indicator_id.id)
+            counts[key] = counts.get(key, 0) + 1
+        school = self.homeroom_id.school_id
+        self.env["school_character_narrative.line_objective"].create(
+            [
+                {
+                    "line_id": line.id,
+                    "objective_id": objective_id,
+                    "indicator_id": indicator_id,
+                    "occurrence_count": count,
+                    "trend": school._get_assessment_trend(count),
+                }
+                for (objective_id, indicator_id), count in counts.items()
+            ]
+        )
 
     def _get_journal_line_domain(self):
         """Return the domain of the journal lines collected as notes.

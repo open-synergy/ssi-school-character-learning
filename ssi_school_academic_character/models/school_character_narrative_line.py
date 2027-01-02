@@ -87,6 +87,14 @@ class SchoolCharacterNarrativeLine(models.Model):
         "period, one per row with the date and the note type. It is "
         "refilled each time the narrative lines are generated.",
     )
+    objective_matrix_ids = fields.One2many(
+        string="Learning Objective Matrix",
+        comodel_name="school_character_narrative.line_objective",
+        inverse_name="line_id",
+        help="Learning objectives and indicators noted for the student "
+        "in the period, with the number of occurrences and the trend. "
+        "It is replaced each time the narrative lines are generated.",
+    )
     context = fields.Text(
         string="Context (K)",
         help="Situation or activity the behavior was seen in.",

@@ -20,9 +20,9 @@
 1. Open the **School > Classroom > Character Narratives (KPIL)** menu.
 2. Open the narrative to review.
 3. On the **Narrative Lines** tab, click the line of a student.
-4. In the **Review Sheet (Lembar Kritisi)** section, set **Context Review**, **Behavior
-   Review**, **Interpretation Review** and **Next Step Review**, then set the **Review
-   Result** and, when it needs revision, write the **Revision Note**.
+4. Read the **Learning Objective Matrix**, then the **Narrative** and the **Next Step
+   (L)** shown side by side. In the **Review Sheet (Lembar Kritisi)** section, set the
+   **Review Result** and, when it needs revision, write the **Revision Note**.
 5. Click **Save** on the line, then repeat from step 3 for the other lines.
 6. Click the **Approve** button.
 7. Click **OK** on the confirmation dialog.

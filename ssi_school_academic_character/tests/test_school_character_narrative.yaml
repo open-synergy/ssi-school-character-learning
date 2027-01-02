@@ -451,6 +451,85 @@ setup:
         note_type: "achievement"
         date: 2026-08-03
         note: "SCN note R2"
+    - step: "Create the subject of the learning objectives"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "SCN Subject"
+        code: "EVAL: 'SCNSB%d' % env['school_subject'].search_count([])"
+    - step: "Create the learning outcome"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "outcome"
+      values:
+        name: "SCN Outcome"
+        code: "/"
+        subject_id: "REC: subject.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "Create learning objective A"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "objective_a"
+      values:
+        outcome_id: "REC: outcome.id"
+        code:
+          "EVAL: 'SCNTPA%d' % env['school_subject_outcome_objective'].search_count([])"
+        description: "SCN objective A"
+        indicator_ids:
+          - - 0
+            - 0
+            - code: "SCN.A.a"
+              description: "SCN indicator A a"
+    - step: "Create learning objective B"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "objective_b"
+      values:
+        outcome_id: "REC: outcome.id"
+        code:
+          "EVAL: 'SCNTPB%d' % env['school_subject_outcome_objective'].search_count([])"
+        description: "SCN objective B"
+        indicator_ids:
+          - - 0
+            - 0
+            - code: "SCN.B.a"
+              description: "SCN indicator B a"
+          - - 0
+            - 0
+            - code: "SCN.B.b"
+              description: "SCN indicator B b"
+    - step: "Create learning objective C"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "objective_c"
+      values:
+        outcome_id: "REC: outcome.id"
+        code:
+          "EVAL: 'SCNTPC%d' % env['school_subject_outcome_objective'].search_count([])"
+        description: "SCN objective C"
+        indicator_ids:
+          - - 0
+            - 0
+            - code: "SCN.C.a"
+              description: "SCN indicator C a"
+    - step: "Get indicator_b1"
+      action: "search"
+      model: "school_subject_outcome_objective_indicator"
+      domain:
+        - ["objective_id", "=", "REC: objective_b.id"]
+        - ["code", "=", "SCN.B.a"]
+      save_as: "indicator_b1"
+      expect_count: 1
+    - step: "Get indicator_b2"
+      action: "search"
+      model: "school_subject_outcome_objective_indicator"
+      domain:
+        - ["objective_id", "=", "REC: objective_b.id"]
+        - ["code", "=", "SCN.B.b"]
+      save_as: "indicator_b2"
+      expect_count: 1
 
 scenarios:
   - name: "Narrative Period - Overlap is checked per school"
@@ -944,3 +1023,351 @@ scenarios:
         as_user: "plain_user"
         expect_error:
           type: "AccessError"
+
+  - name: "Character Narrative - Generate takes a snapshot of the objective matrix"
+    steps:
+      - step: "Create journal line tp_a_1"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_a_1"
+          objective_id: "REC: objective_a.id"
+      - step: "Create journal line tp_a_2"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_a_2"
+          objective_id: "REC: objective_a.id"
+      - step: "Create journal line tp_a_3"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_a_3"
+          objective_id: "REC: objective_a.id"
+      - step: "Create journal line tp_a_4"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_a_4"
+          objective_id: "REC: objective_a.id"
+      - step: "Create journal line tp_b_1"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_b_1"
+          objective_id: "REC: objective_b.id"
+          indicator_id: "REC: indicator_b1.id"
+      - step: "Create journal line tp_b_2"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_b_2"
+          objective_id: "REC: objective_b.id"
+          indicator_id: "REC: indicator_b1.id"
+      - step: "Create journal line tp_c_1"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_c_1"
+          objective_id: "REC: objective_c.id"
+      - step: "Create the narrative of homeroom 1"
+        action: "create"
+        model: "school_character_narrative"
+        save_as: "narrative"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          period_id: "REC: period_1.id"
+          user_id: "REF: base.user_admin"
+      - step: "Generate the narrative lines"
+        action: "call"
+        target: "narrative"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Get the line of student 1"
+        action: "search"
+        model: "school_character_narrative.line"
+        domain:
+          - ["narrative_id", "=", "REC: narrative.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "line_1"
+        expect_count: 1
+      - step: "The matrix of student 1 has 3 rows"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+        save_as: "matrix_first"
+        expect_count: 3
+      - step: "Get the matrix row row_a"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "row_a"
+        expect_count: 1
+      - step: "The row row_a has 4 occurrences and trend consistent"
+        action: "assert"
+        target: "row_a"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 4
+          trend:
+            type: "value"
+            expected: "consistent"
+      - step: "Get the matrix row row_b"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_b.id"]
+          - ["indicator_id", "=", "REC: indicator_b1.id"]
+        save_as: "row_b"
+        expect_count: 1
+      - step: "The row row_b has 2 occurrences and trend developing"
+        action: "assert"
+        target: "row_b"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 2
+          trend:
+            type: "value"
+            expected: "developing"
+      - step: "Get the matrix row row_c"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_c.id"]
+        save_as: "row_c"
+        expect_count: 1
+      - step: "The row row_c has 1 occurrences and trend emerging"
+        action: "assert"
+        target: "row_c"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 1
+          trend:
+            type: "value"
+            expected: "emerging"
+      - step: "Get the consistent threshold of the school"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school_1.id"]
+          - ["trend", "=", "consistent"]
+        save_as: "threshold_consistent"
+        expect_count: 1
+      - step: "Raise the consistent threshold to five"
+        action: "write"
+        target: "threshold_consistent"
+        values:
+          min_count: 5
+      - step: "Get the matrix row row_a_kept"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "row_a_kept"
+        expect_count: 1
+      - step: "The row row_a_kept has 4 occurrences and trend consistent"
+        action: "assert"
+        target: "row_a_kept"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 4
+          trend:
+            type: "value"
+            expected: "consistent"
+      - step: "Generate the narrative lines again"
+        action: "call"
+        target: "narrative"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "The matrix of student 1 has 3 rows"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+        save_as: "matrix_second"
+        expect_count: 3
+      - step: "Get the matrix row row_a_new"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "row_a_new"
+        expect_count: 1
+      - step: "The row row_a_new has 4 occurrences and trend developing"
+        action: "assert"
+        target: "row_a_new"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 4
+          trend:
+            type: "value"
+            expected: "developing"
+
+  - name: "Character Narrative - Matrix splits indicators and skips untagged notes"
+    steps:
+      - step: "Create journal line tp_b_a"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_b_a"
+          objective_id: "REC: objective_b.id"
+          indicator_id: "REC: indicator_b1.id"
+      - step: "Create journal line tp_b_b"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN tp_b_b"
+          objective_id: "REC: objective_b.id"
+          indicator_id: "REC: indicator_b2.id"
+      - step: "Create journal line untagged_1"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal_p1.id"
+          enrollment_id: "REC: enrollment_1.id"
+          note_type: "achievement"
+          date: 2026-08-04
+          note: "SCN untagged_1"
+      - step: "Create the narrative of homeroom 1"
+        action: "create"
+        model: "school_character_narrative"
+        save_as: "narrative"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          period_id: "REC: period_1.id"
+          user_id: "REF: base.user_admin"
+      - step: "Generate the narrative lines"
+        action: "call"
+        target: "narrative"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Get the line of student 1"
+        action: "search"
+        model: "school_character_narrative.line"
+        domain:
+          - ["narrative_id", "=", "REC: narrative.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "line_1"
+        expect_count: 1
+      - step: "The matrix of student 1 has 2 rows"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+        save_as: "matrix_rows"
+        expect_count: 2
+      - step: "Get the matrix row row_b1"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_b.id"]
+          - ["indicator_id", "=", "REC: indicator_b1.id"]
+        save_as: "row_b1"
+        expect_count: 1
+      - step: "The row row_b1 has 1 occurrences and trend emerging"
+        action: "assert"
+        target: "row_b1"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 1
+          trend:
+            type: "value"
+            expected: "emerging"
+      - step: "Get the matrix row row_b2"
+        action: "search"
+        model: "school_character_narrative.line_objective"
+        domain:
+          - ["line_id", "=", "REC: line_1.id"]
+          - ["objective_id", "=", "REC: objective_b.id"]
+          - ["indicator_id", "=", "REC: indicator_b2.id"]
+        save_as: "row_b2"
+        expect_count: 1
+      - step: "The row row_b2 has 1 occurrences and trend emerging"
+        action: "assert"
+        target: "row_b2"
+        asserts:
+          occurrence_count:
+            type: "value"
+            expected: 1
+          trend:
+            type: "value"
+            expected: "emerging"
+      - step: "Confirm the narrative"
+        action: "call"
+        target: "narrative"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Generating outside draft is rejected"
+        action: "call"
+        target: "narrative"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "only be changed in draft"

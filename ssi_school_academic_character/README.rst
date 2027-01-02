@@ -27,8 +27,11 @@ character learning modules, without adding a new character model.
 * A **Character Narrative (KPIL)** is written per homeroom and period. Each student
   has a line with Context (K), Observed Behavior (P), Limited Interpretation (I) and
   Next Step (L), joined into an editable narrative, and an anecdote summary collected
-  from the assessment journals of the period. A validator fills in the review sheet
-  (Lembar Kritisi) while the narrative waits for approval, and approving it makes it
+  from the assessment journals of the period. Generating the lines also keeps a
+  learning objective matrix per student: how many times each learning objective and
+  indicator appears in those journals, with the trend label of the school thresholds.
+  A validator reads the Narrative next to the Next Step and fills in the Review Result
+  and Revision Note while the narrative waits for approval, and approving it makes it
   done. The narrative can be printed as a PDF.
 * A character narrative period that a narrative uses cannot be deleted. Archive it
   instead.
