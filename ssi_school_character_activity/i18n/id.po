@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"character-learning-14/ssi_school_character_activity/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity_alignment__activity_id
@@ -86,6 +87,11 @@ msgid "Alignment Gate"
 msgstr "Gerbang Keselarasan"
 
 #. module: ssi_school_character_activity
+#: model:res.groups,name:ssi_school_character_activity.school_character_activity_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
 msgstr "Templat Kebijakan yang Diizinkan"
@@ -121,7 +127,10 @@ msgid ""
 "Approve policy\n"
 "\n"
 "* If active user can see and execute 'Approve' button"
-msgstr "Kebijakan setujui\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Setujui'"
+msgstr ""
+"Kebijakan setujui\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Setujui'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__approved
@@ -195,7 +204,10 @@ msgid ""
 "Cancel policy\n"
 "\n"
 "* If active user can see and execute 'Cancel' button"
-msgstr "Kebijakan batal\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Batal'"
+msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Batal'"
 
 #. module: ssi_school_character_activity
 #: model:school_grade_class,name:ssi_school_character_activity.demo_grade_class
@@ -242,6 +254,7 @@ msgstr "Level kognitif tujuan pada Taksonomi Bloom Revisi (ICLAD Bab 8)."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__company_id
+#: model:res.groups,name:ssi_school_character_activity.school_character_activity_company_group
 msgid "Company"
 msgstr "Perusahaan"
 
@@ -251,13 +264,22 @@ msgid "Company Partner"
 msgstr "Mitra Perusahaan"
 
 #. module: ssi_school_character_activity
+#: model:res.groups,name:ssi_school_character_activity.school_character_activity_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__company_id
 msgid ""
 "Company that own the document\n"
 "\n"
 "* Automatically filled with user's company.\n"
 "  Default company can be changed"
-msgstr "Perusahaan pemilik dokumen\n\n* Terisi otomatis dengan perusahaan pengguna.\n  Perusahaan bawaan dapat diubah"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Terisi otomatis dengan perusahaan pengguna.\n"
+"  Perusahaan bawaan dapat diubah"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__confirm_ok
@@ -265,7 +287,10 @@ msgid ""
 "Confirm policy\n"
 "\n"
 "* If active user can see and execute 'Confirm' button"
-msgstr "Kebijakan konfirmasi\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Konfirmasi'"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Konfirmasi'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__construct_id
@@ -324,7 +349,8 @@ msgstr "Level DOK"
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__dok_level
 msgid "Depth of Knowledge level of the delivered activity (ICLAD Bab 8)."
-msgstr "Level Depth of Knowledge dari aktivitas yang dilaksanakan (ICLAD Bab 8)."
+msgstr ""
+"Level Depth of Knowledge dari aktivitas yang dilaksanakan (ICLAD Bab 8)."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__description
@@ -353,7 +379,10 @@ msgid ""
 "Done policy\n"
 "\n"
 "* If active user can see and execute 'Done' button"
-msgstr "Kebijakan selesai\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Selesai'"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Selesai'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__date_end
@@ -396,6 +425,13 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome, mis. fa-tasks"
 
 #. module: ssi_school_character_activity
+#: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__description
 msgid "Free-text description of the delivered learning activity."
 msgstr "Deskripsi bebas dari aktivitas pembelajaran yang dilaksanakan."
@@ -416,7 +452,9 @@ msgstr "Kelompokkan Berdasarkan"
 msgid ""
 "How feedback will be given to the learner on this line to close the learning "
 "loop."
-msgstr "Cara umpan balik diberikan kepada peserta didik pada baris ini untuk menutup siklus pembelajaran."
+msgstr ""
+"Cara umpan balik diberikan kepada peserta didik pada baris ini untuk menutup "
+"siklus pembelajaran."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__id
@@ -494,7 +532,10 @@ msgid ""
 "Manual number assignment policy\n"
 "\n"
 "* If active user can edit document number"
-msgstr "Kebijakan penetapan nomor manual\n\n* Jika pengguna aktif dapat mengubah nomor dokumen"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__message_has_error
@@ -587,6 +628,16 @@ msgid "Officer"
 msgstr "Petugas"
 
 #. module: ssi_school_character_activity
+#: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity_alignment__planned_evidence
 msgid "Planned Evidence"
 msgstr "Bukti yang Direncanakan"
@@ -612,7 +663,10 @@ msgid ""
 "Reject policy\n"
 "\n"
 "* If active user can see and execute 'Reject' button"
-msgstr "Kebijakan tolak\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Tolak'"
+msgstr ""
+"Kebijakan tolak\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Tolak'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__rejected
@@ -645,7 +699,11 @@ msgid ""
 "Restart approval policy\n"
 "\n"
 "* If active user can see and execute 'Restart Approval' button"
-msgstr "Kebijakan mulai ulang persetujuan\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang Persetujuan'"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__restart_ok
@@ -653,7 +711,10 @@ msgid ""
 "Restart policy\n"
 "\n"
 "* If active user can see and execute 'Restart' button"
-msgstr "Kebijakan mulai ulang\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang'"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__reviewer_id
@@ -676,7 +737,10 @@ msgid ""
 "Start policy\n"
 "\n"
 "* If active user can see and execute 'Start' button"
-msgstr "Kebijakan mulai\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__state
@@ -690,7 +754,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr "Status berdasarkan aktivitas\nTerlambat: Tanggal jatuh tempo sudah lewat\nHari ini: Tanggal aktivitas adalah hari ini\nDirencanakan: Aktivitas mendatang."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__subconstruct_id
@@ -708,7 +776,9 @@ msgstr "Guru"
 msgid ""
 "The Character Curriculum Map this activity delivers on. Optional: an "
 "activity may be designed independently of a formal map."
-msgstr "Peta Kurikulum Karakter yang dilaksanakan melalui aktivitas ini. Opsional: aktivitas dapat dirancang terlepas dari peta formal."
+msgstr ""
+"Peta Kurikulum Karakter yang dilaksanakan melalui aktivitas ini. Opsional: "
+"aktivitas dapat dirancang terlepas dari peta formal."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__alignment_ids
@@ -716,28 +786,36 @@ msgid ""
 "The RBT-DOK-SOLO alignment-gate lines (ICLAD Bab 8): for each objective, the "
 "activity, planned evidence, success rubric, and feedback plan that keep "
 "objective, activity, and evidence aligned."
-msgstr "Baris gerbang keselarasan RBT-DOK-SOLO (ICLAD Bab 8): untuk setiap tujuan, aktivitas, bukti yang direncanakan, rubrik keberhasilan, dan rencana umpan balik yang menjaga tujuan, aktivitas, dan bukti tetap selaras."
+msgstr ""
+"Baris gerbang keselarasan RBT-DOK-SOLO (ICLAD Bab 8): untuk setiap tujuan, "
+"aktivitas, bukti yang direncanakan, rubrik keberhasilan, dan rencana umpan "
+"balik yang menjaga tujuan, aktivitas, dan bukti tetap selaras."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity_alignment__activity_dok
 msgid ""
 "The activity to be delivered for this line, described at its Depth of "
 "Knowledge (the actual cognitive demand)."
-msgstr "Aktivitas yang akan dilaksanakan untuk baris ini, dijelaskan pada Depth of Knowledge-nya (tuntutan kognitif sebenarnya)."
+msgstr ""
+"Aktivitas yang akan dilaksanakan untuk baris ini, dijelaskan pada Depth of "
+"Knowledge-nya (tuntutan kognitif sebenarnya)."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__arena_id
 msgid ""
 "The arena/program (e.g. classroom, project, live-in) that hosts this "
 "activity as a practice ground for the construct."
-msgstr "Arena/program (mis. kelas, proyek, live-in) yang menjadi wadah aktivitas ini sebagai ajang latihan konstruk."
+msgstr ""
+"Arena/program (mis. kelas, proyek, live-in) yang menjadi wadah aktivitas ini "
+"sebagai ajang latihan konstruk."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity_alignment__indicator_id
 msgid ""
 "The behavioral indicator that this alignment line observes as evidence of "
 "the construct."
-msgstr "Indikator perilaku yang diamati baris keselarasan ini sebagai bukti konstruk."
+msgstr ""
+"Indikator perilaku yang diamati baris keselarasan ini sebagai bukti konstruk."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__construct_id
@@ -759,14 +837,18 @@ msgstr "Metode pengembangan karakter yang diterapkan dalam aktivitas ini."
 msgid ""
 "The construct of the parent activity, used to restrict the indicator choices "
 "on this line to that construct."
-msgstr "Konstruk dari aktivitas induk, digunakan untuk membatasi pilihan indikator pada baris ini sesuai konstruk tersebut."
+msgstr ""
+"Konstruk dari aktivitas induk, digunakan untuk membatasi pilihan indikator "
+"pada baris ini sesuai konstruk tersebut."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__date_end
 msgid ""
 "The date the delivered activity ends. Leave empty for a single-session "
 "activity."
-msgstr "Tanggal berakhirnya aktivitas yang dilaksanakan. Biarkan kosong untuk aktivitas satu sesi."
+msgstr ""
+"Tanggal berakhirnya aktivitas yang dilaksanakan. Biarkan kosong untuk "
+"aktivitas satu sesi."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__date
@@ -778,7 +860,9 @@ msgstr "Tanggal dokumen Aktivitas Pembelajaran Karakter ini disusun."
 msgid ""
 "The evidence the activity is planned to produce (work product, observation, "
 "artifact) that shows the objective was met."
-msgstr "Bukti yang direncanakan dihasilkan aktivitas (hasil karya, observasi, artefak) yang menunjukkan tujuan tercapai."
+msgstr ""
+"Bukti yang direncanakan dihasilkan aktivitas (hasil karya, observasi, "
+"artefak) yang menunjukkan tujuan tercapai."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__grade_class_id
@@ -790,35 +874,45 @@ msgstr "Kelas wali yang melaksanakan aktivitas pembelajaran ini."
 msgid ""
 "The learning objective for this activity, phrased on the Revised Bloom's "
 "Taxonomy (ICLAD Bab 8)."
-msgstr "Tujuan pembelajaran aktivitas ini, dirumuskan pada Taksonomi Bloom Revisi (ICLAD Bab 8)."
+msgstr ""
+"Tujuan pembelajaran aktivitas ini, dirumuskan pada Taksonomi Bloom Revisi "
+"(ICLAD Bab 8)."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity_alignment__objective_rbt
 msgid ""
 "The learning objective for this line, phrased on the Revised Bloom's "
 "Taxonomy (the intended thinking level)."
-msgstr "Tujuan pembelajaran baris ini, dirumuskan pada Taksonomi Bloom Revisi (level berpikir yang dituju)."
+msgstr ""
+"Tujuan pembelajaran baris ini, dirumuskan pada Taksonomi Bloom Revisi (level "
+"berpikir yang dituju)."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__subconstruct_id
 msgid ""
 "The specific sub-construct this activity targets, when the design is more "
 "granular than the construct itself."
-msgstr "Subkonstruk spesifik yang disasar aktivitas ini, bila rancangannya lebih rinci daripada konstruknya."
+msgstr ""
+"Subkonstruk spesifik yang disasar aktivitas ini, bila rancangannya lebih "
+"rinci daripada konstruknya."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity_alignment__solo_rubric
 msgid ""
 "The success criteria / rubric phrased on the SOLO taxonomy used to judge the "
 "quality of the evidence for this line."
-msgstr "Kriteria keberhasilan/rubrik yang dirumuskan pada taksonomi SOLO untuk menilai kualitas bukti pada baris ini."
+msgstr ""
+"Kriteria keberhasilan/rubrik yang dirumuskan pada taksonomi SOLO untuk "
+"menilai kualitas bukti pada baris ini."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__solo_target
 msgid ""
 "The target Structure of the Observed Learning Outcome (SOLO taxonomy) that "
 "the planned evidence should reach (ICLAD Bab 8)."
-msgstr "Target Structure of the Observed Learning Outcome (taksonomi SOLO) yang harus dicapai bukti yang direncanakan (ICLAD Bab 8)."
+msgstr ""
+"Target Structure of the Observed Learning Outcome (taksonomi SOLO) yang "
+"harus dicapai bukti yang direncanakan (ICLAD Bab 8)."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__teacher_id
@@ -842,9 +936,11 @@ msgstr ""
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' agar nomor dibuat otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_character_activity
@@ -885,7 +981,12 @@ msgid ""
 "* Create user can be different with responsible user\n"
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
-msgstr "Pengguna yang bertanggung jawab atas dokumen\n\n* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n  Penanggung jawab bawaan dapat diubah."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__reviewer_id
@@ -893,12 +994,30 @@ msgid ""
 "User that responsible to review document\n"
 "\n"
 "* Unless it configured to approve reviewer does not equal to approver"
-msgstr "Pengguna yang bertanggung jawab memeriksa dokumen\n\n* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_school_character_activity
+#: model:res.groups,name:ssi_school_character_activity.school_character_activity_validator_group
+#, fuzzy
+#| msgid "Need Validation"
+msgid "Validator"
+msgstr "Perlu Validasi"
+
+#. module: ssi_school_character_activity
+#: model:res.groups,name:ssi_school_character_activity.school_character_activity_viewer_group
+#, fuzzy
+#| msgid "Reviewer"
+msgid "Viewer"
+msgstr "Pemeriksa"
 
 #. module: ssi_school_character_activity
 #: model:ir.model.fields,field_description:ssi_school_character_activity.field_school_character_activity__website_message_ids
@@ -909,3 +1028,13 @@ msgstr "Pesan Situs Web"
 #: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_school_character_activity
+#: model:ir.model.fields,help:ssi_school_character_activity.field_school_character_activity__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""

@@ -7,7 +7,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"character-learning-14/ssi_school_academic_character/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -499,6 +500,7 @@ msgid "Character Growth Lines"
 msgstr "Baris Perkembangan Karakter"
 
 #. module: ssi_school_academic_character
+#: model:ir.model,name:ssi_school_academic_character.model_school_character_growth_report
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_report_card__growth_report_id
 msgid "Character Growth Report"
 msgstr "Laporan Perkembangan Karakter"
@@ -521,21 +523,24 @@ msgstr "Tingkat Rinci Baris Karakter"
 #. module: ssi_school_academic_character
 #: code:addons/ssi_school_academic_character/models/school_homeroom.py:0
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_homeroom_view_form_character_narrative_matrix
-#, python-format
-msgid "Character Matrix"
+#, fuzzy, python-format
+#| msgid "Character Matrix"
+msgid "Character Matrix (KPIL)"
 msgstr "Matriks Karakter"
 
 #. module: ssi_school_academic_character
-#: model:ir.actions.report,name:ssi_school_academic_character.report_school_character_narrative
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic_character.school_character_narrative_workflow_module_category
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
 msgid "Character Narrative"
 msgstr "Naratif Karakter"
 
 #. module: ssi_school_academic_character
+#: model:ir.actions.report,name:ssi_school_academic_character.report_school_character_narrative
 #: model:ir.model,name:ssi_school_academic_character.model_school_character_narrative
-msgid "Character Narrative (KAPIL)"
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.report_school_character_narrative_document
+#, fuzzy
+#| msgid "Character Narrative (KAPIL)"
+msgid "Character Narrative (KPIL)"
 msgstr "Naratif Karakter (KAPIL)"
 
 #. module: ssi_school_academic_character
@@ -571,8 +576,10 @@ msgstr "Rekap Naratif Karakter"
 #. module: ssi_school_academic_character
 #: model:ir.actions.act_window,name:ssi_school_academic_character.school_character_narrative_action
 #: model:ir.ui.menu,name:ssi_school_academic_character.school_character_narrative_menu
-msgid "Character Narratives"
-msgstr "Naratif Karakter"
+#, fuzzy
+#| msgid "Character Narrative (KAPIL)"
+msgid "Character Narratives (KPIL)"
+msgstr "Naratif Karakter (KAPIL)"
 
 #. module: ssi_school_academic_character
 #: model:ir.model,name:ssi_school_academic_character.model_school_character_observation_evidence
@@ -703,6 +710,7 @@ msgstr "Dibuat pada"
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_growth_report__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__display_name
@@ -900,6 +908,7 @@ msgstr "Rombel tempat siswa terdaftar."
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_growth_report__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix__id
@@ -962,6 +971,7 @@ msgstr "Adalah Pengikut"
 #. module: ssi_school_academic_character
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_assessment_journal_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_growth_report____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_character.field_school_character_narrative_matrix____last_update
@@ -1115,7 +1125,9 @@ msgstr "Naratif"
 
 #. module: ssi_school_academic_character
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_character.school_character_narrative_view_form
-msgid "Narrative (KAPIL)"
+#, fuzzy
+#| msgid "Narrative (KAPIL)"
+msgid "Narrative (KPIL)"
 msgstr "Naratif (KAPIL)"
 
 #. module: ssi_school_academic_character
@@ -1793,3 +1805,10 @@ msgstr ""
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
 "* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
 "  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
+
+#, python-format
+#~ msgid "Character Matrix"
+#~ msgstr "Matriks Karakter"
+
+#~ msgid "Character Narratives"
+#~ msgstr "Naratif Karakter"

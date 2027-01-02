@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"character-learning-14/ssi_school_character_evidence/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration_rating__calibration_id
@@ -35,7 +36,9 @@ msgstr "# Observasi"
 msgid ""
 "A narrative summary of the character evidence gathered for this student and "
 "construct across the term."
-msgstr "Ringkasan naratif bukti karakter yang dikumpulkan untuk siswa dan konstruk ini sepanjang periode akademik."
+msgstr ""
+"Ringkasan naratif bukti karakter yang dikumpulkan untuk siswa dan konstruk "
+"ini sepanjang periode akademik."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation__academic_term_id
@@ -106,6 +109,12 @@ msgstr "Ikon Jenis Aktivitas"
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__agreement_result
 msgid "Agreement Result"
 msgstr "Hasil Kesepakatan"
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_all_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_all_group
+msgid "All"
+msgstr ""
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__allowed_policy_template_ids
@@ -317,6 +326,8 @@ msgstr "Laporan Komunitas"
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__company_id
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation__company_id
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_company_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_company_group
 msgid "Company"
 msgstr "Perusahaan"
 
@@ -325,6 +336,12 @@ msgstr "Perusahaan"
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation__company_partner_id
 msgid "Company Partner"
 msgstr "Mitra Perusahaan"
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_company_child_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__company_id
@@ -394,7 +411,9 @@ msgstr "Tanggal"
 msgid ""
 "Description of the concrete behaviour that was actually observed -- what the "
 "student did, phrased factually."
-msgstr "Deskripsi perilaku konkret yang benar-benar diamati -- apa yang dilakukan siswa, dituliskan secara faktual."
+msgstr ""
+"Deskripsi perilaku konkret yang benar-benar diamati -- apa yang dilakukan "
+"siswa, dituliskan secara faktual."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_calibration__display_name
@@ -461,6 +480,14 @@ msgstr "Pengikut (Mitra)"
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome, mis. fa-tasks"
+
+#. module: ssi_school_character_evidence
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__note
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__notes
@@ -732,6 +759,17 @@ msgid "Participants"
 msgstr "Peserta"
 
 #. module: ssi_school_character_evidence
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__company_partner_id
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_character_evidence
 #: model:ir.model.fields.selection,name:ssi_school_character_evidence.selection__school_character_observation_evidence__source_type__peer
 msgid "Peer Report"
 msgstr "Laporan Teman Sebaya"
@@ -803,7 +841,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__restart_ok
@@ -836,7 +875,8 @@ msgstr "Laporan Diri"
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation_evidence__context
 msgid "Short note on the situation/context in which the behaviour occurred."
-msgstr "Catatan singkat tentang situasi/konteks saat perilaku tersebut terjadi."
+msgstr ""
+"Catatan singkat tentang situasi/konteks saat perilaku tersebut terjadi."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,field_description:ssi_school_character_evidence.field_school_character_observation_evidence__source_type
@@ -907,7 +947,9 @@ msgstr "Ringkasan"
 msgid ""
 "Supporting artifacts for this evidence entry (work products, photos of the "
 "behaviour's output, etc.)."
-msgstr "Artefak pendukung untuk entri bukti ini (hasil karya, foto hasil dari perilaku tersebut, dan sebagainya)."
+msgstr ""
+"Artefak pendukung untuk entri bukti ini (hasil karya, foto hasil dari "
+"perilaku tersebut, dan sebagainya)."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__academic_term_id
@@ -924,7 +966,9 @@ msgstr "Tahun ajaran tempat observasi ini berada."
 msgid ""
 "The arena/program (e.g. classroom, project, live-in) in which the behaviour "
 "was observed."
-msgstr "Arena/program (mis. ruang kelas, proyek, live-in) tempat perilaku tersebut diamati."
+msgstr ""
+"Arena/program (mis. ruang kelas, proyek, live-in) tempat perilaku tersebut "
+"diamati."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation_evidence__indicator_id
@@ -963,7 +1007,9 @@ msgstr "Konstruk karakter yang penskorannya dikalibrasi oleh sesi ini."
 msgid ""
 "The character learning activity during which the behaviour was observed, "
 "when the evidence comes from a designed activity."
-msgstr "Aktivitas pembelajaran karakter tempat perilaku tersebut diamati, bila bukti berasal dari aktivitas yang dirancang."
+msgstr ""
+"Aktivitas pembelajaran karakter tempat perilaku tersebut diamati, bila bukti "
+"berasal dari aktivitas yang dirancang."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation_evidence__observation_id
@@ -991,7 +1037,10 @@ msgid ""
 "The individual evidence entries that make up this observation: each is a "
 "single observed behaviour with its source type, evidence quality, and "
 "matched scale level."
-msgstr "Entri bukti individual yang menyusun observasi ini: masing-masing adalah satu perilaku yang diamati beserta jenis sumber, kualitas bukti, dan level skala yang cocok."
+msgstr ""
+"Entri bukti individual yang menyusun observasi ini: masing-masing adalah "
+"satu perilaku yang diamati beserta jenis sumber, kualitas bukti, dan level "
+"skala yang cocok."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation_evidence__source_type
@@ -999,14 +1048,19 @@ msgid ""
 "The kind of legitimate source this evidence was drawn from. A student's own "
 "reflection is recorded as 'Reflection'. Only these sources are admissible as "
 "character evidence (ICLAD Bab 17)."
-msgstr "Jenis sumber sah tempat bukti ini diambil. Refleksi siswa sendiri dicatat sebagai 'Refleksi'. Hanya sumber-sumber ini yang dapat diterima sebagai bukti karakter (ICLAD Bab 17)."
+msgstr ""
+"Jenis sumber sah tempat bukti ini diambil. Refleksi siswa sendiri dicatat "
+"sebagai 'Refleksi'. Hanya sumber-sumber ini yang dapat diterima sebagai "
+"bukti karakter (ICLAD Bab 17)."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__agreement_result
 msgid ""
 "The overall agreement result of this session, e.g. the percentage of ratings "
 "within one level of each other (inter-rater reliability)."
-msgstr "Hasil kesepakatan keseluruhan sesi ini, mis. persentase penilaian yang selisihnya dalam satu level (reliabilitas antarpenilai)."
+msgstr ""
+"Hasil kesepakatan keseluruhan sesi ini, mis. persentase penilaian yang "
+"selisihnya dalam satu level (reliabilitas antarpenilai)."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__provisional_level_id
@@ -1014,7 +1068,10 @@ msgid ""
 "The provisional scale level assigned to the student for this construct on "
 "the basis of the evidence gathered. Taken from the configured character "
 "scale; never hardcoded."
-msgstr "Level skala sementara yang ditetapkan untuk siswa pada konstruk ini berdasarkan bukti yang terkumpul. Diambil dari skala karakter yang dikonfigurasi; tidak ditulis permanen di kode."
+msgstr ""
+"Level skala sementara yang ditetapkan untuk siswa pada konstruk ini "
+"berdasarkan bukti yang terkumpul. Diambil dari skala karakter yang "
+"dikonfigurasi; tidak ditulis permanen di kode."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation_evidence__evidence_quality
@@ -1024,35 +1081,48 @@ msgid ""
 "psychological test results, or punishment data -- must NOT be used as "
 "character evidence (ICLAD Bab 17); it may be recorded only to make that "
 "exclusion explicit."
-msgstr "Tingkat kualitas bukti ini. Tingkat 'Tidak Valid (Tidak Dapat Diterima)' menandakan bahwa materi tersebut -- mis. rumor, kesan, catatan konseling, hasil tes psikologis, atau data hukuman -- TIDAK boleh digunakan sebagai bukti karakter (ICLAD Bab 17); materi itu hanya boleh dicatat untuk menegaskan pengecualian tersebut."
+msgstr ""
+"Tingkat kualitas bukti ini. Tingkat 'Tidak Valid (Tidak Dapat Diterima)' "
+"menandakan bahwa materi tersebut -- mis. rumor, kesan, catatan konseling, "
+"hasil tes psikologis, atau data hukuman -- TIDAK boleh digunakan sebagai "
+"bukti karakter (ICLAD Bab 17); materi itu hanya boleh dicatat untuk "
+"menegaskan pengecualian tersebut."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__rating_ids
 msgid ""
 "The rating lines of this session: the level each participant assigned to "
 "each anchor example."
-msgstr "Baris penilaian sesi ini: level yang ditetapkan setiap peserta untuk setiap contoh jangkar."
+msgstr ""
+"Baris penilaian sesi ini: level yang ditetapkan setiap peserta untuk setiap "
+"contoh jangkar."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration_rating__assigned_level_id
 msgid ""
 "The scale level this participant assigned to the anchor example, from the "
 "configured character scale."
-msgstr "Level skala yang ditetapkan peserta ini untuk contoh jangkar, dari skala karakter yang dikonfigurasi."
+msgstr ""
+"Level skala yang ditetapkan peserta ini untuk contoh jangkar, dari skala "
+"karakter yang dikonfigurasi."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation_evidence__matched_level_id
 msgid ""
 "The scale level this piece of evidence is matched to, from the configured "
 "character scale. Never hardcoded."
-msgstr "Level skala yang dicocokkan dengan bukti ini, dari skala karakter yang dikonfigurasi. Tidak ditulis permanen di kode."
+msgstr ""
+"Level skala yang dicocokkan dengan bukti ini, dari skala karakter yang "
+"dikonfigurasi. Tidak ditulis permanen di kode."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__subconstruct_id
 msgid ""
 "The specific sub-construct being observed, when the observation targets a "
 "facet more granular than the construct itself."
-msgstr "Subkonstruk spesifik yang diobservasi, bila observasi menargetkan aspek yang lebih rinci daripada konstruknya."
+msgstr ""
+"Subkonstruk spesifik yang diobservasi, bila observasi menargetkan aspek yang "
+"lebih rinci daripada konstruknya."
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__student_id
@@ -1092,9 +1162,11 @@ msgstr ""
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' agar nomor dibuat otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_character_evidence
@@ -1147,13 +1219,30 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_validator_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_validator_group
+#, fuzzy
+#| msgid "Need Validation"
+msgid "Validator"
+msgstr "Perlu Validasi"
+
+#. module: ssi_school_character_evidence
+#: model:res.groups,name:ssi_school_character_evidence.school_character_calibration_viewer_group
+#: model:res.groups,name:ssi_school_character_evidence.school_character_observation_viewer_group
+#, fuzzy
+#| msgid "Reviewer"
+msgid "Viewer"
+msgstr "Pemeriksa"
 
 #. module: ssi_school_character_evidence
 #: model:ir.model.fields.selection,name:ssi_school_character_evidence.selection__school_character_observation_evidence__evidence_quality__weak
@@ -1171,3 +1260,14 @@ msgstr "Pesan Situs Web"
 #: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_school_character_evidence
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_calibration__state
+#: model:ir.model.fields,help:ssi_school_character_evidence.field_school_character_observation__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""

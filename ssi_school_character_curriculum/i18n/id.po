@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"character-learning-14/ssi_school_character_curriculum/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum_line__curriculum_id
@@ -77,6 +78,11 @@ msgid "Activity Type Icon"
 msgstr "Ikon Jenis Aktivitas"
 
 #. module: ssi_school_character_curriculum
+#: model:res.groups,name:ssi_school_character_curriculum.school_character_curriculum_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
 msgstr "Templat Kebijakan yang Diizinkan"
@@ -102,7 +108,10 @@ msgid ""
 "Approve policy\n"
 "\n"
 "* If active user can see and execute 'Approve' button"
-msgstr "Kebijakan setujui\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Setujui'"
+msgstr ""
+"Kebijakan setujui\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Setujui'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__approved
@@ -175,7 +184,10 @@ msgid ""
 "Cancel policy\n"
 "\n"
 "* If active user can see and execute 'Cancel' button"
-msgstr "Kebijakan batal\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Batal'"
+msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Batal'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.module.category,name:ssi_school_character_curriculum.school_character_curriculum_data_ownership_module_category
@@ -235,6 +247,7 @@ msgstr "Profil Karakter"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__company_id
+#: model:res.groups,name:ssi_school_character_curriculum.school_character_curriculum_company_group
 msgid "Company"
 msgstr "Perusahaan"
 
@@ -244,13 +257,22 @@ msgid "Company Partner"
 msgstr "Mitra Perusahaan"
 
 #. module: ssi_school_character_curriculum
+#: model:res.groups,name:ssi_school_character_curriculum.school_character_curriculum_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__company_id
 msgid ""
 "Company that own the document\n"
 "\n"
 "* Automatically filled with user's company.\n"
 "  Default company can be changed"
-msgstr "Perusahaan pemilik dokumen\n\n* Terisi otomatis dengan perusahaan pengguna.\n  Perusahaan bawaan dapat diubah"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Terisi otomatis dengan perusahaan pengguna.\n"
+"  Perusahaan bawaan dapat diubah"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__confirm_ok
@@ -258,7 +280,10 @@ msgid ""
 "Confirm policy\n"
 "\n"
 "* If active user can see and execute 'Confirm' button"
-msgstr "Kebijakan konfirmasi\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Konfirmasi'"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Konfirmasi'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum_line__construct_id
@@ -315,7 +340,10 @@ msgid ""
 "Done policy\n"
 "\n"
 "* If active user can see and execute 'Done' button"
-msgstr "Kebijakan selesai\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Selesai'"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Selesai'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__message_follower_ids
@@ -336,6 +364,13 @@ msgstr "Pengikut (Mitra)"
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome, mis. fa-tasks"
+
+#. module: ssi_school_character_curriculum
+#: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields.selection,name:ssi_school_character_curriculum.selection__school_character_curriculum__pathway__full
@@ -391,7 +426,10 @@ msgid ""
 "Implementation pathway of this character curriculum map (ICLAD Lite/Core/"
 "Full), reflecting the depth and coverage the school commits to for the "
 "period."
-msgstr "Jalur implementasi peta kurikulum karakter ini (ICLAD Ringkas/Inti/Penuh), yang mencerminkan kedalaman dan cakupan yang disanggupi sekolah untuk periode tersebut."
+msgstr ""
+"Jalur implementasi peta kurikulum karakter ini (ICLAD Ringkas/Inti/Penuh), "
+"yang mencerminkan kedalaman dan cakupan yang disanggupi sekolah untuk "
+"periode tersebut."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum_line__indicator_ids
@@ -452,7 +490,10 @@ msgid ""
 "Manual number assignment policy\n"
 "\n"
 "* If active user can edit document number"
-msgstr "Kebijakan penetapan nomor manual\n\n* Jika pengguna aktif dapat mengubah nomor dokumen"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__message_has_error
@@ -535,6 +576,16 @@ msgid "Officer"
 msgstr "Petugas"
 
 #. module: ssi_school_character_curriculum
+#: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__pathway
 #: model_terms:ir.ui.view,arch_db:ssi_school_character_curriculum.school_character_curriculum_view_search
 msgid "Pathway"
@@ -551,7 +602,10 @@ msgid ""
 "Reject policy\n"
 "\n"
 "* If active user can see and execute 'Reject' button"
-msgstr "Kebijakan tolak\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Tolak'"
+msgstr ""
+"Kebijakan tolak\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Tolak'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__rejected
@@ -574,7 +628,11 @@ msgid ""
 "Restart approval policy\n"
 "\n"
 "* If active user can see and execute 'Restart Approval' button"
-msgstr "Kebijakan mulai ulang persetujuan\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang Persetujuan'"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__restart_ok
@@ -582,7 +640,10 @@ msgid ""
 "Restart policy\n"
 "\n"
 "* If active user can see and execute 'Restart' button"
-msgstr "Kebijakan mulai ulang\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang'"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__reviewer_id
@@ -601,7 +662,10 @@ msgid ""
 "Start policy\n"
 "\n"
 "* If active user can see and execute 'Start' button"
-msgstr "Kebijakan mulai\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__state
@@ -615,7 +679,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr "Status berdasarkan aktivitas\nTerlambat: Tanggal jatuh tempo sudah lewat\nHari ini: Tanggal aktivitas adalah hari ini\nDirencanakan: Aktivitas mendatang."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields.selection,name:ssi_school_character_curriculum.selection__school_character_curriculum_line__track__student_affairs
@@ -637,7 +705,9 @@ msgstr "Level Target"
 msgid ""
 "The academic term/semester this character curriculum map applies to. Leave "
 "empty for a whole-year map."
-msgstr "Periode akademik yang menjadi cakupan peta kurikulum karakter ini. Kosongkan untuk peta satu tahun penuh."
+msgstr ""
+"Periode akademik yang menjadi cakupan peta kurikulum karakter ini. Kosongkan "
+"untuk peta satu tahun penuh."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__academic_year_id
@@ -649,14 +719,18 @@ msgstr "Tahun ajaran yang menjadi cakupan peta kurikulum karakter ini."
 msgid ""
 "The arena/program (e.g. classroom, school culture, project) where this "
 "construct is developed."
-msgstr "Arena/program (mis. kelas, budaya sekolah, proyek) tempat konstruk ini dikembangkan."
+msgstr ""
+"Arena/program (mis. kelas, budaya sekolah, proyek) tempat konstruk ini "
+"dikembangkan."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum_line__indicator_ids
 msgid ""
 "The behavioral indicators used to observe progress on this construct for the "
 "period."
-msgstr "Indikator perilaku yang digunakan untuk mengamati kemajuan pada konstruk ini selama periode tersebut."
+msgstr ""
+"Indikator perilaku yang digunakan untuk mengamati kemajuan pada konstruk ini "
+"selama periode tersebut."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum_line__construct_id
@@ -685,7 +759,10 @@ msgid ""
 "The construct-to-arena mapping lines of this character curriculum map: for "
 "each prioritized construct, the arena/program, method, target level, and "
 "learning outcome."
-msgstr "Baris pemetaan konstruk ke arena pada peta kurikulum karakter ini: untuk setiap konstruk yang diprioritaskan, berisi arena/program, metode, level target, dan capaian pembelajaran."
+msgstr ""
+"Baris pemetaan konstruk ke arena pada peta kurikulum karakter ini: untuk "
+"setiap konstruk yang diprioritaskan, berisi arena/program, metode, level "
+"target, dan capaian pembelajaran."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__date
@@ -697,7 +774,9 @@ msgstr "Tanggal dokumen Peta Kurikulum Karakter ini disusun."
 msgid ""
 "The delivery track through which this construct is developed: "
 "intracurricular (in-class) or student affairs (co-curricular)."
-msgstr "Jalur penyampaian untuk mengembangkan konstruk ini: intrakurikuler (di dalam kelas) atau kesiswaan (kokurikuler)."
+msgstr ""
+"Jalur penyampaian untuk mengembangkan konstruk ini: intrakurikuler (di dalam "
+"kelas) atau kesiswaan (kokurikuler)."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__grade_id
@@ -709,14 +788,18 @@ msgstr "Tingkat/level yang menjadi sasaran peta kurikulum karakter ini."
 msgid ""
 "The learning outcome / Capaian Pembelajaran (CP) statement for this "
 "construct in the period."
-msgstr "Pernyataan capaian pembelajaran (CP) untuk konstruk ini pada periode tersebut."
+msgstr ""
+"Pernyataan capaian pembelajaran (CP) untuk konstruk ini pada periode "
+"tersebut."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum_line__construct_scale_id
 msgid ""
 "The mastery scale of the selected construct, used to restrict the Target "
 "Level choices to levels of that scale."
-msgstr "Skala penguasaan dari konstruk yang dipilih, digunakan untuk membatasi pilihan Level Target pada level dari skala tersebut."
+msgstr ""
+"Skala penguasaan dari konstruk yang dipilih, digunakan untuk membatasi "
+"pilihan Level Target pada level dari skala tersebut."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__school_id
@@ -728,21 +811,27 @@ msgstr "Sekolah yang menjadi cakupan peta kurikulum karakter ini."
 msgid ""
 "The specific homeroom class this character curriculum map targets. Leave "
 "empty for a grade-wide map."
-msgstr "Kelas wali tertentu yang menjadi sasaran peta kurikulum karakter ini. Kosongkan untuk peta satu tingkat."
+msgstr ""
+"Kelas wali tertentu yang menjadi sasaran peta kurikulum karakter ini. "
+"Kosongkan untuk peta satu tingkat."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum_line__subconstruct_id
 msgid ""
 "The specific sub-construct addressed on this line, when the mapping is more "
 "granular than the construct itself."
-msgstr "Subkonstruk tertentu yang ditangani pada baris ini, bila pemetaannya lebih terperinci daripada konstruknya sendiri."
+msgstr ""
+"Subkonstruk tertentu yang ditangani pada baris ini, bila pemetaannya lebih "
+"terperinci daripada konstruknya sendiri."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum_line__target_level_id
 msgid ""
 "The target mastery level to be reached for this construct in the period, "
 "taken from the construct's own mastery scale."
-msgstr "Level penguasaan target yang ingin dicapai untuk konstruk ini pada periode tersebut, diambil dari skala penguasaan konstruk itu sendiri."
+msgstr ""
+"Level penguasaan target yang ingin dicapai untuk konstruk ini pada periode "
+"tersebut, diambil dari skala penguasaan konstruk itu sendiri."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum_line__track
@@ -766,9 +855,11 @@ msgstr ""
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' agar nomor dibuat otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_character_curriculum
@@ -799,7 +890,12 @@ msgid ""
 "* Create user can be different with responsible user\n"
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
-msgstr "Pengguna yang bertanggung jawab atas dokumen\n\n* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n  Penanggung jawab bawaan dapat diubah."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__reviewer_id
@@ -807,12 +903,30 @@ msgid ""
 "User that responsible to review document\n"
 "\n"
 "* Unless it configured to approve reviewer does not equal to approver"
-msgstr "Pengguna yang bertanggung jawab memeriksa dokumen\n\n* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_school_character_curriculum
+#: model:res.groups,name:ssi_school_character_curriculum.school_character_curriculum_validator_group
+#, fuzzy
+#| msgid "Need Validation"
+msgid "Validator"
+msgstr "Perlu Validasi"
+
+#. module: ssi_school_character_curriculum
+#: model:res.groups,name:ssi_school_character_curriculum.school_character_curriculum_viewer_group
+#, fuzzy
+#| msgid "Reviewer"
+msgid "Viewer"
+msgstr "Pemeriksa"
 
 #. module: ssi_school_character_curriculum
 #: model:ir.model.fields,field_description:ssi_school_character_curriculum.field_school_character_curriculum__website_message_ids
@@ -823,3 +937,13 @@ msgstr "Pesan Situs Web"
 #: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_school_character_curriculum
+#: model:ir.model.fields,help:ssi_school_character_curriculum.field_school_character_curriculum__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
